@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Light Ops Brief</title>
+<meta name="description" content="A two-page introduction to Light Ops: what it does, how it fits inside your own data centre, and how to try it for 30 days.">
+<style>
+/* light-design · macrostructure: Focus Rail (print, two A4 sheets) / nested Topology on sheet 2 · density: balanced · depth: borders-only, one ink band per sheet
+ * VOICE work, a printed brief for business readers · IDEA a fix only moves through a person's yes · PICTURE sheet 1 the 11-minute dot against the 14-day bar; sheet 2 the appliance inside your walls
+ * COLOUR site.css paper, ink and orange; orange = Light Ops acting, ink = the threat, green = approved or proven · TYPE Geist 600 + Geist 400
+ * LAYOUT fixed 210x297mm sheets; on screen they scale to the window, in print they are the page */
+@font-face { font-family: 'Geist'; src: url(assets/fonts/geist-latin.woff2) format('woff2'); font-weight: 300 700; font-display: block; }
+@font-face { font-family: 'Geist Mono'; src: url(assets/fonts/geist-mono-latin.woff2) format('woff2'); font-weight: 400 600; font-display: block; }
+:root {
+  --desk: #E3E5E2; --desk-ink: #3D4249;
+  --paper: #FFFFFF; --paper-2: #F3F4F2; --ink: #121417; --muted: #555B62; --line: rgba(18,20,23,.14); --line-strong: rgba(18,20,23,.32);
+  --accent: #FF5A1F; --accent-text: #C0410E; --accent-soft: #FFF0E8;
+  --ok: #1D7A4B; --ok-soft: #E6F3EC; --band: #121417; --on-band: #F3F4F2; --on-band-muted: #B4B9BF;
+  --sans: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif; --mono: 'Geist Mono', ui-monospace, Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --desk: #0E0F11; --desk-ink: #A0A5AB; color-scheme: dark; } }
+:root[data-theme="dark"] { --desk: #0E0F11; --desk-ink: #A0A5AB; color-scheme: dark; }
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+html, body { margin: 0; }
+body { background: var(--desk); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+.desk { display: flex; flex-direction: column; align-items: center; gap: 24px; padding-block: 24px 40px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.hint { margin: 0; font-size: 14px; color: var(--desk-ink); text-align: center; }
+.sheet { width: 210mm; height: 297mm; background: var(--paper); color: var(--ink); position: relative; overflow: hidden; display: flex; flex-direction: column; font-size: 3.5mm; line-height: 1.42; box-shadow: 0 1px 2px rgba(0,0,0,.12), 0 8px 28px rgba(0,0,0,.12); zoom: var(--z, 1); }
+.sheet h1, .sheet h2, .sheet h3, .sheet p { margin: 0; }
+.sheet h1, .sheet h2, .sheet h3 { font-weight: 600; letter-spacing: -.015em; text-wrap: balance; }
+.sheet p { text-wrap: pretty; }
+.band { background: var(--band); color: var(--on-band); padding: 10mm 14mm 9mm; }
+.mark { display: flex; justify-content: space-between; align-items: baseline; font-size: 3.3mm; color: var(--on-band-muted); margin-bottom: 7mm; }
+.mark b { color: var(--on-band); font-size: 4.4mm; font-weight: 600; letter-spacing: -.01em; }
+.mark b span { color: var(--accent); }
+.band h1 { font-size: 9.6mm; line-height: 1.06; max-width: 160mm; }
+.band h1 em { font-style: normal; color: var(--accent); }
+.band h2 { font-size: 7.6mm; line-height: 1.08; max-width: 165mm; }
+.lede { margin-top: 4.5mm; font-size: 4mm; line-height: 1.45; color: var(--on-band); max-width: 168mm; }
+.body { flex: 1; display: flex; flex-direction: column; gap: 6mm; padding: 7mm 14mm 0; }
+.sec h3 { font-size: 4.9mm; line-height: 1.15; margin-bottom: 2.8mm; }
+.note { font-size: 3.1mm; color: var(--muted); }
+.cols { display: grid; gap: 8mm; }
+.c-problem { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+.c-even { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.race { display: grid; grid-template-columns: 22mm minmax(0, 1fr); gap: 2.4mm 3mm; align-items: center; }
+.race .who { font-weight: 600; font-size: 3.4mm; }
+.track { position: relative; height: 7mm; border-radius: 1mm; background: var(--paper-2); }
+.fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 1mm; }
+.fill.atk { width: 1.4mm; background: var(--ink); }
+.fill.team { width: 100%; background: #C9CDD1; }
+.track .v { position: absolute; top: 50%; transform: translateY(-50%); font-size: 3.3mm; font-weight: 600; white-space: nowrap; }
+.track .v.atk { left: 3.6mm; }
+.track .v.team { right: 2.5mm; }
+.race-cap { grid-column: 2; font-size: 3.1mm; color: var(--muted); }
+.why { margin-top: 3.6mm; font-size: 3.4mm; }
+.big { font-size: 11mm; font-weight: 600; letter-spacing: -.03em; line-height: 1; font-variant-numeric: tabular-nums; }
+.flood p { font-size: 3.4mm; margin-top: 1.4mm; }
+.ai { margin-top: 3.6mm; padding-top: 3mm; border-top: 0.3mm solid var(--line); }
+.ai h4 { margin: 0 0 1.6mm; font-size: 3.5mm; font-weight: 600; }
+.ai ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 1.6mm; font-size: 3.3mm; }
+.ai li { padding-left: 4mm; position: relative; }
+.ai li::before { content: ''; position: absolute; left: 0; top: 1.5mm; width: 2mm; height: 0.5mm; background: var(--ink); }
+.steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3mm; }
+.step { border: 0.3mm solid var(--line-strong); border-radius: 2.2mm; padding: 3.4mm 3.4mm 3.6mm; display: flex; flex-direction: column; gap: 1.6mm; }
+.step svg { width: 9mm; height: 9mm; }
+.step h4 { margin: 0; font-size: 3.7mm; font-weight: 600; line-height: 1.2; }
+.step p { font-size: 3.2mm; color: var(--muted); }
+.step.go { border-color: var(--accent); background: var(--accent-soft); }
+.funnel { display: grid; gap: 2mm; }
+.frow { display: grid; grid-template-columns: minmax(0, 1fr) 16mm; gap: 3mm; align-items: center; }
+.frow .bar { height: 6.4mm; border-radius: 1mm; background: #C9CDD1; display: flex; align-items: center; padding-left: 2.4mm; font-size: 3.1mm; white-space: nowrap; overflow: visible; }
+.frow .n { text-align: right; font-weight: 600; font-size: 4.4mm; font-variant-numeric: tabular-nums; }
+.frow.hit .bar { background: var(--accent); color: var(--ink); font-weight: 600; }
+.frow.hit .n { color: var(--accent-text); }
+.flow { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.5mm; }
+.flow li { display: grid; grid-template-columns: 5mm minmax(0, 1fr); gap: 2.4mm; align-items: center; font-size: 3.3mm; }
+.flow i { width: 3.2mm; height: 3.2mm; border-radius: 50%; border: 0.5mm solid var(--line-strong); justify-self: center; }
+.flow li.go { font-weight: 600; }
+.flow li.go i { width: 4.6mm; height: 4.6mm; border: 0; background: var(--accent); }
+.flow li.ok i { border: 0; background: var(--ok); }
+.result { display: flex; align-items: baseline; gap: 3mm; margin-top: 3.4mm; padding-top: 3mm; border-top: 0.3mm solid var(--line); }
+.result .big { color: var(--ok); font-size: 9.5mm; white-space: nowrap; }
+.result p { font-size: 3.2mm; }
+.result s { color: var(--muted); }
+.revoke { margin-top: 2.4mm; font-size: 3.1mm; color: var(--muted); }
+.foot { display: flex; justify-content: space-between; gap: 6mm; padding: 4mm 14mm 6mm; font-size: 2.9mm; color: var(--muted); border-top: 0.3mm solid var(--line); margin-top: auto; }
+.arch { position: relative; }
+.arch svg { display: block; width: 182mm; height: 84mm; }
+.arch text { font-family: var(--sans); fill: var(--ink); }
+.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3mm; margin-top: 3mm; }
+.fact { display: flex; align-items: baseline; gap: 2.4mm; padding: 2.4mm 3mm; background: var(--paper-2); border-radius: 1.6mm; }
+.fact b { font-size: 5.6mm; font-weight: 600; letter-spacing: -.02em; white-space: nowrap; }
+.fact span { font-size: 3.1mm; color: var(--muted); line-height: 1.25; }
+.teams { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3mm; }
+.team { border-top: 0.6mm solid var(--ink); padding-top: 2.2mm; display: grid; gap: 1mm; align-content: start; }
+.team .k { font-size: 3.1mm; color: var(--muted); }
+.team b { font-size: 7.4mm; font-weight: 600; letter-spacing: -.02em; line-height: 1.05; white-space: nowrap; }
+.team b small { font-size: 3.8mm; margin-left: 0.8mm; letter-spacing: 0; }
+.team p { font-size: 3.2mm; line-height: 1.35; }
+.c-compare { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); }
+table { width: 100%; border-collapse: collapse; font-size: 3.15mm; line-height: 1.3; }
+th, td { text-align: left; vertical-align: top; padding: 1.5mm 2mm 1.5mm 0; border-bottom: 0.3mm solid var(--line); }
+thead th { font-size: 3.1mm; color: var(--muted); font-weight: 500; border-bottom-color: var(--line-strong); }
+thead th.lo { color: var(--accent-text); font-weight: 600; }
+tbody th { font-weight: 600; width: 22mm; }
+td.lo { font-weight: 500; }
+.sizes { display: grid; gap: 2mm; }
+.size { padding: 2mm 2.6mm; border: 0.3mm solid var(--line); border-radius: 1.6mm; }
+.size b { display: block; font-size: 3.6mm; font-weight: 600; }
+.size span { font-size: 3.1mm; color: var(--muted); }
+.trial { background: var(--band); color: var(--on-band); margin-top: auto; padding: 7mm 14mm 7mm; display: grid; gap: 4.4mm; }
+.trial h3 { font-size: 5.6mm; }
+.weeks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3mm; }
+.wk { border-top: 0.6mm solid var(--accent); padding-top: 2mm; }
+.wk .k { font-size: 3.1mm; color: var(--on-band-muted); }
+.wk b { display: block; font-size: 3.6mm; font-weight: 600; margin: .4mm 0 .6mm; }
+.wk p { font-size: 3.1mm; color: var(--on-band-muted); line-height: 1.35; }
+.contact { display: flex; justify-content: space-between; align-items: end; gap: 6mm; border-top: 0.3mm solid rgba(243,244,242,.2); padding-top: 3.6mm; }
+.contact p { font-size: 3.2mm; color: var(--on-band-muted); max-width: 95mm; }
+.contact .who { text-align: right; font-size: 3.6mm; color: var(--on-band); }
+.contact .who b { display: block; font-size: 4.6mm; font-weight: 600; }
+.contact .who span { font-family: var(--mono); font-size: 3.3mm; }
+@page { size: A4; margin: 0; }
+@media print {
+  html, body { background: #fff; }
+  .desk { padding: 0; gap: 0; display: block; }
+  .hint { display: none; }
+  .sheet { box-shadow: none; zoom: 1; break-after: page; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .sheet:last-child { break-after: auto; }
+}
+</style>
+</head>
+<body>
+<main class="desk">
+<p class="hint">Two A4 pages. Print or save as PDF at 100% with no margins.</p>
+
+<!-- Sheet 1 · what it is and how it works -->
+<article class="sheet" aria-label="Page 1 of 2">
+  <header class="band">
+    <div class="mark"><b>Light<span>·</span>Ops</b><span>from Factor IO</span></div>
+    <h1>Find the few security holes that matter. <em>Fix them only when you say yes.</em></h1>
+    <p class="lede">Light Ops is software that runs on your own servers, inside your own data centre. Every day it checks your systems, tells you plainly what is dangerous, prepares the fix, and then waits for one of your people to approve it.</p>
+  </header>
+
+  <div class="body">
+    <section class="sec">
+      <h3>Attackers move in minutes. Fixes take weeks.</h3>
+      <div class="cols c-problem">
+        <div>
+          <div class="race">
+            <span class="who">Attacker</span>
+            <div class="track"><div class="fill atk"></div><span class="v atk">11 minutes</span></div>
+            <span class="who">Your team</span>
+            <div class="track"><div class="fill team"></div><span class="v team">about 14 days</span></div>
+            <p class="race-cap">Drawn to scale. The attacker's 11 minutes is the small black mark.</p>
+          </div>
+          <p class="why">When a weakness becomes public, attackers can be inside a server 11 minutes later. In most companies the fix takes about two weeks, because someone has to notice it, check it, get approval, schedule it and patch it.</p>
+        </div>
+        <div class="flood">
+          <div class="big">42,180</div>
+          <p>security warnings in our example. Each one looks urgent, so the few that matter get lost in the pile.</p>
+          <div class="ai">
+            <h4>AI could help, but the usual options fall short</h4>
+            <ul>
+              <li>A public AI service means sending your code and server details outside the company.</li>
+              <li>A general-purpose AI on your own hardware raises false alarms on almost everything.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h3>What Light Ops does for you</h3>
+      <div class="steps">
+        <div class="step">
+          <svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="15" cy="15" r="9" fill="none" stroke="#121417" stroke-width="3"/><path d="M22 22l9 9" stroke="#121417" stroke-width="3.4" stroke-linecap="round"/></svg>
+          <h4>Finds what is real</h4>
+          <p>Checks which warnings could actually reach your systems, and sets the rest aside.</p>
+        </div>
+        <div class="step">
+          <svg viewBox="0 0 36 36" aria-hidden="true"><rect x="4" y="5" width="28" height="6" rx="2" fill="#121417"/><rect x="4" y="15" width="20" height="6" rx="2" fill="#555B62"/><rect x="4" y="25" width="12" height="6" rx="2" fill="#C9CDD1"/></svg>
+          <h4>Puts it in order</h4>
+          <p>Gives every server one clear risk level. If a check cannot run, it says "unknown", never "safe".</p>
+        </div>
+        <div class="step">
+          <svg viewBox="0 0 36 36" aria-hidden="true"><rect x="7" y="4" width="22" height="28" rx="3" fill="none" stroke="#121417" stroke-width="3"/><path d="M12 13h12M12 19h12M12 25h7" stroke="#121417" stroke-width="2.6" stroke-linecap="round"/></svg>
+          <h4>Prepares the fix</h4>
+          <p>Writes a step-by-step plan, with a way to undo it if needed.</p>
+        </div>
+        <div class="step go">
+          <svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" fill="#FF5A1F"/><path d="M11 18.5l5 5 9-10" fill="none" stroke="#121417" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <h4>Waits for your yes</h4>
+          <p>Nothing changes until your engineer approves. Afterwards it tests again and keeps a record.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cols c-even">
+      <div class="sec">
+        <h3>From 42,180 warnings to the 3 that matter</h3>
+        <div class="funnel">
+          <div class="frow"><div class="bar" style="width:100%">all warnings published</div><span class="n">42,180</span></div>
+          <div class="frow"><div class="bar" style="width:62%">affect software you have</div><span class="n">412</span></div>
+          <div class="frow"><div class="bar" style="width:36%">attackers already use</div><span class="n">19</span></div>
+          <div class="frow hit"><div class="bar" style="width:16%">can reach you</div><span class="n">3</span></div>
+        </div>
+        <p class="note" style="margin-top:2.4mm">Bars shortened to fit the page. Only the last 3 need a person's time.</p>
+      </div>
+      <div class="sec">
+        <h3>How one fix happens</h3>
+        <ol class="flow">
+          <li><i></i>A real weakness is found</li>
+          <li><i></i>It is checked, without changing anything</li>
+          <li><i></i>A fix plan is written, with a way back</li>
+          <li class="go"><i></i>Your engineer says Go</li>
+          <li><i></i>Only the approved steps run</li>
+          <li class="ok"><i></i>It is tested again and recorded</li>
+        </ol>
+        <div class="result"><span class="big">&lt; 15 min</span><p>from found to fixed and proven in our example, <s>about 14 days</s> before.</p></div>
+        <p class="revoke">If anyone changes the plan after the Go, the approval is cancelled and work stops until someone approves again.</p>
+      </div>
+    </section>
+  </div>
+
+  <footer class="foot"><span>Figures come from one worked example. Your numbers will depend on your systems.</span><span>Light Ops · 1 / 2</span></footer>
+</article>
+
+<!-- Sheet 2 · how it fits and why you need it -->
+<article class="sheet" aria-label="Page 2 of 2">
+  <header class="band">
+    <div class="mark"><b>Light<span>·</span>Ops</b><span>How it fits with what you have</span></div>
+    <h2>It sits beside the systems you already run.</h2>
+    <p class="lede">Light Ops comes as one ready-made virtual machine. Your team installs it on your own servers in about 15 minutes. Your scanners, monitoring and patch tools stay where they are.</p>
+  </header>
+
+  <div class="body">
+    <section class="sec arch" aria-label="How Light Ops sits inside your data centre">
+      <svg viewBox="0 0 182 84" role="img" aria-labelledby="arch-t">
+        <title id="arch-t">Inside your data centre, the Light Ops appliance looks at your servers without changing them. Changes reach your servers only through your engineer's yes. The only outside connection is licence activation with Factor IO.</title>
+        <defs>
+          <marker id="ah-g" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L6 3L0 6z" fill="#555B62"/></marker>
+          <marker id="ah-o" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L6 3L0 6z" fill="#FF5A1F"/></marker>
+        </defs>
+        <rect x="0.5" y="0.5" width="141" height="83" rx="3" fill="#F3F4F2" stroke="#121417" stroke-width="0.4"/>
+        <text x="5" y="7" font-size="3.4" font-weight="600">Your data centre</text>
+        <text x="5" y="11.2" font-size="2.7" fill="#555B62" style="fill:#555B62">Everything inside this line stays inside.</text>
+
+        <text x="5" y="20" font-size="3" font-weight="600">Your servers and applications</text>
+        <g>
+          <rect x="5" y="23" width="44" height="8" rx="1.2" fill="#fff" stroke="#121417" stroke-width="0.3"/><circle cx="9" cy="27" r="1" fill="#1D7A4B"/><path d="M13 27h20" stroke="#C9CDD1" stroke-width="1.2" stroke-linecap="round"/>
+          <rect x="5" y="33" width="44" height="8" rx="1.2" fill="#fff" stroke="#121417" stroke-width="0.3"/><circle cx="9" cy="37" r="1" fill="#1D7A4B"/><path d="M13 37h20" stroke="#C9CDD1" stroke-width="1.2" stroke-linecap="round"/>
+          <rect x="5" y="43" width="44" height="8" rx="1.2" fill="#fff" stroke="#121417" stroke-width="0.3"/><circle cx="9" cy="47" r="1" fill="#1D7A4B"/><path d="M13 47h20" stroke="#C9CDD1" stroke-width="1.2" stroke-linecap="round"/>
+        </g>
+
+        <text x="5" y="62" font-size="3" font-weight="600">Your current tools, kept as they are</text>
+        <g font-size="2.8">
+          <rect x="5" y="65" width="19" height="7" rx="3.5" fill="#fff" stroke="#555B62" stroke-width="0.3" stroke-dasharray="1 0.8"/><text x="14.5" y="69.6" text-anchor="middle">Scanner</text>
+          <rect x="26" y="65" width="22" height="7" rx="3.5" fill="#fff" stroke="#555B62" stroke-width="0.3" stroke-dasharray="1 0.8"/><text x="37" y="69.6" text-anchor="middle">Monitoring</text>
+          <rect x="50" y="65" width="21" height="7" rx="3.5" fill="#fff" stroke="#555B62" stroke-width="0.3" stroke-dasharray="1 0.8"/><text x="60.5" y="69.6" text-anchor="middle">Patch tool</text>
+        </g>
+
+        <path d="M80 28H51" stroke="#555B62" stroke-width="0.45" stroke-dasharray="1.4 1" marker-end="url(#ah-g)" fill="none"/>
+        <text x="65.5" y="25.6" font-size="2.6" text-anchor="middle" fill="#555B62" style="fill:#555B62">looks, changes nothing</text>
+        <path d="M80 47H51" stroke="#FF5A1F" stroke-width="0.8" marker-end="url(#ah-o)" fill="none"/>
+        <text x="65.5" y="44.6" font-size="2.6" text-anchor="middle" font-weight="600" fill="#C0410E" style="fill:#C0410E">only approved steps</text>
+
+        <rect x="80" y="15" width="57" height="45" rx="2.5" fill="#FFF0E8" stroke="#FF5A1F" stroke-width="0.7"/>
+        <text x="84" y="21.6" font-size="3.9" font-weight="600" fill="#C0410E" style="fill:#C0410E">Light Ops</text>
+        <text x="104.5" y="21.6" font-size="2.6" fill="#555B62" style="fill:#555B62">one virtual machine</text>
+        <g font-size="2.8">
+          <rect x="84" y="24.5" width="49" height="6.4" rx="1.2" fill="#fff"/><text x="86.5" y="28.7">Security AI, on your own hardware</text>
+          <rect x="84" y="32.2" width="49" height="6.4" rx="1.2" fill="#fff"/><text x="86.5" y="36.4">Daily list of known weaknesses, signed</text>
+          <rect x="84" y="43.8" width="49" height="6.4" rx="1.2" fill="#FF5A1F"/><text x="86.5" y="48" font-weight="600">Approval gate</text>
+          <rect x="84" y="51.5" width="49" height="6.4" rx="1.2" fill="#fff"/><text x="86.5" y="55.7">Record of every change</text>
+        </g>
+        <path d="M80 47H84" stroke="#FF5A1F" stroke-width="0.8"/>
+
+        <path d="M92 71V51.5" stroke="#FF5A1F" stroke-width="0.8" marker-end="url(#ah-o)" fill="none" transform="translate(0 0)"/>
+        <circle cx="92" cy="73.6" r="2.3" fill="#121417"/>
+        <path d="M87.6 82.6c0-3.4 2-5.4 4.4-5.4s4.4 2 4.4 5.4" fill="#121417"/>
+        <text x="98.5" y="74.6" font-size="3" font-weight="600">Your engineer</text>
+        <text x="98.5" y="78.6" font-size="2.7" fill="#555B62" style="fill:#555B62">says yes or no to each plan</text>
+
+        <path d="M137 22H150" stroke="#555B62" stroke-width="0.45" stroke-dasharray="0.5 1" stroke-linecap="round" fill="none"/>
+        <rect x="150" y="15" width="31" height="14" rx="2" fill="#fff" stroke="#555B62" stroke-width="0.3"/>
+        <text x="165.5" y="21" font-size="3.2" font-weight="600" text-anchor="middle">Factor IO</text>
+        <text x="165.5" y="25.4" font-size="2.6" text-anchor="middle" fill="#555B62" style="fill:#555B62">outside, online</text>
+        <text x="150" y="35" font-size="2.7" font-weight="600">Licence activation only.</text>
+        <text x="150" y="39" font-size="2.7" fill="#555B62" style="fill:#555B62">Your code, servers and</text>
+        <text x="150" y="42.8" font-size="2.7" fill="#555B62" style="fill:#555B62">findings stay inside.</text>
+      </svg>
+      <div class="facts">
+        <div class="fact"><b>15 min</b><span>about, to install on your own servers</span></div>
+        <div class="fact"><b>100%</b><span>of the AI runs on your own hardware</span></div>
+        <div class="fact"><b>0 bytes</b><span>of your data leave your building</span></div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h3>What changes for each team</h3>
+      <div class="teams">
+        <div class="team"><span class="k">Security team</span><b>3</b><p>warnings worth a person's time, out of 42,180.</p></div>
+        <div class="team"><span class="k">Management</span><b>&lt; 15<small>min</small></b><p>from found to fixed and proven, down from about 14 days.</p></div>
+        <div class="team"><span class="k">IT operations</span><b>1<small>yes</small></b><p>per plan, not a question for every command. Nothing outside the plan can run.</p></div>
+        <div class="team"><span class="k">Audit and compliance</span><b>1<small>record</small></b><p>for every change: the plan, who approved it, and the result.</p></div>
+      </div>
+    </section>
+
+    <section class="cols c-compare">
+      <div class="sec">
+        <h3>Compared with a periodic security scan</h3>
+        <table>
+          <thead><tr><th scope="col"></th><th scope="col">A typical scan</th><th scope="col" class="lo">Light Ops</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">How often</th><td>A snapshot, often monthly or quarterly</td><td class="lo">Every server, at least once a day</td></tr>
+            <tr><th scope="row">What you get</th><td>Every warning that matches a version number</td><td class="lo">One risk level per server, real threats first</td></tr>
+            <tr><th scope="row">If a check fails</th><td>A scan that could not log in can look clean</td><td class="lo">Marked unknown, never shown as safe</td></tr>
+            <tr><th scope="row">Who fixes it</th><td>Your team works it out by hand, later</td><td class="lo">A ready plan with a way back. You say Go.</td></tr>
+            <tr><th scope="row">Proof it worked</th><td>Wait for the next scan</td><td class="lo">Tested again right away, with a record</td></tr>
+          </tbody>
+        </table>
+        <p class="note" style="margin-top:2mm">Keep the scan your auditors ask for. Light Ops does what comes after it.</p>
+      </div>
+      <div class="sec">
+        <h3>What size do you need?</h3>
+        <div class="sizes">
+          <div class="size"><b>Up to 250 virtual machines</b><span>1 AI server with 1 or 2 GPUs, plus 3 platform servers</span></div>
+          <div class="size"><b>Up to 1,000</b><span>2 AI servers with 4 GPUs, plus 4 to 6 platform servers</span></div>
+          <div class="size"><b>5,000 or more</b><span>An AI rack with 8 GPUs, plus 8 or more platform servers</span></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="trial" aria-label="Try it for 30 days">
+    <h3>Try it for 30 days, on your own systems</h3>
+    <div class="weeks">
+      <div class="wk"><span class="k">Week 1</span><b>Install</b><p>Light Ops starts on your own servers.</p></div>
+      <div class="wk"><span class="k">Week 2</span><b>Search your code</b><p>It looks for real problems, with no hints from us.</p></div>
+      <div class="wk"><span class="k">Week 3</span><b>Practise the yes</b><p>Your team approves, changes and cancels real plans.</p></div>
+      <div class="wk"><span class="k">Week 4</span><b>Decide</b><p>We size it for your estate and you sign off.</p></div>
+    </div>
+    <div class="contact">
+      <p>Made for organisations that must keep their data at home: banks, government, healthcare, telecom, energy and manufacturing.</p>
+      <div class="who"><b>Factor IO</b><span>admin@factor-io.com</span><br><span>studio.factor-io.com</span></div>
+    </div>
+  </section>
+</article>
+</main>
+<script>
+{
+  const fit = () => {
+    const w = 210 * 96 / 25.4;
+    const avail = document.documentElement.clientWidth - 32;
+    const z = Math.min(1, avail / w);
+    document.querySelectorAll('.sheet').forEach(s => s.style.setProperty('--z', z.toFixed(4)));
+  };
+  fit();
+  addEventListener('resize', fit);
+  addEventListener('beforeprint', () => document.querySelectorAll('.sheet').forEach(s => s.style.setProperty('--z', '1')));
+  addEventListener('afterprint', fit);
+}
+</script>
+</body>
+</html>

@@ -71,7 +71,7 @@ body { background: var(--desk); color: var(--ink); font-family: var(--sans); -we
 .step p { font-size: 3.2mm; color: var(--muted); }
 .step.go { border-color: var(--accent); background: var(--accent-soft); }
 .funnel { display: grid; gap: 2mm; }
-.frow { display: grid; grid-template-columns: 37mm minmax(0, 1fr) 15mm; gap: 2.4mm; align-items: center; }
+.frow { display: grid; grid-template-columns: 41mm minmax(0, 1fr) 15mm; gap: 2.4mm; align-items: center; }
 .frow .lb { font-size: 3.2mm; }
 .frow .bar { height: 5mm; border-radius: 1mm; background: #C9CDD1; }
 .frow .n { text-align: right; font-weight: 600; font-size: 4.4mm; font-variant-numeric: tabular-nums; }
@@ -87,7 +87,7 @@ body { background: var(--desk); color: var(--ink); font-family: var(--sans); -we
 .result { display: flex; align-items: baseline; gap: 3mm; margin-top: 3.4mm; padding-top: 3mm; border-top: 0.3mm solid var(--line); }
 .result .big { flex: none; color: var(--ok); font-size: 9.5mm; white-space: nowrap; }
 .result p { font-size: 3.2mm; }
-.result s { color: var(--muted); }
+.result s { color: var(--muted); white-space: nowrap; }
 .revoke { margin-top: 2.4mm; font-size: 3.1mm; color: var(--muted); }
 .foot { display: flex; justify-content: space-between; gap: 6mm; padding: 3.4mm 14mm 5mm; font-size: 2.9mm; color: var(--muted); border-top: 0.3mm solid var(--line); margin-top: auto; }
 .arch { position: relative; }
@@ -106,11 +106,12 @@ thead th { font-size: 3.1mm; color: var(--muted); font-weight: 500; border-botto
 thead th.lo { color: var(--accent-text); font-weight: 600; }
 tbody th { font-weight: 600; width: 27mm; }
 td.lo { font-weight: 500; }
-.sizes { display: grid; gap: 1.6mm; }
-.size { padding: 1.6mm 2.4mm; border: 0.3mm solid var(--line); border-radius: 1.6mm; }
-.size b { display: block; font-size: 3.6mm; font-weight: 600; }
+.sizes { display: grid; gap: 0; }
+.size { padding: 1.3mm 0 1.5mm; border-bottom: 0.3mm solid var(--line); }
+.size:first-child { border-top: 0.3mm solid var(--line-strong); }
+.size b { display: block; font-size: 3.4mm; font-weight: 600; }
 .size span { font-size: 3.1mm; color: var(--muted); }
-.trial { background: var(--band); color: var(--on-band); margin-top: auto; padding: 6mm 14mm 6mm; display: grid; gap: 3.6mm; }
+.trial { background: var(--band); color: var(--on-band); margin-top: auto; padding: 5.5mm 14mm 5.5mm; display: grid; gap: 3.4mm; }
 .trial h3 { font-size: 5.6mm; }
 .weeks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3mm; }
 .wk { border-top: 0.6mm solid var(--accent); padding-top: 2mm; }
@@ -219,7 +220,7 @@ td.lo { font-weight: 500; }
           <li><i></i>Only the approved steps run</li>
           <li class="ok"><i></i>It is tested again and recorded</li>
         </ol>
-        <div class="result"><span class="big">&lt; 15 min</span><p>from found to fixed and proven in our example, <s>about 14 days</s> before.</p></div>
+        <div class="result"><span class="big">&lt; 15 min</span><p>from found to fixed and proven in our example. Before: <s>about 14 days</s>.</p></div>
         <p class="revoke">If anyone changes the plan after the Go, the approval is cancelled and work stops until someone approves again.</p>
       </div>
     </section>
@@ -233,7 +234,7 @@ td.lo { font-weight: 500; }
   <header class="band">
     <div class="mark"><b>Light<span>·</span>Ops</b><span>How it fits with what you have</span></div>
     <h2>It sits beside the systems you already run.</h2>
-    <p class="lede">Light Ops comes as one ready-made virtual machine. Your team installs it on your own servers in about 15 minutes. Your scanners, monitoring and patch tools stay where they are.</p>
+    <p class="lede">Light Ops comes as one ready-made virtual machine that your team installs in about 15 minutes. Your scanners, monitoring and patch tools stay where they are.</p>
   </header>
 
   <div class="body">
@@ -305,9 +306,9 @@ td.lo { font-weight: 500; }
       <h3>What changes for each team</h3>
       <div class="teams">
         <div class="team"><span class="k">Security team</span><b>3</b><p>warnings worth a person's time, out of 42,180.</p></div>
-        <div class="team"><span class="k">Management</span><b>&lt; 15<small>min</small></b><p>from found to fixed and proven, down from about 14 days.</p></div>
-        <div class="team"><span class="k">IT operations</span><b>1<small>yes</small></b><p>per plan, not a question for every command. Nothing outside the plan can run.</p></div>
-        <div class="team"><span class="k">Audit and compliance</span><b>1<small>record</small></b><p>for every change: the plan, who approved it, and the result.</p></div>
+        <div class="team"><span class="k">Management</span><b>&lt; 15<small>min</small></b><p>from found to proven, down from about 14 days.</p></div>
+        <div class="team"><span class="k">IT operations</span><b>1<small>yes</small></b><p>per plan. Nothing outside the plan can run.</p></div>
+        <div class="team"><span class="k">Audit and compliance</span><b>1<small>record</small></b><p>per change: the plan, the approver, the result.</p></div>
       </div>
     </section>
 
@@ -329,9 +330,9 @@ td.lo { font-weight: 500; }
       <div class="sec">
         <h3>What size do you need?</h3>
         <div class="sizes">
-          <div class="size"><b>Up to 250 virtual machines</b><span>1 AI server with 1 or 2 GPUs, plus 3 platform servers</span></div>
-          <div class="size"><b>Up to 1,000</b><span>2 AI servers with 4 GPUs, plus 4 to 6 platform servers</span></div>
-          <div class="size"><b>5,000 or more</b><span>An AI rack with 8 GPUs, plus 8 or more platform servers</span></div>
+          <div class="size"><b>Up to 250 virtual machines</b><span>1 AI server (1 or 2 GPUs), 3 platform servers</span></div>
+          <div class="size"><b>Up to 1,000</b><span>2 AI servers (4 GPUs), 4 to 6 platform servers</span></div>
+          <div class="size"><b>5,000 or more</b><span>An AI rack (8 GPUs), 8 or more platform servers</span></div>
         </div>
       </div>
     </section>

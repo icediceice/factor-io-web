@@ -1,16 +1,6 @@
 {
   "runs": [
     {
-      "date": "2026-12-01",
-      "file": "light-ops-brief.html",
-      "macrostructure": "Focus Rail (print, two fixed A4 sheets) / nested Topology on sheet 2",
-      "accent": "#FF5A1F (Light Ops acting, the approval gate), #C0410E (accent text), #121417 (the threat and the ink bands), #1D7A4B (approved or proven)",
-      "theme": "light paper sheets in both schemes (print artefact); the desk around them follows the theme. site.css tokens, self-hosted Geist + Geist Mono via relative assets/fonts",
-      "gates": "not run as a numbered slop test; measured by render: headless Chromium print-to-PDF gives 2 pages (cmd_1796150799082_bd130714) and the full screenshot at 794px shows both sheets with no clipping or overlap (cmd_1796150800881_6fc79835)",
-      "critique": "not scored",
-      "notes": "Business-reader brief in plain English, built from light_ops_keynote.html figures only. Sheet 1: the 11-minute tick against the 14-day bar on one common scale, 42,180 warnings, why the usual AI options fall short, four jobs, the 42,180 to 3 narrowing (keynote stage labels, bars marked not to scale), how one fix happens with the Go step, under 15 min. Sheet 2: SVG of the appliance inside the customer data centre (read-only dashed arrow, orange approved-steps arrow through the engineer's yes, one dotted licence-activation line to Factor IO), team outcomes, scan comparison, sizing, 30-day trial and contact. Trap: a global min-width:0 let flex numbers shrink into their captions; big figures need flex:none."
-    },
-    {
       "date": "2026-11-18",
       "file": "local-ai-sizer.html",
       "macrostructure": "Workbench (Scoped refinement adding Stacked 20k+ Agent Session Controls, Per-Person Token Telemetry Grid, and KV-Cache Technique & Memory Telemetry Grid above the Cross-GPU Auto-Sizing & 60M TCO Ledgers)",

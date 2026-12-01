@@ -32,15 +32,15 @@ body { background: var(--desk); color: var(--ink); font-family: var(--sans); -we
 .sheet h1, .sheet h2, .sheet h3, .sheet p { margin: 0; }
 .sheet h1, .sheet h2, .sheet h3 { font-weight: 600; letter-spacing: -.015em; text-wrap: balance; }
 .sheet p { text-wrap: pretty; }
-.band { background: var(--band); color: var(--on-band); padding: 10mm 14mm 9mm; }
-.mark { display: flex; justify-content: space-between; align-items: baseline; font-size: 3.3mm; color: var(--on-band-muted); margin-bottom: 7mm; }
+.band { background: var(--band); color: var(--on-band); padding: 8mm 14mm 7.5mm; }
+.mark { display: flex; justify-content: space-between; align-items: baseline; font-size: 3.3mm; color: var(--on-band-muted); margin-bottom: 5mm; }
 .mark b { color: var(--on-band); font-size: 4.4mm; font-weight: 600; letter-spacing: -.01em; }
 .mark b span { color: var(--accent); }
 .band h1 { font-size: 9.6mm; line-height: 1.06; max-width: 160mm; }
 .band h1 em { font-style: normal; color: var(--accent); }
 .band h2 { font-size: 7.6mm; line-height: 1.08; max-width: 165mm; }
-.lede { margin-top: 4.5mm; font-size: 4mm; line-height: 1.45; color: var(--on-band); max-width: 168mm; }
-.body { flex: 1; display: flex; flex-direction: column; gap: 6mm; padding: 7mm 14mm 0; }
+.lede { margin-top: 3.6mm; font-size: 4mm; line-height: 1.45; color: var(--on-band); max-width: 168mm; }
+.body { display: flex; flex-direction: column; gap: 5mm; padding: 6mm 14mm 0; }
 .sec h3 { font-size: 4.9mm; line-height: 1.15; margin-bottom: 2.8mm; }
 .note { font-size: 3.1mm; color: var(--muted); }
 .cols { display: grid; gap: 8mm; }
@@ -65,16 +65,18 @@ body { background: var(--desk); color: var(--ink); font-family: var(--sans); -we
 .ai li { padding-left: 4mm; position: relative; }
 .ai li::before { content: ''; position: absolute; left: 0; top: 1.5mm; width: 2mm; height: 0.5mm; background: var(--ink); }
 .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3mm; }
-.step { border: 0.3mm solid var(--line-strong); border-radius: 2.2mm; padding: 3.4mm 3.4mm 3.6mm; display: flex; flex-direction: column; gap: 1.6mm; }
-.step svg { width: 9mm; height: 9mm; }
+.step { border: 0.3mm solid var(--line-strong); border-radius: 2.2mm; padding: 3mm 3mm 3.2mm; display: flex; flex-direction: column; gap: 1.6mm; }
+.step svg { width: 7.5mm; height: 7.5mm; }
 .step h4 { margin: 0; font-size: 3.7mm; font-weight: 600; line-height: 1.2; }
 .step p { font-size: 3.2mm; color: var(--muted); }
 .step.go { border-color: var(--accent); background: var(--accent-soft); }
 .funnel { display: grid; gap: 2mm; }
-.frow { display: grid; grid-template-columns: minmax(0, 1fr) 16mm; gap: 3mm; align-items: center; }
-.frow .bar { height: 6.4mm; border-radius: 1mm; background: #C9CDD1; display: flex; align-items: center; padding-left: 2.4mm; font-size: 3.1mm; white-space: nowrap; overflow: visible; }
+.frow { display: grid; grid-template-columns: 37mm minmax(0, 1fr) 15mm; gap: 2.4mm; align-items: center; }
+.frow .lb { font-size: 3.2mm; }
+.frow .bar { height: 5mm; border-radius: 1mm; background: #C9CDD1; }
 .frow .n { text-align: right; font-weight: 600; font-size: 4.4mm; font-variant-numeric: tabular-nums; }
-.frow.hit .bar { background: var(--accent); color: var(--ink); font-weight: 600; }
+.frow.hit .bar { background: var(--accent); }
+.frow.hit .lb { font-weight: 600; }
 .frow.hit .n { color: var(--accent-text); }
 .flow { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.5mm; }
 .flow li { display: grid; grid-template-columns: 5mm minmax(0, 1fr); gap: 2.4mm; align-items: center; font-size: 3.3mm; }
@@ -83,36 +85,32 @@ body { background: var(--desk); color: var(--ink); font-family: var(--sans); -we
 .flow li.go i { width: 4.6mm; height: 4.6mm; border: 0; background: var(--accent); }
 .flow li.ok i { border: 0; background: var(--ok); }
 .result { display: flex; align-items: baseline; gap: 3mm; margin-top: 3.4mm; padding-top: 3mm; border-top: 0.3mm solid var(--line); }
-.result .big { color: var(--ok); font-size: 9.5mm; white-space: nowrap; }
+.result .big { flex: none; color: var(--ok); font-size: 9.5mm; white-space: nowrap; }
 .result p { font-size: 3.2mm; }
 .result s { color: var(--muted); }
 .revoke { margin-top: 2.4mm; font-size: 3.1mm; color: var(--muted); }
-.foot { display: flex; justify-content: space-between; gap: 6mm; padding: 4mm 14mm 6mm; font-size: 2.9mm; color: var(--muted); border-top: 0.3mm solid var(--line); margin-top: auto; }
+.foot { display: flex; justify-content: space-between; gap: 6mm; padding: 3.4mm 14mm 5mm; font-size: 2.9mm; color: var(--muted); border-top: 0.3mm solid var(--line); margin-top: auto; }
 .arch { position: relative; }
-.arch svg { display: block; width: 182mm; height: 84mm; }
+.arch svg { display: block; width: 182mm; height: 80mm; }
 .arch text { font-family: var(--sans); fill: var(--ink); }
-.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3mm; margin-top: 3mm; }
-.fact { display: flex; align-items: baseline; gap: 2.4mm; padding: 2.4mm 3mm; background: var(--paper-2); border-radius: 1.6mm; }
-.fact b { font-size: 5.6mm; font-weight: 600; letter-spacing: -.02em; white-space: nowrap; }
-.fact span { font-size: 3.1mm; color: var(--muted); line-height: 1.25; }
 .teams { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3mm; }
 .team { border-top: 0.6mm solid var(--ink); padding-top: 2.2mm; display: grid; gap: 1mm; align-content: start; }
 .team .k { font-size: 3.1mm; color: var(--muted); }
 .team b { font-size: 7.4mm; font-weight: 600; letter-spacing: -.02em; line-height: 1.05; white-space: nowrap; }
 .team b small { font-size: 3.8mm; margin-left: 0.8mm; letter-spacing: 0; }
 .team p { font-size: 3.2mm; line-height: 1.35; }
-.c-compare { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); }
+.c-compare { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 6mm; }
 table { width: 100%; border-collapse: collapse; font-size: 3.15mm; line-height: 1.3; }
-th, td { text-align: left; vertical-align: top; padding: 1.5mm 2mm 1.5mm 0; border-bottom: 0.3mm solid var(--line); }
+th, td { text-align: left; vertical-align: top; padding: 1.3mm 2mm 1.3mm 0; border-bottom: 0.3mm solid var(--line); }
 thead th { font-size: 3.1mm; color: var(--muted); font-weight: 500; border-bottom-color: var(--line-strong); }
 thead th.lo { color: var(--accent-text); font-weight: 600; }
-tbody th { font-weight: 600; width: 22mm; }
+tbody th { font-weight: 600; width: 27mm; }
 td.lo { font-weight: 500; }
-.sizes { display: grid; gap: 2mm; }
-.size { padding: 2mm 2.6mm; border: 0.3mm solid var(--line); border-radius: 1.6mm; }
+.sizes { display: grid; gap: 1.6mm; }
+.size { padding: 1.6mm 2.4mm; border: 0.3mm solid var(--line); border-radius: 1.6mm; }
 .size b { display: block; font-size: 3.6mm; font-weight: 600; }
 .size span { font-size: 3.1mm; color: var(--muted); }
-.trial { background: var(--band); color: var(--on-band); margin-top: auto; padding: 7mm 14mm 7mm; display: grid; gap: 4.4mm; }
+.trial { background: var(--band); color: var(--on-band); margin-top: auto; padding: 6mm 14mm 6mm; display: grid; gap: 3.6mm; }
 .trial h3 { font-size: 5.6mm; }
 .weeks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3mm; }
 .wk { border-top: 0.6mm solid var(--accent); padding-top: 2mm; }
@@ -180,7 +178,7 @@ td.lo { font-weight: 500; }
         <div class="step">
           <svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="15" cy="15" r="9" fill="none" stroke="#121417" stroke-width="3"/><path d="M22 22l9 9" stroke="#121417" stroke-width="3.4" stroke-linecap="round"/></svg>
           <h4>Finds what is real</h4>
-          <p>Checks which warnings could actually reach your systems, and sets the rest aside.</p>
+          <p>Checks which warnings could really reach your systems.</p>
         </div>
         <div class="step">
           <svg viewBox="0 0 36 36" aria-hidden="true"><rect x="4" y="5" width="28" height="6" rx="2" fill="#121417"/><rect x="4" y="15" width="20" height="6" rx="2" fill="#555B62"/><rect x="4" y="25" width="12" height="6" rx="2" fill="#C9CDD1"/></svg>
@@ -195,7 +193,7 @@ td.lo { font-weight: 500; }
         <div class="step go">
           <svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" fill="#FF5A1F"/><path d="M11 18.5l5 5 9-10" fill="none" stroke="#121417" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <h4>Waits for your yes</h4>
-          <p>Nothing changes until your engineer approves. Afterwards it tests again and keeps a record.</p>
+          <p>Nothing changes until your engineer approves. Then it tests again and keeps a record.</p>
         </div>
       </div>
     </section>
@@ -204,10 +202,10 @@ td.lo { font-weight: 500; }
       <div class="sec">
         <h3>From 42,180 warnings to the 3 that matter</h3>
         <div class="funnel">
-          <div class="frow"><div class="bar" style="width:100%">all warnings published</div><span class="n">42,180</span></div>
-          <div class="frow"><div class="bar" style="width:62%">affect software you have</div><span class="n">412</span></div>
-          <div class="frow"><div class="bar" style="width:36%">attackers already use</div><span class="n">19</span></div>
-          <div class="frow hit"><div class="bar" style="width:16%">can reach you</div><span class="n">3</span></div>
+          <div class="frow"><span class="lb">All warnings published</span><div class="bar" style="width:100%"></div><span class="n">42,180</span></div>
+          <div class="frow"><span class="lb">Affect software you have</span><div class="bar" style="width:62%"></div><span class="n">412</span></div>
+          <div class="frow"><span class="lb">Attackers already use</span><div class="bar" style="width:36%"></div><span class="n">19</span></div>
+          <div class="frow hit"><span class="lb">Can actually reach you</span><div class="bar" style="width:12%"></div><span class="n">3</span></div>
         </div>
         <p class="note" style="margin-top:2.4mm">Bars shortened to fit the page. Only the last 3 need a person's time.</p>
       </div>
@@ -294,11 +292,6 @@ td.lo { font-weight: 500; }
         <text x="150" y="39" font-size="2.7" fill="#555B62" style="fill:#555B62">Your code, servers and</text>
         <text x="150" y="42.8" font-size="2.7" fill="#555B62" style="fill:#555B62">findings stay inside.</text>
       </svg>
-      <div class="facts">
-        <div class="fact"><b>15 min</b><span>about, to install on your own servers</span></div>
-        <div class="fact"><b>100%</b><span>of the AI runs on your own hardware</span></div>
-        <div class="fact"><b>0 bytes</b><span>of your data leave your building</span></div>
-      </div>
     </section>
 
     <section class="sec">
@@ -317,11 +310,11 @@ td.lo { font-weight: 500; }
         <table>
           <thead><tr><th scope="col"></th><th scope="col">A typical scan</th><th scope="col" class="lo">Light Ops</th></tr></thead>
           <tbody>
-            <tr><th scope="row">How often</th><td>A snapshot, often monthly or quarterly</td><td class="lo">Every server, at least once a day</td></tr>
-            <tr><th scope="row">What you get</th><td>Every warning that matches a version number</td><td class="lo">One risk level per server, real threats first</td></tr>
-            <tr><th scope="row">If a check fails</th><td>A scan that could not log in can look clean</td><td class="lo">Marked unknown, never shown as safe</td></tr>
-            <tr><th scope="row">Who fixes it</th><td>Your team works it out by hand, later</td><td class="lo">A ready plan with a way back. You say Go.</td></tr>
-            <tr><th scope="row">Proof it worked</th><td>Wait for the next scan</td><td class="lo">Tested again right away, with a record</td></tr>
+            <tr><th scope="row">How often</th><td>Monthly or quarterly</td><td class="lo">Every server, every day</td></tr>
+            <tr><th scope="row">What you get</th><td>Every possible warning</td><td class="lo">One risk level per server</td></tr>
+            <tr><th scope="row">If a check fails</th><td>It can look clean</td><td class="lo">Shown as unknown</td></tr>
+            <tr><th scope="row">Who fixes it</th><td>Your team, by hand, later</td><td class="lo">A ready plan. You say Go.</td></tr>
+            <tr><th scope="row">Proof it worked</th><td>Wait for the next scan</td><td class="lo">Tested again at once, recorded</td></tr>
           </tbody>
         </table>
         <p class="note" style="margin-top:2mm">Keep the scan your auditors ask for. Light Ops does what comes after it.</p>

@@ -122,7 +122,8 @@ td.lo { font-weight: 500; }
 .contact p { font-size: 3.2mm; color: var(--on-band-muted); max-width: 95mm; }
 .contact .who { text-align: right; font-size: 3.6mm; color: var(--on-band); }
 .contact .who b { display: block; font-size: 4.6mm; font-weight: 600; }
-.contact .who span { font-family: var(--mono); font-size: 3.3mm; }
+.contact .who span { font-family: var(--mono); font-size: 3.3mm; white-space: nowrap; }
+.contact .who { flex: none; }
 @page { size: A4; margin: 0; }
 @media print {
   html, body { background: #fff; }

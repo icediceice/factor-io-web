@@ -50,7 +50,7 @@ body { background: var(--desk); color: var(--ink); font-family: var(--sans); -we
 .race .who { font-weight: 600; font-size: 3.4mm; }
 .track { position: relative; height: 7mm; border-radius: 1mm; background: var(--paper-2); }
 .fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 1mm; }
-.fill.atk { width: 1.4mm; background: var(--ink); }
+.fill.atk { width: 0.6mm; background: var(--ink); }
 .fill.team { width: 100%; background: #C9CDD1; }
 .track .v { position: absolute; top: 50%; transform: translateY(-50%); font-size: 3.3mm; font-weight: 600; white-space: nowrap; }
 .track .v.atk { left: 3.6mm; }
@@ -155,9 +155,9 @@ td.lo { font-weight: 500; }
             <div class="track"><div class="fill atk"></div><span class="v atk">11 minutes</span></div>
             <span class="who">Your team</span>
             <div class="track"><div class="fill team"></div><span class="v team">about 14 days</span></div>
-            <p class="race-cap">Drawn to scale. The attacker's 11 minutes is the small black mark.</p>
+            <p class="race-cap">Same scale for both. 11 minutes is 0.05% of 14 days, so it ends almost at the start line (the black tick).</p>
           </div>
-          <p class="why">When a weakness becomes public, attackers can be inside a server 11 minutes later. In most companies the fix takes about two weeks, because someone has to notice it, check it, get approval, schedule it and patch it.</p>
+          <p class="why">In our example, an automated attack went from first scan to control of a server in 11 minutes. A usual patch cycle takes about 14 days, because someone has to check the warning, get approval, schedule the work and patch it.</p>
         </div>
         <div class="flood">
           <div class="big">42,180</div>
@@ -166,7 +166,7 @@ td.lo { font-weight: 500; }
             <h4>AI could help, but the usual options fall short</h4>
             <ul>
               <li>A public AI service means sending your code and server details outside the company.</li>
-              <li>A general-purpose AI on your own hardware raises false alarms on almost everything.</li>
+              <li>In our test, an untuned AI on your own hardware flagged every already-fixed case as a problem.</li>
             </ul>
           </div>
         </div>
@@ -179,7 +179,7 @@ td.lo { font-weight: 500; }
         <div class="step">
           <svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="15" cy="15" r="9" fill="none" stroke="#121417" stroke-width="3"/><path d="M22 22l9 9" stroke="#121417" stroke-width="3.4" stroke-linecap="round"/></svg>
           <h4>Finds what is real</h4>
-          <p>Checks which warnings could really reach your systems.</p>
+          <p>Checks which warnings your own code can really reach.</p>
         </div>
         <div class="step">
           <svg viewBox="0 0 36 36" aria-hidden="true"><rect x="4" y="5" width="28" height="6" rx="2" fill="#121417"/><rect x="4" y="15" width="20" height="6" rx="2" fill="#555B62"/><rect x="4" y="25" width="12" height="6" rx="2" fill="#C9CDD1"/></svg>
@@ -203,12 +203,12 @@ td.lo { font-weight: 500; }
       <div class="sec">
         <h3>From 42,180 warnings to the 3 that matter</h3>
         <div class="funnel">
-          <div class="frow"><span class="lb">All warnings published</span><div class="bar" style="width:100%"></div><span class="n">42,180</span></div>
-          <div class="frow"><span class="lb">Affect software you have</span><div class="bar" style="width:62%"></div><span class="n">412</span></div>
-          <div class="frow"><span class="lb">Attackers already use</span><div class="bar" style="width:36%"></div><span class="n">19</span></div>
-          <div class="frow hit"><span class="lb">Can actually reach you</span><div class="bar" style="width:12%"></div><span class="n">3</span></div>
+          <div class="frow"><span class="lb">Warnings in the feed</span><div class="bar" style="width:100%"></div><span class="n">42,180</span></div>
+          <div class="frow"><span class="lb">In software you installed</span><div class="bar" style="width:62%"></div><span class="n">412</span></div>
+          <div class="frow"><span class="lb">Already used by attackers</span><div class="bar" style="width:36%"></div><span class="n">19</span></div>
+          <div class="frow hit"><span class="lb">Reachable in your code</span><div class="bar" style="width:12%"></div><span class="n">3</span></div>
         </div>
-        <p class="note" style="margin-top:2.4mm">Bars shortened to fit the page. Only the last 3 need a person's time.</p>
+        <p class="note" style="margin-top:2.4mm">Bars not to scale. Only the last 3 need a person's time.</p>
       </div>
       <div class="sec">
         <h3>How one fix happens</h3>
@@ -273,7 +273,7 @@ td.lo { font-weight: 500; }
         <text x="104.5" y="20.2" font-size="2.6" fill="#555B62" style="fill:#555B62">one virtual machine</text>
         <g font-size="2.8">
           <rect x="84" y="22.5" width="49" height="6.2" rx="1.2" fill="#fff"/><text x="86.5" y="26.6">Security AI, on your own hardware</text>
-          <rect x="84" y="29.7" width="49" height="6.2" rx="1.2" fill="#fff"/><text x="86.5" y="33.8">Signed daily list of weaknesses</text>
+          <rect x="84" y="29.7" width="49" height="6.2" rx="1.2" fill="#fff"/><text x="86.5" y="33.8">Signed offline list of weaknesses</text>
           <rect x="84" y="36.9" width="49" height="6.2" rx="1.2" fill="#fff"/><text x="86.5" y="41">Record of every change</text>
           <rect x="84" y="44.1" width="49" height="6.2" rx="1.2" fill="#FF5A1F"/><text x="86.5" y="48.2" font-weight="600">Approval gate</text>
         </g>
@@ -296,7 +296,7 @@ td.lo { font-weight: 500; }
         <text x="148" y="52" font-size="5" font-weight="600">15 min</text>
         <text x="148" y="55.8" font-size="2.6" fill="#555B62" style="fill:#555B62">about, to install</text>
         <text x="148" y="63" font-size="5" font-weight="600">100%</text>
-        <text x="148" y="66.8" font-size="2.6" fill="#555B62" style="fill:#555B62">of the AI on your hardware</text>
+        <text x="148" y="66.8" font-size="2.6" fill="#555B62" style="fill:#555B62">of AI processing on your GPUs</text>
         <text x="148" y="74" font-size="5" font-weight="600" fill="#1D7A4B" style="fill:#1D7A4B">0 bytes</text>
         <text x="148" y="77.8" font-size="2.6" fill="#555B62" style="fill:#555B62">of your data leave</text>
       </svg>
@@ -306,7 +306,7 @@ td.lo { font-weight: 500; }
       <h3>What changes for each team</h3>
       <div class="teams">
         <div class="team"><span class="k">Security team</span><b>3</b><p>warnings worth a person's time, out of 42,180.</p></div>
-        <div class="team"><span class="k">Management</span><b>&lt; 15<small>min</small></b><p>from found to proven, down from about 14 days.</p></div>
+        <div class="team"><span class="k">Management</span><b>&lt; 15<small>min</small></b><p>from found to proven in our example, against a 14-day cycle.</p></div>
         <div class="team"><span class="k">IT operations</span><b>1<small>yes</small></b><p>per plan. Nothing outside the plan can run.</p></div>
         <div class="team"><span class="k">Audit and compliance</span><b>1<small>record</small></b><p>per change: the plan, the approver, the result.</p></div>
       </div>
@@ -330,9 +330,9 @@ td.lo { font-weight: 500; }
       <div class="sec">
         <h3>What size do you need?</h3>
         <div class="sizes">
-          <div class="size"><b>Up to 250 virtual machines</b><span>1 AI server, 1-2 GPUs, 3 servers</span></div>
-          <div class="size"><b>Up to 1,000</b><span>2 AI servers, 4 GPUs, 4-6 servers</span></div>
-          <div class="size"><b>5,000 or more</b><span>An AI rack, 8 GPUs, 8+ servers</span></div>
+          <div class="size"><b>Up to 250 virtual machines</b><span>1 GPU server, 1-2 GPUs, 3 platform servers</span></div>
+          <div class="size"><b>Up to 1,000</b><span>2 GPU servers, 4 GPUs, 4-6 platform servers</span></div>
+          <div class="size"><b>5,000 or more</b><span>GPU cluster, 8 GPUs, 8+ platform servers, Kubernetes</span></div>
         </div>
       </div>
     </section>

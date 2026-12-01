@@ -99,7 +99,7 @@ body { background: var(--desk); color: var(--ink); font-family: var(--sans); -we
 .team b { font-size: 7.4mm; font-weight: 600; letter-spacing: -.02em; line-height: 1.05; white-space: nowrap; }
 .team b small { font-size: 3.8mm; margin-left: 0.8mm; letter-spacing: 0; }
 .team p { font-size: 3.2mm; line-height: 1.35; }
-.c-compare { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 6mm; }
+.c-compare { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 6mm; }
 table { width: 100%; border-collapse: collapse; font-size: 3.15mm; line-height: 1.3; }
 th, td { text-align: left; vertical-align: top; padding: 1.3mm 2mm 1.3mm 0; border-bottom: 0.3mm solid var(--line); }
 thead th { font-size: 3.1mm; color: var(--muted); font-weight: 500; border-bottom-color: var(--line-strong); }
@@ -155,7 +155,7 @@ td.lo { font-weight: 500; }
             <div class="track"><div class="fill atk"></div><span class="v atk">11 minutes</span></div>
             <span class="who">Your team</span>
             <div class="track"><div class="fill team"></div><span class="v team">about 14 days</span></div>
-            <p class="race-cap">Same scale for both. 11 minutes is 0.05% of 14 days, so it ends almost at the start line (the black tick).</p>
+            <p class="race-cap">Same scale: 11 minutes is 0.05% of 14 days, just the black tick.</p>
           </div>
           <p class="why">In our example, an automated attack went from first scan to control of a server in 11 minutes. A usual patch cycle takes about 14 days, because someone has to check the warning, get approval, schedule the work and patch it.</p>
         </div>
@@ -296,7 +296,7 @@ td.lo { font-weight: 500; }
         <text x="148" y="52" font-size="5" font-weight="600">15 min</text>
         <text x="148" y="55.8" font-size="2.6" fill="#555B62" style="fill:#555B62">about, to install</text>
         <text x="148" y="63" font-size="5" font-weight="600">100%</text>
-        <text x="148" y="66.8" font-size="2.6" fill="#555B62" style="fill:#555B62">of AI processing on your GPUs</text>
+        <text x="148" y="66.8" font-size="2.6" fill="#555B62" style="fill:#555B62">of AI runs on your GPUs</text>
         <text x="148" y="74" font-size="5" font-weight="600" fill="#1D7A4B" style="fill:#1D7A4B">0 bytes</text>
         <text x="148" y="77.8" font-size="2.6" fill="#555B62" style="fill:#555B62">of your data leave</text>
       </svg>
@@ -332,7 +332,7 @@ td.lo { font-weight: 500; }
         <div class="sizes">
           <div class="size"><b>Up to 250 virtual machines</b><span>1 GPU server, 1-2 GPUs, 3 platform servers</span></div>
           <div class="size"><b>Up to 1,000</b><span>2 GPU servers, 4 GPUs, 4-6 platform servers</span></div>
-          <div class="size"><b>5,000 or more</b><span>GPU cluster, 8 GPUs, 8+ platform servers, Kubernetes</span></div>
+          <div class="size"><b>5,000 or more, on Kubernetes</b><span>GPU cluster, 8 GPUs, 8+ platform servers</span></div>
         </div>
       </div>
     </section>

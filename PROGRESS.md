@@ -1,9 +1,41 @@
 # Project: factor-io-web
 
 > Initialized: 2026-03-03 15:33
-> Last updated: 2026-11-09 (Light Ops keynote at 19 scenes: posture, compliance profiles, VA scan, red team, tools, benefits)
+> Last updated: 2026-12-01 (Light Ops 2-page A4 brief for business readers)
 
 ## Current Focus
+
+**Light Ops 2-page A4 brief for business readers (2026-12-01, plan `local:b4cc0746d8114792b15d3940d3f61503`).**
+- **What:** `light-ops-brief.html` is a standalone two-sheet A4 infographic in plain English, built with light-design. Sheet 1 covers what Light Ops is and how a fix happens:
+  - the 11-minute vs 14-day race on one common scale (the 11 minutes is a tick at the start line), scoped to the worked example;
+  - 42,180 warnings, and why public AI and an untuned local AI fall short;
+  - four jobs: find, rank, prepare, wait for a yes;
+  - the 42,180 to 3 narrowing, with the keynote's stages (in the feed, in installed software, used by attackers, reachable in your code) and bars labelled not to scale;
+  - six steps with "Your engineer says Go", under 15 minutes, and cancel-on-change.
+
+  Sheet 2 covers how it fits:
+  - an SVG of the appliance inside the customer's data centre, beside their servers and kept tools: a dashed read-only arrow, an orange approved-steps arrow through the engineer's yes, and one dotted "licence activation only" line to Factor IO;
+  - about 15 min to install, 100% of AI processing on their GPUs, a signed offline list of weaknesses, 0 bytes of data leave;
+  - team outcomes, a periodic-scan comparison, sizing, the 30-day trial and contact.
+
+  Every figure comes from `light_ops_keynote.html`. No hostnames, IPs or server names. On screen the sheets scale to the window; print is `@page A4`, margin 0.
+- **Files:** `light-ops-brief.html` (new), `.interface-design/log.json`, `PROGRESS.md`.
+- **Verification:**
+  - Headless Chromium print-to-PDF gives exactly 2 pages (`cmd_1796150799082_bd130714`).
+  - The full 794px screenshot (`cmd_1796150800881_6fc79835`) shows both sheets fitting with no clipping or overlap. Three earlier renders found and fixed a cut-off footer, a cut-off trial band, overlapping big numbers (global `min-width:0`) and an arrow through a diagram row.
+- **Next:**
+  - The operator reviews the wording, then decides whether to link it from the site and push.
+  - Thai version.
+- **Known issues:**
+  - Not published as a claude.ai Artifact: the Artifact tool was refused by the CLI Read deny rule.
+  - Verify-ship round 1 (peer) found 5 claim drifts from the keynote (scale wording, general vs example timings, funnel stage labels, a "daily" feed, "AI rack" sizing). All were fixed to the keynote wording.
+  - The "licence activation only; code, servers and findings stay inside" line is the operator's statement; no code was read to confirm it.
+  - The security page still lists Light Ops Box as "under development", while this brief sells it.
+  - The figures are from one worked example and are labelled that way.
+  - Smallest diagram text is 2.6mm (about 7.4pt) in print.
+  - Not checked in the operator's Chrome or in dark mode: only the desk changes, since the sheets are always paper.
+  - Not linked from any page yet.
+  - `docs/service-offer-spec.md` remains untracked user work.
 
 **Cat Countdown for iPhone released: iPhone/iPad scanners on `catcountdown.factor-io.com` go to the App Store (2026-11-20, plan `local:7af6c0abede0aa90428bdc3d9daf7373`).**
 - **What:** `catcountdown/worker/wrangler.toml` `APP_STORE_URL` = `https://apps.apple.com/us/app/cat-countdown/id6806591447`. The Worker's existing `iphone()` branch now 302s iPhone scanners on `/`, `/cat-countdown.html` and `/iphone` to the listing; iPads arrive through the page's `/iphone` hop. Android, desktop, crawlers, outside-Referer visitors and `/app` are unchanged. `cat-countdown.html`: the disabled iOS stub button is a live `<a data-store="ios">` App Store link, the release notice (`#iphone-release-notice`), QR caption, FAQ (HTML and JSON-LD) and CTA say it is on the App Store, and the header "Get the app" now jumps to `#get-app` (both store buttons) instead of Google Play. Studio copy (`content/{en,th}/site.json`, regenerated home and mobile-apps pages) and `llms.txt` drop "iPhone coming soon". `seo.js` `LASTMOD` 2026-11-20.

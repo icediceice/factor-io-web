@@ -1,9 +1,26 @@
 # Project: factor-io-web
 
 > Initialized: 2026-03-03 15:33
-> Last updated: 2026-12-01 (Light Ops 2-page A4 brief for business readers)
+> Last updated: 2026-12-02 (Light Ops sales-focused EN/TH 2-page A4 brief rework)
 
 ## Current Focus
+
+**Light Ops sales-focused 2-page A4 brief rework in EN + native Thai (2026-12-02, plan `local:3f9bca8c69111c11a12895447b321d04`).**
+- **What:** Reworked `light-ops-brief.html` into a sales-focused, zero-prose 2-page A4 brief in both English and native Thai (`?lang=th` URL param + `EN | ไทย` toolbar toggle hidden in print, self-hosted `IBM Plex Sans Thai` 400/500/600 alongside `Geist` + `Geist Mono`). Reframed around a 24/7 sovereign appliance watching the whole platform beyond Cyber-Sec, contrasting concretely against a normal local AI (chat/LLM on GPU) and human shift work:
+  - **Sheet 1:** Ink header with 4 KPIs (`24/7`, `< 15 min`, `1 Go`, `0 bytes`); 5-row concrete **Normal Local AI vs Light Ops** contrast (prompt-wait vs 24/7 watch, paste-only vs live read-only view, `0/75` vs `75/75` patched pairs and `42,180 -> 3`, advice/unsafe shell vs hard Go gate + rollback, zero proof vs immediate retest + signed receipt); **4 daily platform jobs beyond Cyber-Sec** (Infra & Service Health, Config & Compliance Drift with broken-check=`unknown`, Real Exposure Triage, Governed Change & Proof); **Human shifts & Normal Local AI comparison** (`40 hrs/wk` 8x5 engineer vs `168 hrs/wk` = `4.2x` watch hours, `11 min` attacker vs `< 15 min` Light Ops vs `~14 days` manual cycle, noise-cut funnel strip, and 3-way table).
+  - **Sheet 2:** Upgraded bilingual sovereign architecture SVG (`Your data centre`, `24/7 read-only watch`, `Approved steps only`, `1 VM · 24/7`, `Factor IO` licence activation only, `~15 min` / `100%` / `0 bytes`); 4 stakeholder outcome tiles (IT Operations `24/7`, Security Team `3`, Management `< 15 min`, Audit & Compliance `1 record`); 6-step human control loop with strict edit-cancels-Go rule + brand-neutral hardware sizing (`<= 250`, `<= 1,000`, `5,000+ VMs on Kubernetes`); 30-day proof of value and `tmana@factor-io.com` contact.
+- **Files:** `light-ops-brief.html`, `.interface-design/log.json`, `PROGRESS.md`.
+- **Verification:**
+  - Copy & i18n parity audit passed: 169 DOM `data-i18n` keys (HTML + SVG) matched 100% across 170 EN and 170 TH entries, zero banned phrases, zero em/en-dashes, `tmana@factor-io.com` present and `admin@factor-io.com` absent (`cmd_1796181799694_13aac38e`).
+  - Headless Chromium print-to-PDF verified exact 2 A4 pages for both EN (`445,769 B`, `cmd_1796182022166_53086047`) and TH (`288,189 B`, `cmd_1796182023422_20d600ca`).
+  - Headless Chromium DOM & SVG geometry probe confirmed 0 overflow (`794x1123`), 0 sibling overlaps, 0 clipped bar labels, 0 SVG text-box overflows, balanced margins above bottom bands (`62.2px`/`86.7px` EN, `58.5px`/`79.4px` TH), and all 3 local fonts loaded (`cmd_1796182044949_a4b79c2b`). Full-height `794x2380` screenshots rendered to `/tmp/light-ops-brief-{en,th}.png` (`cmd_1796182024909_93dfc7c8`, `cmd_1796182026206_e94a643b`).
+- **Next:**
+  - Operator reviews the EN and TH copy/layout in browser or PDF, then decides when to link from site nav and push to `origin/main`.
+- **Known issues:**
+  - Offloaded screenshot PNGs could not be viewed inline via native `read_file` because the Antigravity pre-tool hook blocks native `read_file`; geometry, font loading, SVG text bounding boxes, and zero-overlap checks were proven programmatically in headless Chromium instead.
+  - The "licence activation only" boundary remains an operator-stated product fact; no appliance source code was inspected in this repo.
+  - `light-ops-brief.html` is not linked from site navigation yet, and `scripts/build-site.mjs` was not run.
+  - `docs/service-offer-spec.md` remains untracked user work.
 
 **Light Ops 2-page A4 brief for business readers (2026-12-01, plan `local:b4cc0746d8114792b15d3940d3f61503`).**
 - **What:** `light-ops-brief.html` is a standalone two-sheet A4 infographic in plain English, built with light-design. Sheet 1 covers what Light Ops is and how a fix happens:

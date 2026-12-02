@@ -5,130 +5,266 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
 <title>Light Ops Brief</title>
-<meta name="description" content="A two-page introduction to Light Ops: what it does, how it fits inside your own data centre, and how to try it for 30 days.">
+<meta name="description" content="A two-page sales brief for Light Ops: a 24/7 sovereign operations appliance watching platform health, config drift, compliance, and security, with actions gated on human Go.">
 <style>
-/* light-design · macrostructure: Focus Rail (print, two A4 sheets) / nested Topology on sheet 2 · density: balanced · depth: borders-only, one ink band per sheet
- * VOICE work, a printed brief for business readers · IDEA a fix only moves through a person's yes · PICTURE sheet 1 the 11-minute dot against the 14-day bar; sheet 2 the appliance inside your walls
- * COLOUR site.css paper, ink and orange; orange = Light Ops acting, ink = the threat, green = approved or proven · TYPE Geist 600 + Geist 400
- * LAYOUT fixed 210x297mm sheets; on screen they scale to the window, in print they are the page */
+/* light-design · macrostructure: Focus Rail (print, two A4 sheets) / nested Topology on sheet 2 · density: balanced · depth: borders-only, ink bands
+ * VOICE executive & technical sales brief, zero prose · IDEA 24/7 platform-watching appliance vs idle local AI and 8x5 shifts; changes run only on your Go
+ * COLOUR site.css paper, ink and orange; orange = Light Ops active/gate, ink = baseline/threat, green = verified/0-bytes · TYPE Geist + IBM Plex Sans Thai
+ * LAYOUT fixed 210x297mm A4 sheets; screen scales with --z, print renders exact two pages in EN and TH */
 @font-face { font-family: 'Geist'; src: url(assets/fonts/geist-latin.woff2) format('woff2'); font-weight: 300 700; font-display: block; }
 @font-face { font-family: 'Geist Mono'; src: url(assets/fonts/geist-mono-latin.woff2) format('woff2'); font-weight: 400 600; font-display: block; }
+@font-face { font-family: 'IBM Plex Sans Thai'; src: url(assets/fonts/plex-thai-400.woff2) format('woff2'); font-weight: 400; font-display: block; }
+@font-face { font-family: 'IBM Plex Sans Thai'; src: url(assets/fonts/plex-thai-500.woff2) format('woff2'); font-weight: 500; font-display: block; }
+@font-face { font-family: 'IBM Plex Sans Thai'; src: url(assets/fonts/plex-thai-600.woff2) format('woff2'); font-weight: 600; font-display: block; }
 :root {
-  --desk: #E3E5E2; --desk-ink: #3D4249;
+  --desk: #E3E5E2; --desk-ink: #3D4249; --desk-card: rgba(255,255,255,.78); --desk-line: rgba(18,20,23,.14);
   --paper: #FFFFFF; --paper-2: #F3F4F2; --ink: #121417; --muted: #555B62; --line: rgba(18,20,23,.14); --line-strong: rgba(18,20,23,.32);
   --accent: #FF5A1F; --accent-text: #C0410E; --accent-soft: #FFF0E8;
   --ok: #1D7A4B; --ok-soft: #E6F3EC; --band: #121417; --on-band: #F3F4F2; --on-band-muted: #B4B9BF;
-  --sans: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif; --mono: 'Geist Mono', ui-monospace, Menlo, monospace;
+  --sans: 'Geist', 'IBM Plex Sans Thai', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'Geist Mono', ui-monospace, Menlo, monospace;
   color-scheme: light;
 }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --desk: #0E0F11; --desk-ink: #A0A5AB; color-scheme: dark; } }
-:root[data-theme="dark"] { --desk: #0E0F11; --desk-ink: #A0A5AB; color-scheme: dark; }
+html[lang="th"] {
+  --sans: 'IBM Plex Sans Thai', 'Geist', system-ui, -apple-system, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --desk: #0E0F11; --desk-ink: #A0A5AB; --desk-card: rgba(255,255,255,.07); --desk-line: rgba(255,255,255,.16);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --desk: #0E0F11; --desk-ink: #A0A5AB; --desk-card: rgba(255,255,255,.07); --desk-line: rgba(255,255,255,.16);
+  color-scheme: dark;
+}
 *, *::before, *::after { box-sizing: border-box; min-width: 0; }
 html, body { margin: 0; }
 body { background: var(--desk); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
-.desk { display: flex; flex-direction: column; align-items: center; gap: 24px; padding-block: 24px 40px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
-.hint { margin: 0; font-size: 14px; color: var(--desk-ink); text-align: center; }
-.sheet { width: 210mm; height: 297mm; background: var(--paper); color: var(--ink); position: relative; overflow: hidden; display: flex; flex-direction: column; font-size: 3.5mm; line-height: 1.42; box-shadow: 0 1px 2px rgba(0,0,0,.12), 0 8px 28px rgba(0,0,0,.12); zoom: var(--z, 1); }
-.sheet h1, .sheet h2, .sheet h3, .sheet p { margin: 0; }
+.desk {
+  display: flex; flex-direction: column; align-items: center; gap: 20px;
+  padding-block: 18px 40px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.desk-bar {
+  width: min(794px, 100%);
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px;
+  padding: 8px 12px; border-radius: 10px;
+  background: var(--desk-card); border: 1px solid var(--desk-line);
+}
+.hint { margin: 0; font-size: 13px; color: var(--desk-ink); }
+.desk-actions { display: flex; align-items: center; gap: 8px; flex: none; }
+.lang-toggle {
+  display: inline-flex; padding: 2px; border-radius: 7px;
+  border: 1px solid var(--desk-line); background: transparent;
+}
+.lang-toggle button {
+  appearance: none; border: 0; background: transparent; color: var(--desk-ink);
+  font-family: var(--sans); font-size: 12.5px; font-weight: 600;
+  padding: 4px 10px; border-radius: 5px; cursor: pointer;
+}
+.lang-toggle button.is-active { background: var(--band); color: var(--on-band); }
+.btn-print {
+  appearance: none; border: 1px solid var(--desk-line); background: var(--accent); color: #fff;
+  font-family: var(--sans); font-size: 12.5px; font-weight: 600;
+  padding: 5px 11px; border-radius: 7px; cursor: pointer;
+}
+.btn-print:hover { filter: brightness(0.95); }
+
+.sheet {
+  width: 210mm; height: 297mm; background: var(--paper); color: var(--ink);
+  position: relative; overflow: hidden; display: flex; flex-direction: column;
+  font-size: 3.35mm; line-height: 1.38;
+  box-shadow: 0 1px 2px rgba(0,0,0,.12), 0 8px 28px rgba(0,0,0,.12);
+  zoom: var(--z, 1);
+}
+html[lang="th"] .sheet { font-size: 3.25mm; line-height: 1.44; }
+.sheet h1, .sheet h2, .sheet h3, .sheet h4, .sheet p { margin: 0; }
 .sheet h1, .sheet h2, .sheet h3 { font-weight: 600; letter-spacing: -.015em; text-wrap: balance; }
-.sheet p { text-wrap: pretty; }
-.band { background: var(--band); color: var(--on-band); padding: 8mm 14mm 7.5mm; }
-.mark { display: flex; justify-content: space-between; align-items: baseline; font-size: 3.3mm; color: var(--on-band-muted); margin-bottom: 5mm; }
-.mark b { color: var(--on-band); font-size: 4.4mm; font-weight: 600; letter-spacing: -.01em; }
+html[lang="th"] .sheet h1, html[lang="th"] .sheet h2, html[lang="th"] .sheet h3 { letter-spacing: 0; }
+
+/* Header ink band */
+.band { background: var(--band); color: var(--on-band); padding: 6.5mm 13mm 6mm; }
+.mark { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; font-size: 3.15mm; color: var(--on-band-muted); margin-bottom: 3.6mm; }
+.mark b { color: var(--on-band); font-size: 4.3mm; font-weight: 600; letter-spacing: -.01em; flex: none; }
 .mark b span { color: var(--accent); }
-.band h1 { font-size: 9.6mm; line-height: 1.06; max-width: 160mm; }
-.band h1 em { font-style: normal; color: var(--accent); }
-.band h2 { font-size: 7.6mm; line-height: 1.08; max-width: 165mm; }
-.lede { margin-top: 3.6mm; font-size: 4mm; line-height: 1.45; color: var(--on-band); max-width: 168mm; }
-.body { display: flex; flex-direction: column; gap: 5mm; padding: 6mm 14mm 0; }
-.sec h3 { font-size: 4.9mm; line-height: 1.15; margin-bottom: 2.8mm; }
-.note { font-size: 3.1mm; color: var(--muted); }
-.cols { display: grid; gap: 8mm; }
-.c-problem { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
-.c-even { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-.race { display: grid; grid-template-columns: 22mm minmax(0, 1fr); gap: 2.4mm 3mm; align-items: center; }
-.race .who { font-weight: 600; font-size: 3.4mm; }
-.track { position: relative; height: 7mm; border-radius: 1mm; background: var(--paper-2); }
+.band h1 { font-size: 8.3mm; line-height: 1.09; max-width: 176mm; }
+html[lang="th"] .band h1 { font-size: 7.5mm; line-height: 1.22; }
+.band h1 em { font-style: normal; color: var(--accent); display: block; }
+.band h2 { font-size: 7.2mm; line-height: 1.12; max-width: 176mm; }
+html[lang="th"] .band h2 { font-size: 6.4mm; line-height: 1.22; }
+.lede { margin-top: 2.6mm; font-size: 3.6mm; line-height: 1.38; color: var(--on-band-muted); max-width: 176mm; }
+html[lang="th"] .lede { font-size: 3.45mm; line-height: 1.44; }
+
+.kpis {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3.5mm;
+  margin-top: 4.2mm; padding-top: 3.4mm; border-top: 0.3mm solid rgba(243,244,242,.2);
+}
+.kpi { display: flex; align-items: baseline; gap: 2mm; }
+.kpi .v {
+  flex: none; font-size: 5.8mm; font-weight: 600; letter-spacing: -.02em; line-height: 1;
+  color: var(--on-band); font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+html[lang="th"] .kpi .v { font-size: 5.1mm; letter-spacing: 0; }
+.kpi.accent .v { color: var(--accent); }
+.kpi.ok .v { color: #54D18E; }
+.kpi .l { font-size: 2.8mm; line-height: 1.25; color: var(--on-band-muted); }
+
+.body { display: flex; flex-direction: column; gap: 4.6mm; padding: 5mm 13mm 0; }
+.sec h3 { font-size: 4.55mm; line-height: 1.18; margin-bottom: 2.4mm; }
+html[lang="th"] .sec h3 { font-size: 4.35mm; line-height: 1.26; }
+.note { font-size: 2.95mm; color: var(--muted); }
+
+/* Sheet 1 Sec 1: Normal Local AI vs Light Ops */
+.vs-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4mm; }
+.vs-card { border-radius: 2.2mm; border: 0.35mm solid var(--line-strong); overflow: hidden; display: flex; flex-direction: column; }
+.vs-card.lo { border-color: var(--accent); border-width: 0.45mm; }
+.vs-head {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 2mm;
+  padding: 2.4mm 3.4mm; background: var(--paper-2); border-bottom: 0.3mm solid var(--line);
+}
+.vs-card.lo .vs-head { background: var(--accent-soft); border-bottom-color: rgba(255,90,31,.28); }
+.vs-head b { font-size: 3.7mm; font-weight: 600; color: var(--ink); }
+.vs-card.lo .vs-head b { color: var(--accent-text); }
+.vs-head span { font-size: 2.85mm; color: var(--muted); white-space: nowrap; flex: none; }
+.vs-list { list-style: none; margin: 0; padding: 1.8mm 3.4mm 2.2mm; display: grid; gap: 1.6mm; }
+.vs-list li {
+  display: grid; grid-template-columns: 3.4mm minmax(0, 1fr); gap: 2mm; align-items: start;
+  padding-bottom: 1.5mm; border-bottom: 0.25mm solid var(--line); font-size: 3.05mm; line-height: 1.32;
+}
+.vs-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+.vs-list .mk { font-weight: 700; font-size: 3.2mm; line-height: 1.25; text-align: center; }
+.vs-card.plain .mk { color: var(--muted); }
+.vs-card.lo .mk { color: var(--accent-text); }
+.vs-list .txt b { display: block; font-size: 3.2mm; font-weight: 600; color: var(--ink); }
+.vs-list .txt span { display: block; color: var(--muted); font-size: 2.95mm; }
+
+/* Sheet 1 Sec 2: Four platform jobs beyond Cyber-Sec */
+.jobs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3mm; }
+.job {
+  border: 0.3mm solid var(--line-strong); border-radius: 2.2mm;
+  padding: 2.8mm 3mm 3mm; display: flex; flex-direction: column; gap: 1.5mm;
+}
+.job.go { border-color: var(--accent); background: var(--accent-soft); }
+.job-top { display: flex; align-items: center; gap: 2mm; }
+.job svg { width: 6mm; height: 6mm; flex: none; }
+.job h4 { font-size: 3.4mm; font-weight: 600; line-height: 1.2; }
+.job ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.1mm; font-size: 2.95mm; color: var(--muted); line-height: 1.32; }
+.job.go ul { color: var(--ink); }
+.job li { padding-left: 2.6mm; position: relative; }
+.job li::before { content: ''; position: absolute; left: 0; top: 1.55mm; width: 1.2mm; height: 1.2mm; border-radius: 50%; background: var(--line-strong); }
+.job.go li::before { background: var(--accent-text); }
+
+/* Sheet 1 Sec 3: Human shifts + Local AI + Light Ops */
+.c-human { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.32fr); gap: 5.5mm; align-items: start; }
+.bars-wrap { display: flex; flex-direction: column; gap: 3.2mm; }
+.bar-group h4 { font-size: 3.15mm; font-weight: 600; color: var(--muted); margin-bottom: 1.5mm; }
+.bar-rows { display: grid; gap: 1.6mm; }
+.brow { display: grid; grid-template-columns: 27mm minmax(0, 1fr); gap: 2.2mm; align-items: center; }
+.brow .who { font-size: 3.05mm; font-weight: 600; white-space: nowrap; }
+.track { position: relative; height: 5.8mm; border-radius: 1mm; background: var(--paper-2); overflow: hidden; }
 .fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 1mm; }
-.fill.atk { width: 0.6mm; background: var(--ink); }
-.fill.team { width: 100%; background: #C9CDD1; }
-.track .v { position: absolute; top: 50%; transform: translateY(-50%); font-size: 3.3mm; font-weight: 600; white-space: nowrap; }
-.track .v.atk { left: 3.6mm; }
-.track .v.team { right: 2.5mm; }
-.race-cap { grid-column: 2; font-size: 3.1mm; color: var(--muted); }
-.why { margin-top: 3.6mm; font-size: 3.4mm; }
-.big { font-size: 11mm; font-weight: 600; letter-spacing: -.03em; line-height: 1; font-variant-numeric: tabular-nums; }
-.flood p { font-size: 3.4mm; margin-top: 1.4mm; }
-.ai { margin-top: 3.6mm; padding-top: 3mm; border-top: 0.3mm solid var(--line); }
-.ai h4 { margin: 0 0 1.6mm; font-size: 3.5mm; font-weight: 600; }
-.ai ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 1.6mm; font-size: 3.3mm; }
-.ai li { padding-left: 4mm; position: relative; }
-.ai li::before { content: ''; position: absolute; left: 0; top: 1.5mm; width: 2mm; height: 0.5mm; background: var(--ink); }
-.steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3mm; }
-.step { border: 0.3mm solid var(--line-strong); border-radius: 2.2mm; padding: 3mm 3mm 3.2mm; display: flex; flex-direction: column; gap: 1.6mm; }
-.step svg { width: 7.5mm; height: 7.5mm; }
-.step h4 { margin: 0; font-size: 3.7mm; font-weight: 600; line-height: 1.2; }
-.step p { font-size: 3.2mm; color: var(--muted); }
-.step.go { border-color: var(--accent); background: var(--accent-soft); }
-.funnel { display: grid; gap: 2mm; }
-.frow { display: grid; grid-template-columns: 41mm minmax(0, 1fr) 15mm; gap: 2.4mm; align-items: center; }
-.frow .lb { font-size: 3.2mm; }
-.frow .bar { height: 5mm; border-radius: 1mm; background: #C9CDD1; }
-.frow .n { text-align: right; font-weight: 600; font-size: 4.4mm; font-variant-numeric: tabular-nums; }
-.frow.hit .bar { background: var(--accent); }
-.frow.hit .lb { font-weight: 600; }
-.frow.hit .n { color: var(--accent-text); }
-.flow { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.5mm; }
-.flow li { display: grid; grid-template-columns: 5mm minmax(0, 1fr); gap: 2.4mm; align-items: center; font-size: 3.3mm; }
-.flow i { width: 3.2mm; height: 3.2mm; border-radius: 50%; border: 0.5mm solid var(--line-strong); justify-self: center; }
-.flow li.go { font-weight: 600; }
-.flow li.go i { width: 4.6mm; height: 4.6mm; border: 0; background: var(--accent); }
-.flow li.ok i { border: 0; background: var(--ok); }
-.result { display: flex; align-items: baseline; gap: 3mm; margin-top: 3.4mm; padding-top: 3mm; border-top: 0.3mm solid var(--line); }
-.result .big { flex: none; color: var(--ok); font-size: 9.5mm; white-space: nowrap; }
-.result p { font-size: 3.2mm; }
-.result s { color: var(--muted); white-space: nowrap; }
-.revoke { margin-top: 2.4mm; font-size: 3.1mm; color: var(--muted); }
-.foot { display: flex; justify-content: space-between; gap: 6mm; padding: 3.4mm 14mm 5mm; font-size: 2.9mm; color: var(--muted); border-top: 0.3mm solid var(--line); margin-top: auto; }
-.arch { position: relative; }
-.arch svg { display: block; width: 182mm; height: 80mm; }
+.fill.human { background: #C9CDD1; }
+.fill.atk { background: var(--ink); }
+.fill.lo { background: var(--accent); }
+.track .val {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  font-size: 2.95mm; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.track .val.in { left: 2mm; color: #fff; }
+.track .val.in-dark { left: 2mm; color: var(--ink); }
+.track .val.out { color: var(--ink); }
+.track .val.out-accent { color: var(--accent-text); }
+
+.funnel-pill {
+  padding: 2.1mm 2.6mm; border-radius: 1.6mm;
+  background: var(--paper-2); border: 0.3mm solid var(--line);
+  font-size: 2.85mm; line-height: 1.35;
+}
+.funnel-pill b { color: var(--accent-text); font-weight: 600; margin-right: 1mm; }
+.funnel-pill span { color: var(--ink); font-family: var(--mono); font-size: 2.7mm; }
+html[lang="th"] .funnel-pill span { font-family: var(--sans); font-size: 2.8mm; }
+
+table { width: 100%; border-collapse: collapse; font-size: 2.95mm; line-height: 1.3; }
+th, td { text-align: left; vertical-align: top; padding: 1.45mm 1.8mm 1.45mm 0; border-bottom: 0.3mm solid var(--line); }
+thead th { font-size: 2.85mm; color: var(--muted); font-weight: 600; border-bottom-color: var(--line-strong); padding-top: 0; }
+thead th.lo { color: var(--accent-text); }
+tbody th { font-weight: 600; width: 20mm; color: var(--ink); }
+td { color: var(--muted); }
+td.lo { color: var(--ink); font-weight: 600; }
+
+.foot {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 6mm;
+  padding: 2.8mm 13mm 4.2mm; font-size: 2.75mm; color: var(--muted);
+  border-top: 0.3mm solid var(--line); margin-top: auto;
+}
+.foot span:last-child { flex: none; white-space: nowrap; }
+
+/* Sheet 2: Architecture SVG + Stakeholders + Control/Sizing + Trial */
+.arch svg { display: block; width: 184mm; height: 76mm; }
 .arch text { font-family: var(--sans); fill: var(--ink); }
-.teams { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3mm; }
-.team { border-top: 0.6mm solid var(--ink); padding-top: 2.2mm; display: grid; gap: 1mm; align-content: start; }
-.team .k { font-size: 3.1mm; color: var(--muted); }
-.team b { font-size: 7.4mm; font-weight: 600; letter-spacing: -.02em; line-height: 1.05; white-space: nowrap; }
-.team b small { font-size: 3.8mm; margin-left: 0.8mm; letter-spacing: 0; }
-.team p { font-size: 3.2mm; line-height: 1.35; }
-.c-compare { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 6mm; }
-table { width: 100%; border-collapse: collapse; font-size: 3.15mm; line-height: 1.3; }
-th, td { text-align: left; vertical-align: top; padding: 1.3mm 2mm 1.3mm 0; border-bottom: 0.3mm solid var(--line); }
-thead th { font-size: 3.1mm; color: var(--muted); font-weight: 500; border-bottom-color: var(--line-strong); }
-thead th.lo { color: var(--accent-text); font-weight: 600; }
-tbody th { font-weight: 600; width: 27mm; }
-td.lo { font-weight: 500; }
+
+.teams { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3.4mm; }
+.team { border-top: 0.6mm solid var(--ink); padding-top: 2mm; display: grid; gap: 0.9mm; align-content: start; }
+.team.hi { border-top-color: var(--accent); }
+.team .k { font-size: 2.95mm; color: var(--muted); font-weight: 500; }
+.team .num-row { display: flex; align-items: baseline; gap: 1.2mm; }
+.team .big-n {
+  flex: none; font-size: 6.8mm; font-weight: 600; letter-spacing: -.02em; line-height: 1.05;
+  white-space: nowrap; font-variant-numeric: tabular-nums;
+}
+html[lang="th"] .team .big-n { font-size: 6.2mm; letter-spacing: 0; }
+.team.hi .big-n { color: var(--accent-text); }
+.team .unit { flex: none; font-size: 3.4mm; font-weight: 600; color: var(--ink); white-space: nowrap; }
+.team p { font-size: 2.95mm; line-height: 1.32; color: var(--muted); }
+
+.c-ctl { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: 6mm; align-items: start; }
+.flow { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.4mm; }
+.flow li { display: grid; grid-template-columns: 4.8mm minmax(0, 1fr); gap: 2.2mm; align-items: center; font-size: 3.1mm; line-height: 1.32; }
+.flow i { width: 2.9mm; height: 2.9mm; border-radius: 50%; border: 0.45mm solid var(--line-strong); justify-self: center; }
+.flow li.go { font-weight: 600; color: var(--accent-text); }
+.flow li.go i { width: 4.2mm; height: 4.2mm; border: 0; background: var(--accent); }
+.flow li.ok { font-weight: 600; color: var(--ok); }
+.flow li.ok i { border: 0; background: var(--ok); }
+.gate-rule {
+  margin-top: 2.6mm; padding: 2mm 2.6mm; border-left: 0.7mm solid var(--accent);
+  background: var(--accent-soft); font-size: 2.9mm; line-height: 1.35; color: var(--ink);
+}
+
 .sizes { display: grid; gap: 0; }
-.size { padding: 1.3mm 0 1.5mm; border-bottom: 0.3mm solid var(--line); }
+.size { padding: 1.6mm 0 1.8mm; border-bottom: 0.3mm solid var(--line); }
 .size:first-child { border-top: 0.3mm solid var(--line-strong); }
-.size b { display: block; font-size: 3.4mm; font-weight: 600; }
-.size span { font-size: 3.1mm; color: var(--muted); }
-.trial { background: var(--band); color: var(--on-band); margin-top: auto; padding: 4.8mm 14mm 5mm; display: grid; gap: 3.4mm; }
-.trial h3 { font-size: 5.6mm; }
-.weeks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3mm; }
-.wk { border-top: 0.6mm solid var(--accent); padding-top: 2mm; }
-.wk .k { font-size: 3.1mm; color: var(--on-band-muted); }
-.wk b { display: block; font-size: 3.6mm; font-weight: 600; margin: .4mm 0 .6mm; }
-.wk p { font-size: 3.1mm; color: var(--on-band-muted); line-height: 1.35; }
-.contact { display: flex; justify-content: space-between; align-items: end; gap: 6mm; border-top: 0.3mm solid rgba(243,244,242,.2); padding-top: 3.6mm; }
-.contact p { font-size: 3.2mm; color: var(--on-band-muted); max-width: 95mm; }
-.contact .who { text-align: right; font-size: 3.6mm; color: var(--on-band); }
-.contact .who b { display: block; font-size: 4.6mm; font-weight: 600; }
-.contact .who span { font-family: var(--mono); font-size: 3.3mm; white-space: nowrap; }
-.contact .who { flex: none; }
+.size b { display: block; font-size: 3.3mm; font-weight: 600; color: var(--ink); }
+.size span { display: block; font-size: 2.95mm; color: var(--muted); margin-top: 0.4mm; }
+
+.trial {
+  background: var(--band); color: var(--on-band); margin-top: auto;
+  padding: 4.6mm 13mm 4.8mm; display: grid; gap: 3.2mm;
+}
+.trial h3 { font-size: 5.1mm; line-height: 1.18; }
+html[lang="th"] .trial h3 { font-size: 4.7mm; }
+.weeks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3.2mm; }
+.wk { border-top: 0.6mm solid var(--accent); padding-top: 1.8mm; }
+.wk .k { font-size: 2.85mm; color: var(--on-band-muted); }
+.wk b { display: block; font-size: 3.45mm; font-weight: 600; margin: .35mm 0 .5mm; color: var(--on-band); }
+.wk p { font-size: 2.9mm; color: var(--on-band-muted); line-height: 1.34; }
+.contact {
+  display: flex; justify-content: space-between; align-items: end; gap: 6mm;
+  border-top: 0.3mm solid rgba(243,244,242,.2); padding-top: 3mm;
+}
+.contact p { font-size: 2.95mm; color: var(--on-band-muted); max-width: 102mm; line-height: 1.36; }
+.contact .who { text-align: right; color: var(--on-band); flex: none; }
+.contact .who b { display: block; font-size: 4.2mm; font-weight: 600; line-height: 1.15; }
+.contact .who .addr { display: block; font-family: var(--mono); font-size: 3.1mm; white-space: nowrap; margin-top: 0.4mm; }
+.contact .who a { color: var(--on-band); text-decoration: none; }
+.contact .who .pg { display: block; font-size: 2.7mm; color: var(--on-band-muted); margin-top: 0.6mm; }
+
 @page { size: A4; margin: 0; }
 @media print {
   html, body { background: #fff; }
   .desk { padding: 0; gap: 0; display: block; }
-  .hint { display: none; }
+  .desk-bar { display: none; }
   .sheet { box-shadow: none; zoom: 1; break-after: page; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .sheet:last-child { break-after: auto; }
 }
@@ -136,226 +272,731 @@ td.lo { font-weight: 500; }
 </head>
 <body>
 <main class="desk">
-<p class="hint">Two A4 pages. Print or save as PDF at 100% with no margins.</p>
+<div class="desk-bar" role="region" aria-label="Document controls">
+  <p class="hint" data-i18n="ui.hint">Two A4 pages. Print or save as PDF at 100% with no margins.</p>
+  <div class="desk-actions">
+    <div class="lang-toggle" role="group" aria-label="Language">
+      <button type="button" data-lang="en" class="is-active" aria-pressed="true">EN</button>
+      <button type="button" data-lang="th" aria-pressed="false">ไทย</button>
+    </div>
+    <button type="button" class="btn-print" id="btn-print" data-i18n="ui.print">Print / PDF</button>
+  </div>
+</div>
 
-<!-- Sheet 1 · what it is and how it works -->
+<!-- Sheet 1 · what you are buying: 24/7 platform appliance vs normal local AI and human shifts -->
 <article class="sheet" aria-label="Page 1 of 2">
   <header class="band">
-    <div class="mark"><b>Light<span>·</span>Ops</b><span>from Factor IO</span></div>
-    <h1>Find the few security holes that matter. <em>Fix them only when you say yes.</em></h1>
-    <p class="lede">Light Ops is software that runs on your own servers, inside your own data centre. Every day it checks your systems, tells you plainly what is dangerous, prepares the fix, and then waits for one of your people to approve it.</p>
+    <div class="mark"><b>Light<span>·</span>Ops</b><span data-i18n="s1.kicker">24/7 Sovereign Platform Appliance · Factor IO</span></div>
+    <h1><span data-i18n="s1.h1a">One 24/7 appliance watching your platform.</span> <em data-i18n="s1.h1b">Changes run only on your Go.</em></h1>
+    <p class="lede" data-i18n="s1.lede">Runs inside your data centre. Watches health, drift, compliance, and security around the clock.</p>
+    <div class="kpis">
+      <div class="kpi accent"><span class="v" data-i18n="kpi1.v">24/7</span><span class="l" data-i18n="kpi1.l">168 hrs/wk live watch</span></div>
+      <div class="kpi"><span class="v" data-i18n="kpi2.v">&lt; 15 min</span><span class="l" data-i18n="kpi2.l">Found to proven (example)</span></div>
+      <div class="kpi"><span class="v" data-i18n="kpi3.v">1 Go</span><span class="l" data-i18n="kpi3.l">Human gate per change</span></div>
+      <div class="kpi ok"><span class="v" data-i18n="kpi4.v">0 bytes</span><span class="l" data-i18n="kpi4.l">Customer data out</span></div>
+    </div>
   </header>
 
   <div class="body">
     <section class="sec">
-      <h3>Attackers move in minutes. Fixes take weeks.</h3>
-      <div class="cols c-problem">
-        <div>
-          <div class="race">
-            <span class="who">Attacker</span>
-            <div class="track"><div class="fill atk"></div><span class="v atk">11 minutes</span></div>
-            <span class="who">Your team</span>
-            <div class="track"><div class="fill team"></div><span class="v team">about 14 days</span></div>
-            <p class="race-cap">Same scale: 11 minutes is 0.05% of 14 days, just the black tick.</p>
-          </div>
-          <p class="why">In our example, an automated attack went from first scan to control of a server in 11 minutes. A usual patch cycle takes about 14 days, because someone has to check the warning, get approval, schedule the work and patch it.</p>
+      <h3 data-i18n="vs.h">Normal Local AI vs Light Ops</h3>
+      <div class="vs-grid">
+        <div class="vs-card plain">
+          <div class="vs-head"><b data-i18n="vs.l.t">Normal Local AI</b><span data-i18n="vs.l.s">Chat / LLM on GPU</span></div>
+          <ul class="vs-list">
+            <li><span class="mk">×</span><div class="txt"><b data-i18n="vs.l1.k">Waits for prompts</b><span data-i18n="vs.l1.v">Idle overnight. Misses live incidents.</span></div></li>
+            <li><span class="mk">×</span><div class="txt"><b data-i18n="vs.l2.k">Paste-only view</b><span data-i18n="vs.l2.v">No live view of hosts, logs, or repos.</span></div></li>
+            <li><span class="mk">×</span><div class="txt"><b data-i18n="vs.l3.k">100% false alarms</b><span data-i18n="vs.l3.v">0 / 75 patched-code pairs right in test.</span></div></li>
+            <li><span class="mk">×</span><div class="txt"><b data-i18n="vs.l4.k">Advice or unsafe shell</b><span data-i18n="vs.l4.v">Outputs text, or runs with no hard gate.</span></div></li>
+            <li><span class="mk">×</span><div class="txt"><b data-i18n="vs.l5.k">Zero audit proof</b><span data-i18n="vs.l5.v">No rollback plan, retest, or signed log.</span></div></li>
+          </ul>
         </div>
-        <div class="flood">
-          <div class="big">42,180</div>
-          <p>security warnings in our example. Each one looks urgent, so the few that matter get lost in the pile.</p>
-          <div class="ai">
-            <h4>AI could help, but the usual options fall short</h4>
-            <ul>
-              <li>A public AI service means sending your code and server details outside the company.</li>
-              <li>In our test, an untuned AI on your own hardware flagged every fixed case too.</li>
-            </ul>
-          </div>
+        <div class="vs-card lo">
+          <div class="vs-head"><b data-i18n="vs.r.t">Light Ops</b><span data-i18n="vs.r.s">24/7 Governed Appliance</span></div>
+          <ul class="vs-list">
+            <li><span class="mk">✓</span><div class="txt"><b data-i18n="vs.r1.k">Always watching</b><span data-i18n="vs.r1.v">24/7 checks on every host, VM, cluster.</span></div></li>
+            <li><span class="mk">✓</span><div class="txt"><b data-i18n="vs.r2.k">Live read-only view</b><span data-i18n="vs.r2.v">Reads live services, configs, logs, code.</span></div></li>
+            <li><span class="mk">✓</span><div class="txt"><b data-i18n="vs.r3.k">75 / 75 pairs right</b><span data-i18n="vs.r3.v">42,180 alerts cut to 3 reachable risks.</span></div></li>
+            <li><span class="mk">✓</span><div class="txt"><b data-i18n="vs.r4.k">Hard approval gate</b><span data-i18n="vs.r4.v">Plan + rollback ready. Runs only on Go.</span></div></li>
+            <li><span class="mk">✓</span><div class="txt"><b data-i18n="vs.r5.k">Verified receipt</b><span data-i18n="vs.r5.v">Retests immediately. Signs full record.</span></div></li>
+          </ul>
         </div>
       </div>
     </section>
 
     <section class="sec">
-      <h3>What Light Ops does for you</h3>
-      <div class="steps">
-        <div class="step">
-          <svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="15" cy="15" r="9" fill="none" stroke="#121417" stroke-width="3"/><path d="M22 22l9 9" stroke="#121417" stroke-width="3.4" stroke-linecap="round"/></svg>
-          <h4>Finds what is real</h4>
-          <p>Checks which warnings your own code can really reach.</p>
+      <h3 data-i18n="jobs.h">Four 24/7 platform jobs, beyond Cyber-Sec</h3>
+      <div class="jobs">
+        <div class="job">
+          <div class="job-top">
+            <svg viewBox="0 0 36 36" aria-hidden="true"><rect x="4" y="6" width="28" height="24" rx="3" fill="none" stroke="#121417" stroke-width="2.8"/><path d="M8 20h5l3-7 4 12 3-5h5" fill="none" stroke="#FF5A1F" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <h4 data-i18n="job1.t">Infra &amp; Service Health</h4>
+          </div>
+          <ul>
+            <li data-i18n="job1.b1">Watches hosts, services, disks, logs</li>
+            <li data-i18n="job1.b2">Catches failures before users notice</li>
+          </ul>
         </div>
-        <div class="step">
-          <svg viewBox="0 0 36 36" aria-hidden="true"><rect x="4" y="5" width="28" height="6" rx="2" fill="#121417"/><rect x="4" y="15" width="20" height="6" rx="2" fill="#555B62"/><rect x="4" y="25" width="12" height="6" rx="2" fill="#C9CDD1"/></svg>
-          <h4>Puts it in order</h4>
-          <p>Gives every server one clear risk level. If a check cannot run, it says "unknown", never "safe".</p>
+        <div class="job">
+          <div class="job-top">
+            <svg viewBox="0 0 36 36" aria-hidden="true"><rect x="6" y="4" width="24" height="28" rx="3" fill="none" stroke="#121417" stroke-width="2.8"/><path d="M12 13h12M12 19h12M12 25h7" stroke="#121417" stroke-width="2.6" stroke-linecap="round"/></svg>
+            <h4 data-i18n="job2.t">Config &amp; Compliance Drift</h4>
+          </div>
+          <ul>
+            <li data-i18n="job2.b1">Daily CIS, STIG, PCI, HIPAA checks*</li>
+            <li data-i18n="job2.b2">Broken check = unknown, never safe</li>
+          </ul>
         </div>
-        <div class="step">
-          <svg viewBox="0 0 36 36" aria-hidden="true"><rect x="7" y="4" width="22" height="28" rx="3" fill="none" stroke="#121417" stroke-width="3"/><path d="M12 13h12M12 19h12M12 25h7" stroke="#121417" stroke-width="2.6" stroke-linecap="round"/></svg>
-          <h4>Prepares the fix</h4>
-          <p>Writes a step-by-step plan, with a way to undo it if needed.</p>
+        <div class="job">
+          <div class="job-top">
+            <svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="15" cy="15" r="9" fill="none" stroke="#121417" stroke-width="2.8"/><path d="M22 22l9 9" stroke="#121417" stroke-width="3.2" stroke-linecap="round"/></svg>
+            <h4 data-i18n="job3.t">Real Exposure Triage</h4>
+          </div>
+          <ul>
+            <li data-i18n="job3.b1">Traces real code reachability</li>
+            <li data-i18n="job3.b2">42,180 warnings cut to 3 real risks</li>
+          </ul>
         </div>
-        <div class="step go">
-          <svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" fill="#FF5A1F"/><path d="M11 18.5l5 5 9-10" fill="none" stroke="#121417" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <h4>Waits for your yes</h4>
-          <p>Nothing changes until your engineer approves. Then it tests again and keeps a record.</p>
+        <div class="job go">
+          <div class="job-top">
+            <svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="14" fill="#FF5A1F"/><path d="M11 18.5l5 5 9-10" fill="none" stroke="#121417" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <h4 data-i18n="job4.t">Governed Change &amp; Proof</h4>
+          </div>
+          <ul>
+            <li data-i18n="job4.b1">Step plan + rollback ready in minutes</li>
+            <li data-i18n="job4.b2">Runs on Go · retests · logs proof</li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <section class="cols c-even">
-      <div class="sec">
-        <h3>From 42,180 warnings to the 3 that matter</h3>
-        <div class="funnel">
-          <div class="frow"><span class="lb">Warnings in the feed</span><div class="bar" style="width:100%"></div><span class="n">42,180</span></div>
-          <div class="frow"><span class="lb">In software you installed</span><div class="bar" style="width:62%"></div><span class="n">412</span></div>
-          <div class="frow"><span class="lb">Already used by attackers</span><div class="bar" style="width:36%"></div><span class="n">19</span></div>
-          <div class="frow hit"><span class="lb">Reachable in your code</span><div class="bar" style="width:12%"></div><span class="n">3</span></div>
+    <section class="sec">
+      <h3 data-i18n="hum.h">Compared with human shifts and normal local AI</h3>
+      <div class="c-human">
+        <div class="bars-wrap">
+          <div class="bar-group">
+            <h4 data-i18n="bar1.h">Platform watch hours per week</h4>
+            <div class="bar-rows">
+              <div class="brow">
+                <span class="who" data-i18n="bar1.a">1 Engineer (8x5)</span>
+                <div class="track"><div class="fill human" style="width:24%"></div><span class="val out" style="left:27%" data-i18n="bar1.av">40 hrs</span></div>
+              </div>
+              <div class="brow">
+                <span class="who" data-i18n="bar1.b">Light Ops (24/7)</span>
+                <div class="track"><div class="fill lo" style="width:100%"></div><span class="val in" data-i18n="bar1.bv">168 hrs · 4.2x</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="bar-group">
+            <h4 data-i18n="bar2.h">Worked example: detection to proven fix</h4>
+            <div class="bar-rows">
+              <div class="brow">
+                <span class="who" data-i18n="bar2.a">Attacker</span>
+                <div class="track"><div class="fill atk" style="width:2.5%"></div><span class="val out" style="left:6%" data-i18n="bar2.av">11 min</span></div>
+              </div>
+              <div class="brow">
+                <span class="who" data-i18n="bar2.b">Light Ops</span>
+                <div class="track"><div class="fill lo" style="width:5.5%"></div><span class="val out-accent" style="left:9%" data-i18n="bar2.bv">&lt; 15 min</span></div>
+              </div>
+              <div class="brow">
+                <span class="who" data-i18n="bar2.c">Manual cycle</span>
+                <div class="track"><div class="fill human" style="width:100%"></div><span class="val in-dark" data-i18n="bar2.cv">~14 days</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="funnel-pill">
+            <b data-i18n="funnel.l">Noise cut (example):</b>
+            <span data-i18n="funnel.v">42,180 raw -> 412 installed -> 19 exploited -> 3 reachable</span>
+          </div>
         </div>
-        <p class="note" style="margin-top:2.4mm">Bars not to scale. Only the last 3 need a person's time.</p>
-      </div>
-      <div class="sec">
-        <h3>How one fix happens</h3>
-        <ol class="flow">
-          <li><i></i>A real weakness is found</li>
-          <li><i></i>It is checked, without changing anything</li>
-          <li><i></i>A fix plan is written, with a way back</li>
-          <li class="go"><i></i>Your engineer says Go</li>
-          <li><i></i>Only the approved steps run</li>
-          <li class="ok"><i></i>It is tested again and recorded</li>
-        </ol>
-        <div class="result"><span class="big">&lt; 15 min</span><p>from found to fixed and proven in our example, compared with about 14 days.</p></div>
-        <p class="revoke">If anyone changes the plan after the Go, the approval is cancelled and work stops until someone approves again.</p>
+
+        <div>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col"></th>
+                <th scope="col" data-i18n="tbl.c1">Human Team</th>
+                <th scope="col" data-i18n="tbl.c2">Normal Local AI</th>
+                <th scope="col" class="lo" data-i18n="tbl.c3">Light Ops</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row" data-i18n="tbl.r1.k">Watch</th><td data-i18n="tbl.r1.a">40 hrs/wk or shifts</td><td data-i18n="tbl.r1.b">Only when asked</td><td class="lo" data-i18n="tbl.r1.c">168 hrs/wk · 24/7</td></tr>
+              <tr><th scope="row" data-i18n="tbl.r2.k">Live view</th><td data-i18n="tbl.r2.a">Manual, periodic</td><td data-i18n="tbl.r2.b">Copy-paste only</td><td class="lo" data-i18n="tbl.r2.c">Every host, daily</td></tr>
+              <tr><th scope="row" data-i18n="tbl.r3.k">Signal</th><td data-i18n="tbl.r3.a">Alert fatigue</td><td data-i18n="tbl.r3.b">0 / 75 fixed pairs</td><td class="lo" data-i18n="tbl.r3.c">75 / 75 · top 3</td></tr>
+              <tr><th scope="row" data-i18n="tbl.r4.k">Change gate</th><td data-i18n="tbl.r4.a">Manual tickets</td><td data-i18n="tbl.r4.b">No hard gate</td><td class="lo" data-i18n="tbl.r4.c">Hard Go + rollback</td></tr>
+              <tr><th scope="row" data-i18n="tbl.r5.k">Proof</th><td data-i18n="tbl.r5.a">Manual notes</td><td data-i18n="tbl.r5.b">Chat log only</td><td class="lo" data-i18n="tbl.r5.c">Retest + signed log</td></tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </section>
   </div>
 
-  <footer class="foot"><span>Figures come from one worked example. Your numbers will depend on your systems.</span><span>Light Ops · 1 / 2</span></footer>
+  <footer class="foot">
+    <span data-i18n="s1.foot">*Compliance profiles depend on server OS. Timing and counts come from one worked example; your estate will vary.</span>
+    <span data-i18n="s1.pg">Light Ops · 1 / 2</span>
+  </footer>
 </article>
 
-<!-- Sheet 2 · how it fits and why you need it -->
+<!-- Sheet 2 · sovereign fit, stakeholder outcomes, control loop, sizing and 30-day proof -->
 <article class="sheet" aria-label="Page 2 of 2">
   <header class="band">
-    <div class="mark"><b>Light<span>·</span>Ops</b><span>How it fits with what you have</span></div>
-    <h2>It sits beside the systems you already run.</h2>
-    <p class="lede">Light Ops comes as one ready-made virtual machine that your team installs in about 15 minutes. Your scanners, monitoring and patch tools stay where they are.</p>
+    <div class="mark"><b>Light<span>·</span>Ops</b><span data-i18n="s2.kicker">Sovereign Deployment &amp; Proof of Value</span></div>
+    <h2 data-i18n="s2.h2">One appliance inside your network. Zero customer data out.</h2>
+    <p class="lede" data-i18n="s2.lede">Deploys as one virtual machine (OVA) in ~15 minutes. Keeps your existing scanners, monitoring, and patch tools.</p>
   </header>
 
   <div class="body">
     <section class="sec arch" aria-label="How Light Ops sits inside your data centre">
-      <svg viewBox="0 0 182 80" role="img" aria-labelledby="arch-t">
-        <title id="arch-t">Inside your data centre, the Light Ops appliance looks at your servers without changing them. Changes reach your servers only through your engineer's yes. The only outside connection is licence activation with Factor IO.</title>
+      <svg viewBox="0 0 184 76" role="img" aria-labelledby="arch-t">
+        <title id="arch-t" data-i18n="svg.title">Inside your data centre, the Light Ops appliance watches servers 24/7 read-only. Changes run only through your engineer's Go. Only licence activation connects outside to Factor IO.</title>
         <defs>
           <marker id="ah-g" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L6 3L0 6z" fill="#555B62"/></marker>
           <marker id="ah-o" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L6 3L0 6z" fill="#FF5A1F"/></marker>
         </defs>
-        <rect x="0.5" y="0.5" width="141" height="79" rx="3" fill="#F3F4F2" stroke="#121417" stroke-width="0.4"/>
-        <text x="5" y="7" font-size="3.4" font-weight="600">Your data centre</text>
-        <text x="5" y="11.2" font-size="2.7" fill="#555B62" style="fill:#555B62">Everything inside this line stays inside.</text>
+        <rect x="0.5" y="0.5" width="141" height="75" rx="3" fill="#F3F4F2" stroke="#121417" stroke-width="0.4"/>
+        <text x="4.5" y="6.8" font-size="3.3" font-weight="600" data-i18n="svg.dc">Your data centre</text>
+        <text x="4.5" y="10.8" font-size="2.55" style="fill:#555B62" data-i18n="svg.dcSub">Code, logs, configs, and findings stay inside.</text>
 
-        <text x="5" y="20" font-size="3" font-weight="600">Your servers and applications</text>
+        <text x="4.5" y="18.8" font-size="2.85" font-weight="600" data-i18n="svg.srv">Your servers, VMs &amp; Kubernetes</text>
         <g>
-          <rect x="5" y="24" width="44" height="7.5" rx="1.2" fill="#fff" stroke="#121417" stroke-width="0.3"/><circle cx="9" cy="27.75" r="1" fill="#1D7A4B"/><path d="M13 27.75h20" stroke="#C9CDD1" stroke-width="1.2" stroke-linecap="round"/>
-          <rect x="5" y="33" width="44" height="7.5" rx="1.2" fill="#fff" stroke="#121417" stroke-width="0.3"/><circle cx="9" cy="36.75" r="1" fill="#1D7A4B"/><path d="M13 36.75h20" stroke="#C9CDD1" stroke-width="1.2" stroke-linecap="round"/>
-          <rect x="5" y="42" width="44" height="7.5" rx="1.2" fill="#fff" stroke="#121417" stroke-width="0.3"/><circle cx="9" cy="45.75" r="1" fill="#1D7A4B"/><path d="M13 45.75h20" stroke="#C9CDD1" stroke-width="1.2" stroke-linecap="round"/>
+          <rect x="4.5" y="22.2" width="40.5" height="7.2" rx="1.2" fill="#fff" stroke="#121417" stroke-width="0.3"/><circle cx="8.5" cy="25.8" r="1" fill="#1D7A4B"/><path d="M12.5 25.8h18" stroke="#C9CDD1" stroke-width="1.2" stroke-linecap="round"/>
+          <rect x="4.5" y="31" width="40.5" height="7.2" rx="1.2" fill="#fff" stroke="#121417" stroke-width="0.3"/><circle cx="8.5" cy="34.6" r="1" fill="#1D7A4B"/><path d="M12.5 34.6h18" stroke="#C9CDD1" stroke-width="1.2" stroke-linecap="round"/>
+          <rect x="4.5" y="39.8" width="40.5" height="7.2" rx="1.2" fill="#fff" stroke="#121417" stroke-width="0.3"/><circle cx="8.5" cy="43.4" r="1" fill="#1D7A4B"/><path d="M12.5 43.4h18" stroke="#C9CDD1" stroke-width="1.2" stroke-linecap="round"/>
         </g>
 
-        <text x="5" y="59" font-size="3" font-weight="600">Your current tools, kept as they are</text>
-        <g font-size="2.8">
-          <rect x="5" y="62" width="19" height="7" rx="3.5" fill="#fff" stroke="#555B62" stroke-width="0.3" stroke-dasharray="1 0.8"/><text x="14.5" y="66.6" text-anchor="middle">Scanner</text>
-          <rect x="26" y="62" width="22" height="7" rx="3.5" fill="#fff" stroke="#555B62" stroke-width="0.3" stroke-dasharray="1 0.8"/><text x="37" y="66.6" text-anchor="middle">Monitoring</text>
-          <rect x="50" y="62" width="21" height="7" rx="3.5" fill="#fff" stroke="#555B62" stroke-width="0.3" stroke-dasharray="1 0.8"/><text x="60.5" y="66.6" text-anchor="middle">Patch tool</text>
+        <text x="4.5" y="55.8" font-size="2.85" font-weight="600" data-i18n="svg.tools">Existing tools, kept as they are</text>
+        <g font-size="2.6">
+          <rect x="4.5" y="59" width="19" height="6.8" rx="3.4" fill="#fff" stroke="#555B62" stroke-width="0.3" stroke-dasharray="1 0.8"/><text x="14" y="63.3" text-anchor="middle" data-i18n="svg.t1">Scanner</text>
+          <rect x="25.5" y="59" width="22" height="6.8" rx="3.4" fill="#fff" stroke="#555B62" stroke-width="0.3" stroke-dasharray="1 0.8"/><text x="36.5" y="63.3" text-anchor="middle" data-i18n="svg.t2">Monitoring</text>
+          <rect x="49.5" y="59" width="21" height="6.8" rx="3.4" fill="#fff" stroke="#555B62" stroke-width="0.3" stroke-dasharray="1 0.8"/><text x="60" y="63.3" text-anchor="middle" data-i18n="svg.t3">Patch tool</text>
         </g>
 
-        <path d="M80 27.75H51" stroke="#555B62" stroke-width="0.45" stroke-dasharray="1.4 1" marker-end="url(#ah-g)" fill="none"/>
-        <text x="65.5" y="25.4" font-size="2.6" text-anchor="middle" fill="#555B62" style="fill:#555B62">looks, changes nothing</text>
-        <path d="M84 46H51" stroke="#FF5A1F" stroke-width="0.8" marker-end="url(#ah-o)" fill="none"/>
-        <text x="65.5" y="43.6" font-size="2.6" text-anchor="middle" font-weight="600" fill="#C0410E" style="fill:#C0410E">only approved steps</text>
+        <path d="M78.5 25.8H47" stroke="#555B62" stroke-width="0.45" stroke-dasharray="1.4 1" marker-end="url(#ah-g)" fill="none"/>
+        <text x="62.8" y="23.4" font-size="2.45" text-anchor="middle" style="fill:#555B62" data-i18n="svg.ar1">24/7 read-only watch</text>
+        <path d="M82.5 43.4H47" stroke="#FF5A1F" stroke-width="0.8" marker-end="url(#ah-o)" fill="none"/>
+        <text x="62.8" y="41" font-size="2.45" text-anchor="middle" font-weight="600" style="fill:#C0410E" data-i18n="svg.ar2">Approved steps only</text>
 
-        <rect x="80" y="14" width="57" height="40" rx="2.5" fill="#FFF0E8" stroke="#FF5A1F" stroke-width="0.7"/>
-        <text x="84" y="20.2" font-size="3.9" font-weight="600" fill="#C0410E" style="fill:#C0410E">Light Ops</text>
-        <text x="104.5" y="20.2" font-size="2.6" fill="#555B62" style="fill:#555B62">one virtual machine</text>
-        <g font-size="2.8">
-          <rect x="84" y="22.5" width="49" height="6.2" rx="1.2" fill="#fff"/><text x="86.5" y="26.6">Security AI, on your own hardware</text>
-          <rect x="84" y="29.7" width="49" height="6.2" rx="1.2" fill="#fff"/><text x="86.5" y="33.8">Signed offline list of weaknesses</text>
-          <rect x="84" y="36.9" width="49" height="6.2" rx="1.2" fill="#fff"/><text x="86.5" y="41">Record of every change</text>
-          <rect x="84" y="44.1" width="49" height="6.2" rx="1.2" fill="#FF5A1F"/><text x="86.5" y="48.2" font-weight="600">Approval gate</text>
+        <rect x="78.5" y="13.5" width="59.5" height="38.5" rx="2.5" fill="#FFF0E8" stroke="#FF5A1F" stroke-width="0.7"/>
+        <text x="82.5" y="19.3" font-size="3.7" font-weight="600" style="fill:#C0410E" data-i18n="svg.lo">Light Ops</text>
+        <text x="103" y="19.3" font-size="2.55" style="fill:#555B62" data-i18n="svg.loSub">1 VM · 24/7</text>
+        <g font-size="2.55">
+          <rect x="82.5" y="21.5" width="51.5" height="6" rx="1.2" fill="#fff"/><text x="85" y="25.4" data-i18n="svg.b1">Health, config &amp; compliance watch</text>
+          <rect x="82.5" y="28.5" width="51.5" height="6" rx="1.2" fill="#fff"/><text x="85" y="32.4" data-i18n="svg.b2">Domain AI on your own GPUs</text>
+          <rect x="82.5" y="35.5" width="51.5" height="6" rx="1.2" fill="#fff"/><text x="85" y="39.4" data-i18n="svg.b3">Signed offline CVE &amp; policy feed</text>
+          <rect x="82.5" y="42.5" width="51.5" height="6" rx="1.2" fill="#FF5A1F"/><text x="85" y="46.4" font-weight="600" style="fill:#121417" data-i18n="svg.b4">Hard approval gate &amp; audit log</text>
         </g>
 
-        <path d="M108 66V50.8" stroke="#FF5A1F" stroke-width="0.8" marker-end="url(#ah-o)" fill="none"/>
-        <circle cx="108" cy="68.8" r="2.3" fill="#121417"/>
-        <path d="M103.6 77.6c0-3.4 2-5.4 4.4-5.4s4.4 2 4.4 5.4" fill="#121417"/>
-        <text x="114.5" y="70" font-size="3" font-weight="600">Your engineer</text>
-        <text x="114.5" y="74" font-size="2.7" fill="#555B62" style="fill:#555B62">says yes or no</text>
+        <path d="M100 62V49.2" stroke="#FF5A1F" stroke-width="0.8" marker-end="url(#ah-o)" fill="none"/>
+        <circle cx="100" cy="64.8" r="2.2" fill="#121417"/>
+        <path d="M95.8 73.2c0-3.2 1.9-5.1 4.2-5.1s4.2 1.9 4.2 5.1" fill="#121417"/>
+        <text x="106.5" y="66.2" font-size="2.9" font-weight="600" data-i18n="svg.eng">Your engineer</text>
+        <text x="106.5" y="70" font-size="2.5" style="fill:#555B62" data-i18n="svg.engSub">Approves, edits, or stops</text>
 
-        <path d="M137 20.5H148" stroke="#555B62" stroke-width="0.45" stroke-dasharray="0.5 1" stroke-linecap="round" fill="none"/>
-        <rect x="148" y="14" width="33" height="13" rx="2" fill="#fff" stroke="#555B62" stroke-width="0.3"/>
-        <text x="164.5" y="19.6" font-size="3.2" font-weight="600" text-anchor="middle">Factor IO</text>
-        <text x="164.5" y="23.8" font-size="2.6" text-anchor="middle" fill="#555B62" style="fill:#555B62">outside, online</text>
-        <text x="148" y="32" font-size="2.7" font-weight="600">Licence activation only.</text>
-        <text x="148" y="35.8" font-size="2.7" fill="#555B62" style="fill:#555B62">Your code, servers and</text>
-        <text x="148" y="39.6" font-size="2.7" fill="#555B62" style="fill:#555B62">findings stay inside.</text>
+        <path d="M138 19.8H147.5" stroke="#555B62" stroke-width="0.45" stroke-dasharray="0.5 1" stroke-linecap="round" fill="none"/>
+        <rect x="147.5" y="13.5" width="35.5" height="12.5" rx="2" fill="#fff" stroke="#555B62" stroke-width="0.3"/>
+        <text x="165.25" y="18.8" font-size="3.1" font-weight="600" text-anchor="middle">Factor IO</text>
+        <text x="165.25" y="22.8" font-size="2.5" text-anchor="middle" style="fill:#555B62" data-i18n="svg.fioSub">Outside · online</text>
+        <text x="147.5" y="30.5" font-size="2.55" font-weight="600" data-i18n="svg.lic1">Licence activation only.</text>
+        <text x="147.5" y="34.1" font-size="2.5" style="fill:#555B62" data-i18n="svg.lic2">Zero code, logs, or</text>
+        <text x="147.5" y="37.7" font-size="2.5" style="fill:#555B62" data-i18n="svg.lic3">findings leave your site.</text>
 
-        <path d="M148 45.5H181" stroke="#121417" stroke-width="0.3"/>
-        <text x="148" y="52" font-size="5" font-weight="600">15 min</text>
-        <text x="148" y="55.8" font-size="2.6" fill="#555B62" style="fill:#555B62">about, to install</text>
-        <text x="148" y="63" font-size="5" font-weight="600">100%</text>
-        <text x="148" y="66.8" font-size="2.6" fill="#555B62" style="fill:#555B62">of AI runs on your GPUs</text>
-        <text x="148" y="74" font-size="5" font-weight="600" fill="#1D7A4B" style="fill:#1D7A4B">0 bytes</text>
-        <text x="148" y="77.8" font-size="2.6" fill="#555B62" style="fill:#555B62">of your data leave</text>
+        <path d="M147.5 43H183" stroke="#121417" stroke-width="0.3"/>
+        <text x="147.5" y="49.2" font-size="4.7" font-weight="600" data-i18n="svg.m1v">~15 min</text>
+        <text x="147.5" y="52.8" font-size="2.5" style="fill:#555B62" data-i18n="svg.m1l">OVA install</text>
+        <text x="147.5" y="59.8" font-size="4.7" font-weight="600" data-i18n="svg.m2v">100%</text>
+        <text x="147.5" y="63.4" font-size="2.5" style="fill:#555B62" data-i18n="svg.m2l">AI on your GPUs</text>
+        <text x="147.5" y="70.4" font-size="4.7" font-weight="600" style="fill:#1D7A4B" data-i18n="svg.m3v">0 bytes</text>
+        <text x="147.5" y="74" font-size="2.5" style="fill:#555B62" data-i18n="svg.m3l">customer data out</text>
       </svg>
     </section>
 
     <section class="sec">
-      <h3>What changes for each team</h3>
+      <h3 data-i18n="tm.h">What each stakeholder gets</h3>
       <div class="teams">
-        <div class="team"><span class="k">Security team</span><b>3</b><p>warnings worth a person's time, out of 42,180.</p></div>
-        <div class="team"><span class="k">Management</span><b>&lt; 15<small>min</small></b><p>found to proven in our example, not 14 days.</p></div>
-        <div class="team"><span class="k">IT operations</span><b>1<small>yes</small></b><p>per plan. Nothing outside the plan can run.</p></div>
-        <div class="team"><span class="k">Audit and compliance</span><b>1<small>record</small></b><p>per change: the plan, the approver, the result.</p></div>
+        <div class="team hi">
+          <span class="k" data-i18n="tm1.k">IT Operations</span>
+          <div class="num-row"><span class="big-n" data-i18n="tm1.v">24/7</span></div>
+          <p data-i18n="tm1.p">Health &amp; drift watched nonstop. No shift gaps.</p>
+        </div>
+        <div class="team">
+          <span class="k" data-i18n="tm2.k">Security Team</span>
+          <div class="num-row"><span class="big-n" data-i18n="tm2.v">3</span></div>
+          <p data-i18n="tm2.p">Reachable risks from 42,180 raw warnings.</p>
+        </div>
+        <div class="team">
+          <span class="k" data-i18n="tm3.k">Management</span>
+          <div class="num-row"><span class="big-n" data-i18n="tm3.v">&lt; 15</span><span class="unit" data-i18n="tm3.u">min</span></div>
+          <p data-i18n="tm3.p">Found to proven (example), vs ~14 days manual.</p>
+        </div>
+        <div class="team">
+          <span class="k" data-i18n="tm4.k">Audit &amp; Compliance</span>
+          <div class="num-row"><span class="big-n" data-i18n="tm4.v">1</span><span class="unit" data-i18n="tm4.u">record</span></div>
+          <p data-i18n="tm4.p">Signed plan, approver, diff, and retest proof.</p>
+        </div>
       </div>
     </section>
 
-    <section class="cols c-compare">
+    <section class="c-ctl">
       <div class="sec">
-        <h3>Compared with a periodic security scan</h3>
-        <table>
-          <thead><tr><th scope="col"></th><th scope="col">A typical scan</th><th scope="col" class="lo">Light Ops</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">How often</th><td>Monthly or quarterly</td><td class="lo">Every server, every day</td></tr>
-            <tr><th scope="row">What you get</th><td>Every possible warning</td><td class="lo">One risk level per server</td></tr>
-            <tr><th scope="row">If a check fails</th><td>It can look clean</td><td class="lo">Shown as unknown</td></tr>
-            <tr><th scope="row">Who fixes it</th><td>Your team, by hand</td><td class="lo">A ready plan. You say Go.</td></tr>
-            <tr><th scope="row">Proof it worked</th><td>Wait for the next scan</td><td class="lo">Retested at once, recorded</td></tr>
-          </tbody>
-        </table>
-        <p class="note" style="margin-top:2mm">Keep the scan your auditors ask for. Light Ops does what comes after it.</p>
+        <h3 data-i18n="ctl.h">How every change stays under your control</h3>
+        <ol class="flow">
+          <li><i></i><span data-i18n="ctl.s1">Issue caught (health, drift, or CVE)</span></li>
+          <li><i></i><span data-i18n="ctl.s2">Verified read-only on live system</span></li>
+          <li><i></i><span data-i18n="ctl.s3">Step plan + rollback path prepared</span></li>
+          <li class="go"><i></i><span data-i18n="ctl.s4">Your engineer approves with Go</span></li>
+          <li><i></i><span data-i18n="ctl.s5">Only approved steps execute</span></li>
+          <li class="ok"><i></i><span data-i18n="ctl.s6">Retested immediately &amp; recorded</span></li>
+        </ol>
+        <p class="gate-rule" data-i18n="ctl.rule">Strict gate rule: any plan edit after Go cancels approval at once and halts execution until re-approved.</p>
       </div>
       <div class="sec">
-        <h3>What size do you need?</h3>
+        <h3 data-i18n="sz.h">Sizing on your own hardware</h3>
         <div class="sizes">
-          <div class="size"><b>Up to 250 virtual machines</b><span>1 GPU server, 1-2 GPUs, 3 platform servers</span></div>
-          <div class="size"><b>Up to 1,000</b><span>2 GPU servers, 4 GPUs, 4-6 platform servers</span></div>
-          <div class="size"><b>5,000 or more, on Kubernetes</b><span>GPU cluster, 8 GPUs, 8+ platform servers</span></div>
+          <div class="size"><b data-i18n="sz1.t">Up to 250 virtual machines</b><span data-i18n="sz1.s">1 GPU server · 1-2 GPUs · 3 platform nodes</span></div>
+          <div class="size"><b data-i18n="sz2.t">Up to 1,000 virtual machines</b><span data-i18n="sz2.s">2 GPU servers · 4 GPUs · 4-6 platform nodes</span></div>
+          <div class="size"><b data-i18n="sz3.t">5,000+ VMs on Kubernetes</b><span data-i18n="sz3.s">GPU cluster · 8 GPUs · 8+ platform nodes</span></div>
         </div>
+        <p class="note" style="margin-top:2.4mm" data-i18n="sz.note">100% on-prem GPUs. Keep existing scanners and patch tools. Compliance profiles depend on server OS.</p>
       </div>
     </section>
   </div>
 
-  <section class="trial" aria-label="Try it for 30 days">
-    <h3>Try it for 30 days, on your own systems</h3>
+  <section class="trial" aria-label="30-day proof of value">
+    <h3 data-i18n="tr.h">30-day proof of value, on your own systems</h3>
     <div class="weeks">
-      <div class="wk"><span class="k">Week 1</span><b>Install</b><p>Light Ops starts on your own servers.</p></div>
-      <div class="wk"><span class="k">Week 2</span><b>Search your code</b><p>It looks for real problems, with no hints from us.</p></div>
-      <div class="wk"><span class="k">Week 3</span><b>Practise the yes</b><p>Your team approves, changes and cancels real plans.</p></div>
-      <div class="wk"><span class="k">Week 4</span><b>Decide</b><p>We size it for your estate and you sign off.</p></div>
+      <div class="wk"><span class="k" data-i18n="tr.w1.k">Week 1</span><b data-i18n="tr.w1.t">Deploy OVA</b><p data-i18n="tr.w1.p">Live inside your network in ~15 min.</p></div>
+      <div class="wk"><span class="k" data-i18n="tr.w2.k">Week 2</span><b data-i18n="tr.w2.t">Live 24/7 watch</b><p data-i18n="tr.w2.p">Checks health, drift, and code unassisted.</p></div>
+      <div class="wk"><span class="k" data-i18n="tr.w3.k">Week 3</span><b data-i18n="tr.w3.t">Gate drill</b><p data-i18n="tr.w3.p">Team approves, edits, and cancels real plans.</p></div>
+      <div class="wk"><span class="k" data-i18n="tr.w4.k">Week 4</span><b data-i18n="tr.w4.t">Size &amp; sign-off</b><p data-i18n="tr.w4.p">Hardware sizing report for your estate.</p></div>
     </div>
     <div class="contact">
-      <p>For organisations that must keep their data at home: banks, government, healthcare, telecom, energy and manufacturing.</p>
-      <div class="who"><b>Factor IO</b><span>admin@factor-io.com · studio.factor-io.com</span></div>
+      <p data-i18n="tr.ind">Built for sovereign and regulated estates: banking, government, healthcare, telecom, energy, manufacturing.</p>
+      <div class="who">
+        <b>Factor IO</b>
+        <span class="addr"><a href="mailto:tmana@factor-io.com">tmana@factor-io.com</a> · studio.factor-io.com</span>
+        <span class="pg" data-i18n="s2.pg">Light Ops · 2 / 2</span>
+      </div>
     </div>
   </section>
 </article>
 </main>
 <script>
 {
+  const DICT = {
+    en: {
+      "page.title": "Light Ops Brief",
+      "ui.hint": "Two A4 pages. Print or save as PDF at 100% with no margins.",
+      "ui.print": "Print / PDF",
+
+      "s1.kicker": "24/7 Sovereign Platform Appliance · Factor IO",
+      "s1.h1a": "One 24/7 appliance watching your platform.",
+      "s1.h1b": "Changes run only on your Go.",
+      "s1.lede": "Runs inside your data centre. Watches health, drift, compliance, and security around the clock.",
+      "kpi1.v": "24/7",
+      "kpi1.l": "168 hrs/wk live watch",
+      "kpi2.v": "< 15 min",
+      "kpi2.l": "Found to proven (example)",
+      "kpi3.v": "1 Go",
+      "kpi3.l": "Human gate per change",
+      "kpi4.v": "0 bytes",
+      "kpi4.l": "Customer data out",
+
+      "vs.h": "Normal Local AI vs Light Ops",
+      "vs.l.t": "Normal Local AI",
+      "vs.l.s": "Chat / LLM on GPU",
+      "vs.l1.k": "Waits for prompts",
+      "vs.l1.v": "Idle overnight. Misses live incidents.",
+      "vs.l2.k": "Paste-only view",
+      "vs.l2.v": "No live view of hosts, logs, or repos.",
+      "vs.l3.k": "100% false alarms",
+      "vs.l3.v": "0 / 75 patched-code pairs right in test.",
+      "vs.l4.k": "Advice or unsafe shell",
+      "vs.l4.v": "Outputs text, or runs with no hard gate.",
+      "vs.l5.k": "Zero audit proof",
+      "vs.l5.v": "No rollback plan, retest, or signed log.",
+
+      "vs.r.t": "Light Ops",
+      "vs.r.s": "24/7 Governed Appliance",
+      "vs.r1.k": "Always watching",
+      "vs.r1.v": "24/7 checks on every host, VM, cluster.",
+      "vs.r2.k": "Live read-only view",
+      "vs.r2.v": "Reads live services, configs, logs, code.",
+      "vs.r3.k": "75 / 75 pairs right",
+      "vs.r3.v": "42,180 alerts cut to 3 reachable risks.",
+      "vs.r4.k": "Hard approval gate",
+      "vs.r4.v": "Plan + rollback ready. Runs only on Go.",
+      "vs.r5.k": "Verified receipt",
+      "vs.r5.v": "Retests immediately. Signs full record.",
+
+      "jobs.h": "Four 24/7 platform jobs, beyond Cyber-Sec",
+      "job1.t": "Infra & Service Health",
+      "job1.b1": "Watches hosts, services, disks, logs",
+      "job1.b2": "Catches failures before users notice",
+      "job2.t": "Config & Compliance Drift",
+      "job2.b1": "Daily CIS, STIG, PCI, HIPAA checks*",
+      "job2.b2": "Broken check = unknown, never safe",
+      "job3.t": "Real Exposure Triage",
+      "job3.b1": "Traces real code reachability",
+      "job3.b2": "42,180 warnings cut to 3 real risks",
+      "job4.t": "Governed Change & Proof",
+      "job4.b1": "Step plan + rollback ready in minutes",
+      "job4.b2": "Runs on Go · retests · logs proof",
+
+      "hum.h": "Compared with human shifts and normal local AI",
+      "bar1.h": "Platform watch hours per week",
+      "bar1.a": "1 Engineer (8x5)",
+      "bar1.av": "40 hrs",
+      "bar1.b": "Light Ops (24/7)",
+      "bar1.bv": "168 hrs · 4.2x",
+      "bar2.h": "Worked example: detection to proven fix",
+      "bar2.a": "Attacker",
+      "bar2.av": "11 min",
+      "bar2.b": "Light Ops",
+      "bar2.bv": "< 15 min",
+      "bar2.c": "Manual cycle",
+      "bar2.cv": "~14 days",
+      "funnel.l": "Noise cut (example):",
+      "funnel.v": "42,180 raw -> 412 installed -> 19 exploited -> 3 reachable",
+
+      "tbl.c1": "Human Team",
+      "tbl.c2": "Normal Local AI",
+      "tbl.c3": "Light Ops",
+      "tbl.r1.k": "Watch",
+      "tbl.r1.a": "40 hrs/wk or shifts",
+      "tbl.r1.b": "Only when asked",
+      "tbl.r1.c": "168 hrs/wk · 24/7",
+      "tbl.r2.k": "Live view",
+      "tbl.r2.a": "Manual, periodic",
+      "tbl.r2.b": "Copy-paste only",
+      "tbl.r2.c": "Every host, daily",
+      "tbl.r3.k": "Signal",
+      "tbl.r3.a": "Alert fatigue",
+      "tbl.r3.b": "0 / 75 fixed pairs",
+      "tbl.r3.c": "75 / 75 · top 3",
+      "tbl.r4.k": "Change gate",
+      "tbl.r4.a": "Manual tickets",
+      "tbl.r4.b": "No hard gate",
+      "tbl.r4.c": "Hard Go + rollback",
+      "tbl.r5.k": "Proof",
+      "tbl.r5.a": "Manual notes",
+      "tbl.r5.b": "Chat log only",
+      "tbl.r5.c": "Retest + signed log",
+
+      "s1.foot": "*Compliance profiles depend on server OS. Timing and counts come from one worked example; your estate will vary.",
+      "s1.pg": "Light Ops · 1 / 2",
+
+      "s2.kicker": "Sovereign Deployment & Proof of Value",
+      "s2.h2": "One appliance inside your network. Zero customer data out.",
+      "s2.lede": "Deploys as one virtual machine (OVA) in ~15 minutes. Keeps your existing scanners, monitoring, and patch tools.",
+
+      "svg.title": "Inside your data centre, the Light Ops appliance watches servers 24/7 read-only. Changes run only through your engineer's Go. Only licence activation connects outside to Factor IO.",
+      "svg.dc": "Your data centre",
+      "svg.dcSub": "Code, logs, configs, and findings stay inside.",
+      "svg.srv": "Your servers, VMs & Kubernetes",
+      "svg.tools": "Existing tools, kept as they are",
+      "svg.t1": "Scanner",
+      "svg.t2": "Monitoring",
+      "svg.t3": "Patch tool",
+      "svg.ar1": "24/7 read-only watch",
+      "svg.ar2": "Approved steps only",
+      "svg.lo": "Light Ops",
+      "svg.loSub": "1 VM · 24/7",
+      "svg.b1": "Health, config & compliance watch",
+      "svg.b2": "Domain AI on your own GPUs",
+      "svg.b3": "Signed offline CVE & policy feed",
+      "svg.b4": "Hard approval gate & audit log",
+      "svg.eng": "Your engineer",
+      "svg.engSub": "Approves, edits, or stops",
+      "svg.fioSub": "Outside · online",
+      "svg.lic1": "Licence activation only.",
+      "svg.lic2": "Zero code, logs, or",
+      "svg.lic3": "findings leave your site.",
+      "svg.m1v": "~15 min",
+      "svg.m1l": "OVA install",
+      "svg.m2v": "100%",
+      "svg.m2l": "AI on your GPUs",
+      "svg.m3v": "0 bytes",
+      "svg.m3l": "customer data out",
+
+      "tm.h": "What each stakeholder gets",
+      "tm1.k": "IT Operations",
+      "tm1.v": "24/7",
+      "tm1.p": "Health & drift watched nonstop. No shift gaps.",
+      "tm2.k": "Security Team",
+      "tm2.v": "3",
+      "tm2.p": "Reachable risks from 42,180 raw warnings.",
+      "tm3.k": "Management",
+      "tm3.v": "< 15",
+      "tm3.u": "min",
+      "tm3.p": "Found to proven (example), vs ~14 days manual.",
+      "tm4.k": "Audit & Compliance",
+      "tm4.v": "1",
+      "tm4.u": "record",
+      "tm4.p": "Signed plan, approver, diff, and retest proof.",
+
+      "ctl.h": "How every change stays under your control",
+      "ctl.s1": "Issue caught (health, drift, or CVE)",
+      "ctl.s2": "Verified read-only on live system",
+      "ctl.s3": "Step plan + rollback path prepared",
+      "ctl.s4": "Your engineer approves with Go",
+      "ctl.s5": "Only approved steps execute",
+      "ctl.s6": "Retested immediately & recorded",
+      "ctl.rule": "Strict gate rule: any plan edit after Go cancels approval at once and halts execution until re-approved.",
+
+      "sz.h": "Sizing on your own hardware",
+      "sz1.t": "Up to 250 virtual machines",
+      "sz1.s": "1 GPU server · 1-2 GPUs · 3 platform nodes",
+      "sz2.t": "Up to 1,000 virtual machines",
+      "sz2.s": "2 GPU servers · 4 GPUs · 4-6 platform nodes",
+      "sz3.t": "5,000+ VMs on Kubernetes",
+      "sz3.s": "GPU cluster · 8 GPUs · 8+ platform nodes",
+      "sz.note": "100% on-prem GPUs. Keep existing scanners and patch tools. Compliance profiles depend on server OS.",
+
+      "tr.h": "30-day proof of value, on your own systems",
+      "tr.w1.k": "Week 1",
+      "tr.w1.t": "Deploy OVA",
+      "tr.w1.p": "Live inside your network in ~15 min.",
+      "tr.w2.k": "Week 2",
+      "tr.w2.t": "Live 24/7 watch",
+      "tr.w2.p": "Checks health, drift, and code unassisted.",
+      "tr.w3.k": "Week 3",
+      "tr.w3.t": "Gate drill",
+      "tr.w3.p": "Team approves, edits, and cancels real plans.",
+      "tr.w4.k": "Week 4",
+      "tr.w4.t": "Size & sign-off",
+      "tr.w4.p": "Hardware sizing report for your estate.",
+      "tr.ind": "Built for sovereign and regulated estates: banking, government, healthcare, telecom, energy, manufacturing.",
+      "s2.pg": "Light Ops · 2 / 2"
+    },
+    th: {
+      "page.title": "สรุปภาพรวม Light Ops",
+      "ui.hint": "เอกสาร 2 หน้า A4 · สั่งพิมพ์หรือบันทึก PDF ที่ 100% แบบไม่มีขอบ",
+      "ui.print": "พิมพ์ / PDF",
+
+      "s1.kicker": "อุปกรณ์ 24/7 เฝ้าแพลตฟอร์มในองค์กร · Factor IO",
+      "s1.h1a": "อุปกรณ์เดียว เฝ้าแพลตฟอร์มให้คุณตลอด 24/7",
+      "s1.h1b": "ลงมือแก้จริงเฉพาะเมื่อคุณกด Go",
+      "s1.lede": "รันในดาต้าเซ็นเตอร์ของคุณเอง เฝ้าสุขภาพระบบ คอนฟิกเพี้ยน คอมพลายแอนซ์ และช่องโหว่ตลอดเวลา",
+      "kpi1.v": "24/7",
+      "kpi1.l": "เฝ้าระบบ 168 ชม./สัปดาห์",
+      "kpi2.v": "< 15 นาที",
+      "kpi2.l": "เจอจนปิดจบพร้อมผลตรวจ*",
+      "kpi3.v": "1 Go",
+      "kpi3.l": "ด่านอนุมัติก่อนแก้ทุกครั้ง",
+      "kpi4.v": "0 ไบต์",
+      "kpi4.l": "ข้อมูลออกนอกองค์กร",
+
+      "vs.h": "เทียบชัดๆ: AI ทั่วไปบนเครื่อง vs Light Ops",
+      "vs.l.t": "AI ทั่วไปบนเครื่องคุณ",
+      "vs.l.s": "แชตบอต / LLM บน GPU",
+      "vs.l1.k": "รอคนถามถึงจะทำงาน",
+      "vs.l1.v": "กลางคืนเงียบสนิท ระบบมีปัญหาก็ไม่รู้",
+      "vs.l2.k": "เห็นแค่ข้อความที่ก๊อปวาง",
+      "vs.l2.v": "เข้าไม่ถึงเครื่อง ล็อก หรือโค้ดจริง",
+      "vs.l3.k": "เตือนมั่ว 100%",
+      "vs.l3.v": "แยกโค้ดที่แพตช์แล้วไม่ได้ (0 / 75 คู่)",
+      "vs.l4.k": "ได้แค่คำแนะนำ หรือรันไร้ด่าน",
+      "vs.l4.v": "ตอบเป็นข้อความ หรือรันคำสั่งไม่มีตัวกั้น",
+      "vs.l5.k": "ไม่มีหลักฐานปิดงาน",
+      "vs.l5.v": "ไม่มีแผนย้อนกลับ ไม่ตรวจซ้ำ ไม่ลงบันทึก",
+
+      "vs.r.t": "Light Ops",
+      "vs.r.s": "อุปกรณ์เฝ้าระบบ 24/7 มีด่านคุม",
+      "vs.r1.k": "เฝ้าระบบตลอด 24/7",
+      "vs.r1.v": "ตรวจทุกเซิร์ฟเวอร์ VM และคลัสเตอร์",
+      "vs.r2.k": "อ่านสถานะจริงแบบไม่แก้ระบบ",
+      "vs.r2.v": "เช็กเซอร์วิส คอนฟิก ล็อก และโค้ดจริง",
+      "vs.r3.k": "แม่นยำ 75 / 75 คู่",
+      "vs.r3.v": "คัด 42,180 เตือนเหลือ 3 จุดที่โดนได้จริง",
+      "vs.r4.k": "ด่านอนุมัติเด็ดขาด (Gate)",
+      "vs.r4.v": "เตรียมแผน+ทางถอย รันเฉพาะเมื่อกด Go",
+      "vs.r5.k": "หลักฐานพร้อมผลตรวจซ้ำ",
+      "vs.r5.v": "ตรวจซ้ำทันที บันทึกแผน ผู้อนุมัติ ผลลัพธ์",
+
+      "jobs.h": "4 งานเฝ้าแพลตฟอร์มตลอด 24/7 ครบทั้งงานระบบและ Cyber-Sec",
+      "job1.t": "สุขภาพระบบและเซอร์วิส",
+      "job1.b1": "เฝ้าเครื่อง เซอร์วิส ดิสก์ และล็อก",
+      "job1.b2": "จับอาการผิดปกติก่อนกระทบผู้ใช้",
+      "job2.t": "คอนฟิกเพี้ยนและเกณฑ์ตรวจ",
+      "job2.b1": "ตรวจ CIS, STIG, PCI, HIPAA ทุกวัน*",
+      "job2.b2": "ตรวจไม่ได้ = ไม่รู้ ไม่ตีเป็นปลอดภัย",
+      "job3.t": "คัดช่องโหว่ที่โดนได้จริง",
+      "job3.b1": "ไล่เส้นทางโค้ดว่าเรียกใช้จริงหรือไม่",
+      "job3.b2": "ตัด 42,180 เตือนเหลือ 3 จุดสำคัญ",
+      "job4.t": "ลงมือแก้เมื่อกด Go + หลักฐาน",
+      "job4.b1": "เตรียมแผนแก้และทางถอยในไม่กี่นาที",
+      "job4.b2": "รันเมื่อกด Go · ตรวจซ้ำ · เก็บบันทึก",
+
+      "hum.h": "เทียบการทำงานกับทีมคน และ AI ทั่วไป",
+      "bar1.h": "ชั่วโมงเฝ้าระบบต่อสัปดาห์",
+      "bar1.a": "วิศวกร 1 คน (8x5)",
+      "bar1.av": "40 ชม.",
+      "bar1.b": "Light Ops (24/7)",
+      "bar1.bv": "168 ชม. · 4.2 เท่า",
+      "bar2.h": "กรณีตัวอย่าง: ตั้งแต่เจอปัญหาจนแก้และตรวจผ่าน",
+      "bar2.a": "ผู้โจมตี",
+      "bar2.av": "11 นาที",
+      "bar2.b": "Light Ops",
+      "bar2.bv": "< 15 นาที",
+      "bar2.c": "ทีมทำมือ",
+      "bar2.cv": "~14 วัน",
+      "funnel.l": "คัดกรอง (ตัวอย่าง):",
+      "funnel.v": "42,180 เตือน -> 412 ติดตั้ง -> 19 ถูกใช้เจาะ -> 3 โดนได้จริง",
+
+      "tbl.c1": "ทีมคน",
+      "tbl.c2": "AI ทั่วไป",
+      "tbl.c3": "Light Ops",
+      "tbl.r1.k": "เฝ้าระบบ",
+      "tbl.r1.a": "40 ชม. หรือจัดกะ",
+      "tbl.r1.b": "ทำเฉพาะตอนถาม",
+      "tbl.r1.c": "168 ชม. · 24/7",
+      "tbl.r2.k": "เช็กระบบจริง",
+      "tbl.r2.a": "ไล่เช็กเป็นรอบ",
+      "tbl.r2.b": "ก๊อปข้อความวาง",
+      "tbl.r2.c": "ทุกเครื่อง ทุกวัน",
+      "tbl.r3.k": "ความแม่นยำ",
+      "tbl.r3.a": "ล้าจาก Alert ล้น",
+      "tbl.r3.b": "0 / 75 คู่ที่แก้แล้ว",
+      "tbl.r3.c": "75 / 75 · เหลือ 3 จุด",
+      "tbl.r4.k": "ด่านคุมแก้",
+      "tbl.r4.a": "ตามใบงานคน",
+      "tbl.r4.b": "ไม่มีด่านกั้น",
+      "tbl.r4.c": "กด Go + แผนถอย",
+      "tbl.r5.k": "หลักฐาน",
+      "tbl.r5.a": "จดรายงานเอง",
+      "tbl.r5.b": "แค่ประวัติแชต",
+      "tbl.r5.c": "ตรวจซ้ำ+ลงบันทึก",
+
+      "s1.foot": "*เกณฑ์มาตรฐานขึ้นกับ OS ของเซิร์ฟเวอร์ · ตัวเลขเวลาและจำนวนมาจากกรณีตัวอย่าง ผลจริงขึ้นกับระบบของคุณ",
+      "s1.pg": "Light Ops · 1 / 2",
+
+      "s2.kicker": "การติดตั้งในองค์กรและแผนทดลองใช้ 30 วัน",
+      "s2.h2": "อุปกรณ์เดียวในเครือข่ายของคุณ ไม่มีข้อมูลหลุดออกนอกองค์กร",
+      "s2.lede": "ติดตั้งเป็น VM เดียว (OVA) เสร็จใน ~15 นาที ใช้ร่วมกับ Scanner, Monitoring และระบบแพตช์เดิมได้ทันที",
+
+      "svg.title": "ภายในดาต้าเซ็นเตอร์ของคุณ อุปกรณ์ Light Ops เฝ้าดูเซิร์ฟเวอร์แบบอ่านอย่างเดียวตลอด 24/7 การแก้ระบบเกิดขึ้นเมื่อวิศวกรของคุณกด Go เท่านั้น โดยมีการเชื่อมต่อภายนอกแค่ยืนยันไลเซนส์กับ Factor IO",
+      "svg.dc": "ดาต้าเซ็นเตอร์ของคุณ",
+      "svg.dcSub": "โค้ด ล็อก คอนฟิก และผลตรวจทั้งหมดอยู่ข้างใน",
+      "svg.srv": "เซิร์ฟเวอร์, VM และ Kubernetes ของคุณ",
+      "svg.tools": "เครื่องมือเดิมที่มีอยู่ ใช้งานต่อได้เหมือนเดิม",
+      "svg.t1": "Scanner",
+      "svg.t2": "Monitoring",
+      "svg.t3": "ระบบแพตช์",
+      "svg.ar1": "เฝ้า 24/7 (อ่านอย่างเดียว)",
+      "svg.ar2": "รันเฉพาะขั้นที่อนุมัติ",
+      "svg.lo": "Light Ops",
+      "svg.loSub": "1 VM · 24/7",
+      "svg.b1": "เฝ้าสุขภาพระบบ คอนฟิก และเกณฑ์ตรวจ",
+      "svg.b2": "AI เฉพาะทาง รันบน GPU ของคุณเอง",
+      "svg.b3": "ฐานข้อมูล CVE และนโยบายแบบออฟไลน์",
+      "svg.b4": "ด่านอนุมัติเด็ดขาดและบันทึกตรวจย้อนหลัง",
+      "svg.eng": "วิศวกรของคุณ",
+      "svg.engSub": "อนุมัติ แก้แผน หรือหยุด",
+      "svg.fioSub": "ภายนอก · ออนไลน์",
+      "svg.lic1": "ยืนยันไลเซนส์เท่านั้น",
+      "svg.lic2": "ไม่มีโค้ด ล็อก หรือ",
+      "svg.lic3": "ผลตรวจหลุดออกนอกไซต์",
+      "svg.m1v": "~15 นาที",
+      "svg.m1l": "ติดตั้งแบบ OVA",
+      "svg.m2v": "100%",
+      "svg.m2l": "AI บน GPU ของคุณ",
+      "svg.m3v": "0 ไบต์",
+      "svg.m3l": "ข้อมูลออกนอกองค์กร",
+
+      "tm.h": "ผลลัพธ์ที่ได้ในแต่ละฝ่าย",
+      "tm1.k": "ทีมดูแลระบบ (IT Ops)",
+      "tm1.v": "24/7",
+      "tm1.p": "เฝ้าสุขภาพและคอนฟิกตลอดเวลา ไม่มีช่วงว่างระหว่างกะ",
+      "tm2.k": "ทีมความปลอดภัย",
+      "tm2.v": "3",
+      "tm2.p": "จุดเสี่ยงที่โดนได้จริง จากคำเตือน 42,180 รายการ",
+      "tm3.k": "ผู้บริหาร",
+      "tm3.v": "< 15",
+      "tm3.u": "นาที",
+      "tm3.p": "เจอจนปิดจบพร้อมผลตรวจ* เทียบกับ ~14 วันแบบเดิม",
+      "tm4.k": "ทีมตรวจสอบ (Audit)",
+      "tm4.v": "1",
+      "tm4.u": "แฟ้มจบ",
+      "tm4.p": "รวมแผน ผู้อนุมัติ จุดที่แก้ และผลตรวจซ้ำในแฟ้มเดียว",
+
+      "ctl.h": "ขั้นตอนคุมทุกการเปลี่ยนแปลงให้อยู่ในมือคุณ",
+      "ctl.s1": "ตรวจพบปัญหา (สุขภาพระบบ คอนฟิก หรือช่องโหว่)",
+      "ctl.s2": "ตรวจสอบซ้ำบนระบบจริงแบบอ่านอย่างเดียว",
+      "ctl.s3": "จัดทำแผนแก้ไขทีละขั้น พร้อมทางย้อนกลับ",
+      "ctl.s4": "วิศวกรของคุณตรวจแผนและกด Go",
+      "ctl.s5": "ระบบรันเฉพาะขั้นตอนที่ได้รับอนุมัติเท่านั้น",
+      "ctl.s6": "ทดสอบซ้ำทันทีและบันทึกรายงานอัตโนมัติ",
+      "ctl.rule": "กฎเหล็กของ Gate: หากมีการแก้แผนหลังกด Go สิทธิ์อนุมัติจะถูกยกเลิกทันทีและหยุดงานจนกว่าจะอนุมัติใหม่",
+
+      "sz.h": "สเปกฮาร์ดแวร์ตามขนาดระบบของคุณ",
+      "sz1.t": "ไม่เกิน 250 Virtual Machines",
+      "sz1.s": "เซิร์ฟเวอร์ GPU 1 เครื่อง · 1-2 GPUs · โหนดแพลตฟอร์ม 3 เครื่อง",
+      "sz2.t": "ไม่เกิน 1,000 Virtual Machines",
+      "sz2.s": "เซิร์ฟเวอร์ GPU 2 เครื่อง · 4 GPUs · โหนดแพลตฟอร์ม 4-6 เครื่อง",
+      "sz3.t": "5,000+ VMs บน Kubernetes",
+      "sz3.s": "คลัสเตอร์ GPU · 8 GPUs · โหนดแพลตฟอร์ม 8+ เครื่อง",
+      "sz.note": "รันบน GPU ในองค์กร 100% ใช้ร่วมกับเครื่องมือเดิมได้ เกณฑ์มาตรฐานขึ้นกับ OS ของเซิร์ฟเวอร์",
+
+      "tr.h": "พิสูจน์ผลลัพธ์จริง 30 วัน บนระบบของคุณเอง",
+      "tr.w1.k": "สัปดาห์ที่ 1",
+      "tr.w1.t": "ติดตั้ง OVA",
+      "tr.w1.p": "เริ่มทำงานในเครือข่ายคุณภายใน ~15 นาที",
+      "tr.w2.k": "สัปดาห์ที่ 2",
+      "tr.w2.t": "เฝ้าระบบจริง 24/7",
+      "tr.w2.p": "ตรวจสุขภาพ คอนฟิก และโค้ดจริงโดยไม่รบกวนทีม",
+      "tr.w3.k": "สัปดาห์ที่ 3",
+      "tr.w3.t": "ซ้อมด่านอนุมัติ",
+      "tr.w3.p": "ทีมงานลองกดอนุมัติ แก้ไข และยกเลิกแผนจริง",
+      "tr.w4.k": "สัปดาห์ที่ 4",
+      "tr.w4.t": "สรุปขนาดและตัดสินใจ",
+      "tr.w4.p": "ส่งรายงานประเมินขนาดระบบจริงเพื่อพิจารณา",
+      "tr.ind": "ออกแบบสำหรับองค์กรที่ข้อมูลต้องอยู่ในบ้าน: ธนาคาร ภาครัฐ สาธารณสุข โทรคมนาคม พลังงาน และอุตสาหกรรม",
+      "s2.pg": "Light Ops · 2 / 2"
+    }
+  };
+
+  const setLang = (raw, syncUrl) => {
+    const lang = raw === 'th' ? 'th' : 'en';
+    const table = DICT[lang];
+    document.documentElement.lang = lang;
+    if (table['page.title']) document.title = table['page.title'];
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if (Object.prototype.hasOwnProperty.call(table, key)) el.textContent = table[key];
+    });
+    document.querySelectorAll('.lang-toggle button[data-lang]').forEach(btn => {
+      const on = btn.getAttribute('data-lang') === lang;
+      btn.classList.toggle('is-active', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    if (syncUrl) {
+      try {
+        const u = new URL(location.href);
+        if (lang === 'en') u.searchParams.delete('lang');
+        else u.searchParams.set('lang', lang);
+        history.replaceState(null, '', u.toString());
+      } catch (_) {}
+    }
+  };
+
+  const initLang = () => {
+    try {
+      const p = new URLSearchParams(location.search).get('lang');
+      if (p === 'th' || p === 'en') return p;
+    } catch (_) {}
+    return 'en';
+  };
+
+  setLang(initLang(), false);
+
+  document.querySelectorAll('.lang-toggle button[data-lang]').forEach(btn => {
+    btn.addEventListener('click', () => setLang(btn.getAttribute('data-lang'), true));
+  });
+  const printBtn = document.getElementById('btn-print');
+  if (printBtn) printBtn.addEventListener('click', () => window.print());
+
   const fit = () => {
     const w = 210 * 96 / 25.4;
     const avail = document.documentElement.clientWidth - 32;

@@ -215,14 +215,15 @@ html[lang="th"] .trial h3 { font-size: 4.45mm; }
 .trial .sub { font-size: 2.75mm; color: var(--on-band-muted); white-space: nowrap; }
 .weeks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3.2mm; position: relative; }
 .weeks::before {
-  content: ''; position: absolute; left: 4mm; right: 4mm; top: 3mm; height: 0.45mm;
+  content: ''; position: absolute; left: 4mm; right: 4mm; top: 2.9mm; height: 0.45mm;
   background: rgba(255,90,31,.45);
 }
 .wk { position: relative; display: flex; flex-direction: column; gap: 0.4mm; }
 .wk .dot {
-  width: 6mm; height: 6mm; border-radius: 50%; background: var(--accent); color: #121417;
-  font-size: 2.55mm; font-weight: 700; display: inline-flex; align-items: center; justify-content: center;
-  margin-bottom: 1mm; position: relative; z-index: 1;
+  width: fit-content; min-width: 11mm; height: 5.8mm; padding: 0 2.2mm; border-radius: 99mm;
+  background: var(--accent); color: #121417;
+  font-size: 2.4mm; font-weight: 700; display: inline-flex; align-items: center; justify-content: center;
+  margin-bottom: 1mm; position: relative; z-index: 1; white-space: nowrap;
 }
 .wk.last .dot { background: #54D18E; }
 .wk b { font-size: 3.3mm; font-weight: 600; color: var(--on-band); line-height: 1.2; }
@@ -265,7 +266,7 @@ html[lang="th"] .trial h3 { font-size: 4.45mm; }
 <!-- Sheet 1 · Graphic-first value: 24/7 appliance vs normal local AI, 4 jobs, 7x24 shift coverage & funnel -->
 <article class="sheet" aria-label="Page 1 of 2" data-i18n-aria="aria.s1">
   <header class="band">
-    <div class="mark"><b>Light<span>·</span>Ops</b><span data-i18n="s1.kicker">24/7 Sovereign Platform Appliance · Factor IO</span></div>
+    <div class="mark"><b>Light<span>·</span>Ops</b><span data-i18n="s1.kicker">24/7 Platform Observability, Admin &amp; Security · Factor IO</span></div>
     <h1><span data-i18n="s1.h1a">24/7 Platform Watch.</span> <em data-i18n="s1.h1b">Runs Only on Your Go.</em></h1>
     <div class="kpis">
       <div class="kpi accent"><span class="v" data-i18n="kpi1.v">24/7</span><span class="l" data-i18n="kpi1.l">168 hrs/wk live watch</span></div>
@@ -280,7 +281,7 @@ html[lang="th"] .trial h3 { font-size: 4.45mm; }
     <section class="sec">
       <h3 data-i18n="vs.h">Normal Local AI vs Light Ops</h3>
       <svg class="gfx-svg vs-svg" viewBox="0 0 184 72" role="img" aria-labelledby="vs-t">
-        <title id="vs-t" data-i18n="vs.svgTitle">Visual comparison: Normal Local AI waits overnight, sees pasted text only, offers chat advice without a hard gate, and leaves no verified receipt. Light Ops watches live 24/7 with our own in-house trained model, executes approved plans strictly as-is with zero overscope, and retests with a signed receipt.</title>
+        <title id="vs-t" data-i18n="vs.svgTitle">Visual comparison: Normal Local AI waits overnight, sees pasted text only, offers chat advice without a hard gate, and leaves no verified receipt. Light Ops gives instant 24/7 performance, service, and leak observability with our own in-house trained model, auto-remediates strictly as-is on your Go with zero overscope, and retests with a signed receipt.</title>
         <defs>
           <marker id="ar-m" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0L6 3L0 6z" fill="#8C939C"/></marker>
           <marker id="ar-o" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0L6 3L0 6z" fill="#FF5A1F"/></marker>
@@ -336,8 +337,8 @@ html[lang="th"] .trial h3 { font-size: 4.45mm; }
         <rect x="98" y="14" width="38.5" height="24.5" rx="2" fill="#fff" stroke="#FDBA9B" stroke-width="0.4"/>
         <circle cx="117.25" cy="21.3" r="3.5" fill="none" stroke="#FF5A1F" stroke-width="0.7"/>
         <path d="M117.25 19.3v2.1l1.5 1" fill="none" stroke="#121417" stroke-width="0.65" stroke-linecap="round"/>
-        <text x="117.25" y="30" font-size="2.6" font-weight="600" text-anchor="middle" data-i18n="vs.r1.k">Live 24/7 watch</text>
-        <text x="117.25" y="35.2" font-size="2.25" text-anchor="middle" style="fill:#555B62" data-i18n="vs.r1.v">Reads hosts &amp; logs</text>
+        <text x="117.25" y="30" font-size="2.6" font-weight="600" text-anchor="middle" data-i18n="vs.r1.k">Instant 24/7 watch</text>
+        <text x="117.25" y="35.2" font-size="2.25" text-anchor="middle" style="fill:#555B62" data-i18n="vs.r1.v">Perf, services &amp; leaks</text>
 
         <!-- arrow R1->R2 -->
         <path d="M137 26.2H140.5" stroke="#FF5A1F" stroke-width="0.55" marker-end="url(#ar-o)" fill="none"/>
@@ -354,8 +355,8 @@ html[lang="th"] .trial h3 { font-size: 4.45mm; }
         <rect x="98" y="42.5" width="38.5" height="24.5" rx="2" fill="#FFF0E8" stroke="#FF5A1F" stroke-width="0.6"/>
         <rect x="114.6" y="48.8" width="5.3" height="4.2" rx="0.8" fill="#FF5A1F"/>
         <path d="M115.7 48.8v-1.4a1.55 1.55 0 0 1 3.1 0v1.4" fill="none" stroke="#121417" stroke-width="0.65"/>
-        <text x="117.25" y="58.6" font-size="2.6" font-weight="600" text-anchor="middle" style="fill:#C0410E" data-i18n="vs.r3.k">Runs as-is on Go</text>
-        <text x="117.25" y="63.8" font-size="2.25" text-anchor="middle" font-weight="600" style="fill:#121417" data-i18n="vs.r3.v">Zero overscope</text>
+        <text x="117.25" y="58.6" font-size="2.6" font-weight="600" text-anchor="middle" style="fill:#C0410E" data-i18n="vs.r3.k">Auto-remediation</text>
+        <text x="117.25" y="63.8" font-size="2.25" text-anchor="middle" font-weight="600" style="fill:#121417" data-i18n="vs.r3.v">Runs as-is on Go only</text>
 
         <!-- arrow R3->R4 -->
         <path d="M137 54.7H140.5" stroke="#FF5A1F" stroke-width="0.55" marker-end="url(#ar-o)" fill="none"/>
@@ -371,27 +372,27 @@ html[lang="th"] .trial h3 { font-size: 4.45mm; }
 
     <!-- Graphic 2: 4 Platform Jobs beyond Cyber-Sec -->
     <section class="sec">
-      <h3 data-i18n="jobs.h">4 Platform Jobs Beyond Cyber-Sec</h3>
+      <h3 data-i18n="jobs.h">Observability, Admin &amp; Auto-Remediation</h3>
       <div class="jobs">
         <div class="job">
           <svg viewBox="0 0 36 36" aria-hidden="true"><rect x="3" y="6" width="30" height="24" rx="4" fill="#F3F4F2" stroke="#121417" stroke-width="2.4"/><path d="M7 20h5l3-7 4 12 3-5h7" fill="none" stroke="#FF5A1F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <h4 data-i18n="job1.t">Infra &amp; Services</h4>
-          <span class="cap" data-i18n="job1.c">Hosts · disks · logs · 24/7</span>
+          <h4 data-i18n="job1.t">Perf &amp; Service Watch</h4>
+          <span class="cap" data-i18n="job1.c">Live CPU, disks, logs &amp; uptime 24/7</span>
         </div>
         <div class="job">
           <svg viewBox="0 0 36 36" aria-hidden="true"><rect x="5" y="4" width="26" height="28" rx="4" fill="#F3F4F2" stroke="#121417" stroke-width="2.4"/><path d="M11 13h14M11 19h14M11 25h8" stroke="#121417" stroke-width="2.4" stroke-linecap="round"/><circle cx="26" cy="25" r="5" fill="#FF5A1F"/><text x="26" y="27.2" font-size="7" font-weight="700" text-anchor="middle" style="fill:#121417">?</text></svg>
-          <h4 data-i18n="job2.t">Config &amp; Drift</h4>
-          <span class="cap" data-i18n="job2.c">Daily profile* · Fail = Unknown</span>
+          <h4 data-i18n="job2.t">Anomaly, Leak &amp; Drift</h4>
+          <span class="cap" data-i18n="job2.c">Instant leak check &amp; daily OS rules*</span>
         </div>
         <div class="job">
           <svg viewBox="0 0 36 36" aria-hidden="true"><polygon points="4,7 32,7 22,19 22,29 14,26 14,19" fill="#F3F4F2" stroke="#121417" stroke-width="2.4" stroke-linejoin="round"/><circle cx="18" cy="31.5" r="2.6" fill="#FF5A1F"/></svg>
-          <h4 data-i18n="job3.t">Real Exposure</h4>
-          <span class="cap" data-i18n="job3.c">Live code path · 42,180 -&gt; 3*</span>
+          <h4 data-i18n="job3.t">Instant Risk Scanning</h4>
+          <span class="cap" data-i18n="job3.c">Live code exposure · 42,180 -&gt; 3*</span>
         </div>
         <div class="job go">
           <svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="14" fill="#FF5A1F"/><path d="M11 18.5l5 5 9-10" fill="none" stroke="#121417" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <h4 data-i18n="job4.t">Exact-Plan Fix</h4>
-          <span class="cap" data-i18n="job4.c">Runs as-is · Zero overscope</span>
+          <h4 data-i18n="job4.t">Auto-Remediation</h4>
+          <span class="cap" data-i18n="job4.c">Exact fix on your Go · Zero overscope</span>
         </div>
       </div>
     </section>
@@ -553,7 +554,7 @@ html[lang="th"] .trial h3 { font-size: 4.45mm; }
         <text x="82" y="18.6" font-size="3.5" font-weight="600" style="fill:#C0410E" data-i18n="svg.lo">Light Ops</text>
         <text x="102" y="18.6" font-size="2.45" style="fill:#555B62" data-i18n="svg.loSub">1 VM · 24/7</text>
         <g font-size="2.45">
-          <rect x="82" y="20.8" width="52.5" height="5.6" rx="1.1" fill="#fff"/><text x="84.4" y="24.5" data-i18n="svg.b1">Health, config &amp; posture watch</text>
+          <rect x="82" y="20.8" width="52.5" height="5.6" rx="1.1" fill="#fff"/><text x="84.4" y="24.5" data-i18n="svg.b1">Live perf, service &amp; leak monitoring</text>
           <rect x="82" y="27.5" width="52.5" height="5.6" rx="1.1" fill="#fff"/><text x="84.4" y="31.2" data-i18n="svg.b2">In-house trained model (your GPUs)</text>
           <rect x="82" y="34.2" width="52.5" height="5.6" rx="1.1" fill="#fff"/><text x="84.4" y="37.9" data-i18n="svg.b3">Signed offline CVE feed (ed25519)</text>
           <rect x="82" y="40.9" width="52.5" height="5.6" rx="1.1" fill="#FF5A1F"/><text x="84.4" y="44.6" font-weight="600" style="fill:#121417" data-i18n="svg.b4">Exact-plan gate · Zero overscope</text>
@@ -728,13 +729,13 @@ html[lang="th"] .trial h3 { font-size: 4.45mm; }
   <section class="trial" aria-label="30-day proof of value" data-i18n-aria="aria.trial">
     <div class="trial-top">
       <h3 data-i18n="tr.h">30-Day Proof of Value</h3>
-      <span class="sub" data-i18n="tr.sub">On your own hardware &amp; systems</span>
+      <span class="sub" data-i18n="tr.sub">Instant Day-1 value &amp; approval control on your hardware</span>
     </div>
     <div class="weeks">
-      <div class="wk"><span class="dot" data-i18n="tr.w1.k">W1</span><b data-i18n="tr.w1.t">Deploy OVA</b><span class="desc" data-i18n="tr.w1.p">~15 min on-prem install</span></div>
-      <div class="wk"><span class="dot" data-i18n="tr.w2.k">W2</span><b data-i18n="tr.w2.t">Live Watch</b><span class="desc" data-i18n="tr.w2.p">24/7 read-only monitoring</span></div>
-      <div class="wk"><span class="dot" data-i18n="tr.w3.k">W3</span><b data-i18n="tr.w3.t">Gate Drill</b><span class="desc" data-i18n="tr.w3.p">Test Go, blocks &amp; revokes</span></div>
-      <div class="wk last"><span class="dot" data-i18n="tr.w4.k">W4</span><b data-i18n="tr.w4.t">Size &amp; Sign</b><span class="desc" data-i18n="tr.w4.p">Verified GPU sizing BOM</span></div>
+      <div class="wk"><span class="dot" data-i18n="tr.w1.k">15 min</span><b data-i18n="tr.w1.t">Install 1 VM</b><span class="desc" data-i18n="tr.w1.p">Instant scanning on your network</span></div>
+      <div class="wk"><span class="dot" data-i18n="tr.w2.k">Day 1</span><b data-i18n="tr.w2.t">Instant Observability</b><span class="desc" data-i18n="tr.w2.p">Performance, services &amp; leak coverage</span></div>
+      <div class="wk"><span class="dot" data-i18n="tr.w3.k">Day 1</span><b data-i18n="tr.w3.t">Auto-Remediation</b><span class="desc" data-i18n="tr.w3.p">Fixes issues on Go · Zero overscope</span></div>
+      <div class="wk last"><span class="dot" data-i18n="tr.w4.k">Day 30</span><b data-i18n="tr.w4.t">Measured Sizing</b><span class="desc" data-i18n="tr.w4.p">Exact GPU count from real usage</span></div>
     </div>
     <div class="contact">
       <div class="ind" data-i18n="tr.ind">Built for regulated estates: Banking · Government · Healthcare · Telecom · Energy · Manufacturing</div>
@@ -762,7 +763,7 @@ html[lang="th"] .trial h3 { font-size: 4.45mm; }
       "ui.hint": "2 A4 pages · Print or save PDF at 100%, no margins",
       "ui.print": "Print / PDF",
 
-      "s1.kicker": "24/7 Sovereign Platform Appliance · Factor IO",
+      "s1.kicker": "24/7 Platform Observability, Admin & Security · Factor IO",
       "s1.h1a": "24/7 Platform Watch.",
       "s1.h1b": "Runs Only on Your Go.",
       "kpi1.v": "24/7",
@@ -775,7 +776,7 @@ html[lang="th"] .trial h3 { font-size: 4.45mm; }
       "kpi4.l": "Customer data out",
 
       "vs.h": "Normal Local AI vs Light Ops",
-      "vs.svgTitle": "Visual comparison: Normal Local AI waits overnight, sees pasted text only, offers chat advice without a hard gate, and leaves no verified receipt. Light Ops watches live 24/7 with our own in-house trained model, executes approved plans strictly as-is with zero overscope, and retests with a signed receipt.",
+      "vs.svgTitle": "Visual comparison: Normal Local AI waits overnight, sees pasted text only, offers chat advice without a hard gate, and leaves no verified receipt. Light Ops gives instant 24/7 performance, service, and leak observability with our own in-house trained model, auto-remediates strictly as-is on your Go with zero overscope, and retests with a signed receipt.",
       "vs.l.t": "Normal Local AI",
       "vs.l.s": "Chat / LLM on GPU",
       "vs.l1.k": "Idle overnight",
@@ -789,24 +790,24 @@ html[lang="th"] .trial h3 { font-size: 4.45mm; }
 
       "vs.r.t": "Light Ops",
       "vs.r.s": "24/7 Governed Appliance",
-      "vs.r1.k": "Live 24/7 watch",
-      "vs.r1.v": "Reads hosts & logs",
+      "vs.r1.k": "Instant 24/7 watch",
+      "vs.r1.v": "Perf, services & leaks",
       "vs.r2.k": "In-house model",
       "vs.r2.v": "Trained internally · local",
-      "vs.r3.k": "Runs as-is on Go",
-      "vs.r3.v": "Zero overscope",
+      "vs.r3.k": "Auto-remediation",
+      "vs.r3.v": "Runs as-is on Go only",
       "vs.r4.k": "Verified receipt",
       "vs.r4.v": "Retest + signed proof",
 
-      "jobs.h": "4 Platform Jobs Beyond Cyber-Sec",
-      "job1.t": "Infra & Services",
-      "job1.c": "Hosts · disks · logs · 24/7",
-      "job2.t": "Config & Drift",
-      "job2.c": "Daily profile* · Fail = Unknown",
-      "job3.t": "Real Exposure",
-      "job3.c": "Live code path · 42,180 -> 3*",
-      "job4.t": "Exact-Plan Fix",
-      "job4.c": "Runs as-is · Zero overscope",
+      "jobs.h": "Observability, Admin & Auto-Remediation",
+      "job1.t": "Perf & Service Watch",
+      "job1.c": "Live CPU, disks, logs & uptime 24/7",
+      "job2.t": "Anomaly, Leak & Drift",
+      "job2.c": "Instant leak check & daily OS rules*",
+      "job3.t": "Instant Risk Scanning",
+      "job3.c": "Live code exposure · 42,180 -> 3*",
+      "job4.t": "Auto-Remediation",
+      "job4.c": "Exact fix on your Go · Zero overscope",
 
       "hum.h": "Human Shifts vs 24/7 Appliance",
       "shift.svgTitle": "Weekly coverage grid comparing one 8x5 engineer at 40 hours per week with 128 overnight and weekend blind hours, against Light Ops watching all 168 hours per week (4.2x).",
@@ -864,7 +865,7 @@ html[lang="th"] .trial h3 { font-size: 4.45mm; }
       "svg.ar2": "Approved plan only",
       "svg.lo": "Light Ops",
       "svg.loSub": "1 VM · 24/7",
-      "svg.b1": "Health, config & posture watch",
+      "svg.b1": "Live perf, service & leak monitoring",
       "svg.b2": "In-house trained model (your GPUs)",
       "svg.b3": "Signed offline CVE feed (ed25519)",
       "svg.b4": "Exact-plan gate · Zero overscope",
@@ -925,19 +926,19 @@ html[lang="th"] .trial h3 { font-size: 4.45mm; }
       "sz.note": "Conservative baseline · Final GPU count measured in 30-day PoV · *Worked case figures (estates vary)",
 
       "tr.h": "30-Day Proof of Value",
-      "tr.sub": "On your own hardware & systems",
-      "tr.w1.k": "W1",
-      "tr.w1.t": "Deploy OVA",
-      "tr.w1.p": "~15 min on-prem install",
-      "tr.w2.k": "W2",
-      "tr.w2.t": "Live Watch",
-      "tr.w2.p": "24/7 read-only monitoring",
-      "tr.w3.k": "W3",
-      "tr.w3.t": "Gate Drill",
-      "tr.w3.p": "Test Go, blocks & revokes",
-      "tr.w4.k": "W4",
-      "tr.w4.t": "Size & Sign",
-      "tr.w4.p": "Verified GPU sizing BOM",
+      "tr.sub": "Instant Day-1 value & approval control on your hardware",
+      "tr.w1.k": "15 min",
+      "tr.w1.t": "Install 1 VM",
+      "tr.w1.p": "Instant scanning on your network",
+      "tr.w2.k": "Day 1",
+      "tr.w2.t": "Instant Observability",
+      "tr.w2.p": "Performance, services & leak coverage",
+      "tr.w3.k": "Day 1",
+      "tr.w3.t": "Auto-Remediation",
+      "tr.w3.p": "Fixes issues on Go · Zero overscope",
+      "tr.w4.k": "Day 30",
+      "tr.w4.t": "Measured Sizing",
+      "tr.w4.p": "Exact GPU count from real usage",
       "tr.ind": "Built for regulated estates: Banking · Government · Healthcare · Telecom · Energy · Manufacturing",
       "s2.pg": "Light Ops · 2 / 2"
     },
@@ -953,56 +954,56 @@ html[lang="th"] .trial h3 { font-size: 4.45mm; }
       "ui.hint": "เอกสาร 2 หน้า A4 · สั่งพิมพ์หรือบันทึก PDF ที่ 100% แบบไม่มีขอบ",
       "ui.print": "พิมพ์ / PDF",
 
-      "s1.kicker": "อุปกรณ์ 24/7 เฝ้าแพลตฟอร์มในองค์กร · Factor IO",
-      "s1.h1a": "เฝ้าแพลตฟอร์มตลอด 24/7",
-      "s1.h1b": "ลงมือแก้เฉพาะเมื่อคุณกด Go",
+      "s1.kicker": "ระบบดูแลแพลตฟอร์ม Observability และความปลอดภัย 24/7 · Factor IO",
+      "s1.h1a": "เฝ้าและดูแลแพลตฟอร์มตลอด 24/7",
+      "s1.h1b": "ทำงานเมื่อได้รับการอนุมัติ",
       "kpi1.v": "24/7",
-      "kpi1.l": "เฝ้าระบบ 168 ชม./สัปดาห์",
+      "kpi1.l": "เฝ้าระบบจริง 168 ชม./สัปดาห์",
       "kpi2.v": "< 15 นาที",
-      "kpi2.l": "กรณีตัวอย่าง*",
+      "kpi2.l": "เจอ แก้ และเช็กซ้ำ (ตัวอย่าง*)",
       "kpi3.v": "0",
-      "kpi3.l": "งานนอกแผนที่ทำได้",
+      "kpi3.l": "ทำงานไม่ได้ ถ้าไม่ได้ขออนุมัติ",
       "kpi4.v": "0 ไบต์",
-      "kpi4.l": "ข้อมูลลูกค้าออกนอกองค์กร",
+      "kpi4.l": "ข้อมูลองค์กรออกนอกเครือข่าย",
 
-      "vs.h": "เทียบให้เห็นภาพ: AI ทั่วไปบนเครื่อง vs Light Ops",
-      "vs.svgTitle": "ภาพเปรียบเทียบ: AI ทั่วไปบนเครื่องจะเงียบตอนกลางคืน เห็นเฉพาะข้อความที่ก๊อปวาง ให้ได้แค่คำแนะนำโดยไม่มีด่านคุมขอบเขต และไม่มีหลักฐานตรวจซ้ำ ส่วน Light Ops เฝ้าระบบสด 24/7 ด้วยโมเดลที่เราเทรนเองภายใน รันแผนตามที่อนุมัติเป๊ะโดยไม่เกินขอบเขต และตรวจซ้ำพร้อมบันทึกลงนาม",
-      "vs.l.t": "AI ทั่วไปบนเครื่องคุณ",
+      "vs.h": "เทียบให้ชัด: AI ทั่วไปบนเครื่อง vs Light Ops",
+      "vs.svgTitle": "ภาพเปรียบเทียบ: AI ทั่วไปบนเครื่องไม่ทำงานตอนกลางคืน เห็นแค่ข้อมูลที่เราใส่ลงไป ทำงานได้แบบไม่โดนควบคุม (ทำพังได้ และตอบได้แบบคร่าวๆ) และไม่มีหลักฐานว่าแก้สำเร็จ ส่วน Light Ops เฝ้าระบบจริงตลอด 24/7 ครอบคลุมประสิทธิภาพ เซอร์วิส และการรั่วไหลด้วยโมเดลที่เราเทรนเองภายใน แก้อัตโนมัติเมื่อได้รับการอนุมัติตามแผนเป๊ะ ห้ามทำนอกแผน และตรวจซ้ำพร้อมหลักฐานครบ",
+      "vs.l.t": "AI ทั่วไปบนเครื่อง",
       "vs.l.s": "แชตบอต / LLM บน GPU",
-      "vs.l1.k": "หลับตอนกลางคืน",
-      "vs.l1.v": "รอคนพิมพ์ถาม",
-      "vs.l2.k": "เห็นแค่ก๊อปวาง",
-      "vs.l2.v": "ไม่เห็นเครื่องจริง",
-      "vs.l3.k": "แชตหรือรันไร้ด่าน",
-      "vs.l3.v": "ไม่จำกัดขอบเขต",
-      "vs.l4.k": "ไม่มีหลักฐาน",
+      "vs.l1.k": "ไม่ทำงานตอนกลางคืน",
+      "vs.l1.v": "ไม่มีคนถามก็ไม่ทำงาน",
+      "vs.l2.k": "เห็นแค่ข้อมูลที่เราใส่ลงไป",
+      "vs.l2.v": "เข้าไปดูเครื่องจริงไม่ได้",
+      "vs.l3.k": "ทำงานได้แบบไม่โดนควบคุม",
+      "vs.l3.v": "ทำพังได้ และตอบได้แบบคร่าวๆ",
+      "vs.l4.k": "ไม่มีหลักฐานว่าแก้สำเร็จ",
       "vs.l4.v": "มีแค่ประวัติแชต",
 
       "vs.r.t": "Light Ops",
-      "vs.r.s": "อุปกรณ์เฝ้าระบบ 24/7 มีด่านคุม",
-      "vs.r1.k": "เฝ้าระบบสด 24/7",
-      "vs.r1.v": "อ่านเครื่องและล็อกจริง",
-      "vs.r2.k": "โมเดลเทรนเองภายใน",
-      "vs.r2.v": "รันบน GPU ในบ้าน",
-      "vs.r3.k": "รันตามแผนเป๊ะเมื่อ Go",
-      "vs.r3.v": "ห้ามทำเกินขอบเขต",
-      "vs.r4.k": "บันทึกลงนามครบ",
-      "vs.r4.v": "ตรวจซ้ำ + หลักฐาน",
+      "vs.r.s": "ดูแลและแก้ระบบ 24/7",
+      "vs.r1.k": "เฝ้าระบบจริงตลอด 24/7",
+      "vs.r1.v": "เช็กประสิทธิภาพ เซอร์วิส และจุดรั่ว",
+      "vs.r2.k": "โมเดลที่เราเทรนเองภายใน",
+      "vs.r2.v": "รันบน GPU ในองค์กรคุณ",
+      "vs.r3.k": "ทำงานเมื่อได้รับการอนุมัติ",
+      "vs.r3.v": "ทำตามแผนเป๊ะ ห้ามทำนอกแผน",
+      "vs.r4.k": "ตรวจซ้ำพร้อมหลักฐาน",
+      "vs.r4.v": "ยืนยันผลแก้ + เก็บบันทึกครบ",
 
-      "jobs.h": "4 งานเฝ้าแพลตฟอร์ม ครบทั้งงานระบบและ Cyber-Sec",
-      "job1.t": "สุขภาพเครื่องและเซอร์วิส",
-      "job1.c": "เครื่อง · ดิสก์ · ล็อก · 24/7",
-      "job2.t": "คอนฟิกเพี้ยนและเกณฑ์ตรวจ",
-      "job2.c": "ตรวจรายวัน* · พัง = ไม่รู้",
-      "job3.t": "คัดช่องโหว่ที่โดนได้จริง",
-      "job3.c": "ไล่โค้ดจริง · 42,180 -> 3*",
-      "job4.t": "แก้ตามแผนเป๊ะเมื่อกด Go",
-      "job4.c": "รันตามแผน · ไม่เกินขอบเขต",
+      "jobs.h": "4 งานหลัก: Observability, ดูแลระบบ และแก้อัตโนมัติ",
+      "job1.t": "เฝ้าประสิทธิภาพและเซอร์วิส",
+      "job1.c": "เช็กโหลด ดิสก์ แอป และล็อกแบบเรียลไทม์ 24/7",
+      "job2.t": "ความผิดปกติและคอนฟิก",
+      "job2.c": "ตรวจความผิดปกติและคอนฟิกที่ไม่ตรงตามกำหนด*",
+      "job3.t": "สแกนช่องโหว่ที่กระทบจริง",
+      "job3.c": "เช็กถึงโค้ดที่รันจริง · 42,180 เหลือ 3*",
+      "job4.t": "แก้อัตโนมัติเมื่ออนุมัติ",
+      "job4.c": "ออกแผนแก้ทันที · ทำงานเมื่อได้รับการอนุมัติ",
 
-      "hum.h": "เทียบทีมเข้ากะกับอุปกรณ์ 24/7",
+      "hum.h": "เทียบเวลาทำงานคน กับระบบเฝ้า 24/7",
       "shift.svgTitle": "ตารางเปรียบเทียบชั่วโมงเฝ้าระบบต่อสัปดาห์ ระหว่างวิศวกร 1 คน (8x5) 40 ชั่วโมงต่อสัปดาห์ซึ่งมีช่วงว่างกลางคืนและวันหยุด 128 ชั่วโมง กับ Light Ops ที่เฝ้าครบทั้ง 168 ชั่วโมงต่อสัปดาห์ (4.2 เท่า)",
-      "sh.h1": "วิศวกร 1 คน (8x5) · 40 ชม./สัปดาห์",
-      "sh.blind": "ช่วงว่าง 128 ชม.",
+      "sh.h1": "วิศวกร 1 คน (จ.-ศ.) · 40 ชม./สัปดาห์",
+      "sh.blind": "ว่าง 128 ชม.",
       "sh.d1": "จ.",
       "sh.d2": "อ.",
       "sh.d3": "พ.",
@@ -1014,53 +1015,53 @@ html[lang="th"] .trial h3 { font-size: 4.45mm; }
       "sh.eve": "เย็น",
       "sh.ngt": "ดึก",
       "sh.h2": "Light Ops (24/7) · 168 ชม./สัปดาห์",
-      "sh.mult": "เฝ้า 4.2 เท่า",
+      "sh.mult": "เฝ้ามากขึ้น 4.2 เท่า",
       "sh.day2": "กลางวัน",
       "sh.eve2": "เย็น",
       "sh.ngt2": "ดึก",
 
-      "bar2.h": "ช่วงเวลาสำคัญ (ไม่ตามสัดส่วนจริง)",
+      "bar2.h": "เทียบเวลาที่เกิดขึ้นจริง (ไม่ตามสัดส่วน)",
       "bar2.av": "11 นาที",
-      "bar2.a": "ผู้โจมตี: สแกนจนยึดเชลล์ (CVE-2026-109618)",
+      "bar2.a": "แฮกเกอร์เจาะยึดเครื่องได้ (เคส CVE-2026-109618)",
       "bar2.bv": "< 15 นาที",
-      "bar2.b": "Light Ops: เจอจนตรวจผ่าน*",
+      "bar2.b": "Light Ops: เจอปัญหา แก้ และเช็กซ้ำ*",
       "bar2.cv": "~14 วัน",
-      "bar2.c": "รอบแพตช์ด้วยมือตามปกติ",
+      "bar2.c": "เวลาที่ทีมมักใช้แพตช์เอง",
 
-      "fn.h": "คัดกรองคำเตือน (กรณีตัวอย่าง*)",
-      "fn.svgTitle": "ภาพกรวยคัดกรองคำเตือนในกรณีตัวอย่าง: จากคำเตือน 42,180 รายการ เหลือ 412 รายการตรงแพ็กเกจที่ติดตั้ง 19 รายการถูกใช้เจาะจริง และ 3 จุดที่เรียกถึงในโค้ด",
-      "fn.l1": "คำเตือน",
-      "fn.l2": "ตรงแพ็กเกจ",
+      "fn.h": "ช่องโหว่ทั้งหมด -> จุดที่กระทบจริง (ตัวอย่าง*)",
+      "fn.svgTitle": "ภาพกรวยคัดกรองช่องโหว่ในกรณีตัวอย่าง: จากช่องโหว่ทั้งหมด 42,180 รายการ เหลือ 412 รายการตรงซอฟต์แวร์ที่คุณใช้งาน 19 รายการถูกใช้เจาะจริง และ 3 จุดที่เรียกถึงในโค้ดของคุณ",
+      "fn.l1": "ช่องโหว่ทั้งหมด",
+      "fn.l2": "ตรงระบบคุณ",
       "fn.l3": "ถูกใช้เจาะ",
-      "fn.l4": "เรียกถึงในโค้ด",
+      "fn.l4": "เข้าถึงโค้ดคุณ",
 
-      "s1.foot": "*เกณฑ์ตรวจขึ้นกับ OS ของเซิร์ฟเวอร์ · ตัวเลข <15 นาที และ 42,180->3 มาจากกรณีตัวอย่าง (ผลจริงขึ้นกับระบบคุณ)",
+      "s1.foot": "*รายการตรวจคอนฟิกขึ้นกับ OS ของเครื่อง · ตัวเลข <15 นาที และ 42,180->3 มาจากกรณีตัวอย่าง (ผลจริงขึ้นกับระบบคุณ)",
       "s1.pg": "Light Ops · 1 / 2",
 
-      "s2.kicker": "สถาปัตยกรรมในองค์กรและสเปกฮาร์ดแวร์แบบเผื่อความปลอดภัย",
-      "s2.h2": "ในเครือข่ายคุณ ข้อมูลลูกค้าไม่หลุดออกนอกองค์กร",
-      "s2.c1": "1 VM (OVA) · ~15 นาที",
+      "s2.kicker": "ติดตั้งในเครือข่ายคุณ · ขนาดเครื่อง GPU ที่แนะนำ",
+      "s2.h2": "ติดตั้งในองค์กรคุณ ข้อมูลไม่ส่งออกข้างนอก",
+      "s2.c1": "ติดตั้ง 1 VM (OVA) · ~15 นาที",
       "s2.c2": "โมเดลที่เราเทรนเองภายใน",
-      "s2.c3": "ใช้เครื่องมือเดิมต่อได้",
+      "s2.c3": "ใช้คู่กับเครื่องมือเดิมได้",
 
-      "svg.title": "ภายในดาต้าเซ็นเตอร์ของคุณ Light Ops เฝ้าเซิร์ฟเวอร์แบบอ่านอย่างเดียวตลอด 24/7 ด้วยโมเดลที่เราเทรนเองภายในบน GPU ของคุณ แผนที่อนุมัติจะรันตามแผนเป๊ะเมื่อวิศวกรกด Go โดยมีการเชื่อมต่อภายนอกแค่เปิดใช้ไลเซนส์กับ Factor IO ไม่มีข้อมูลลูกค้าออกนอกไซต์",
+      "svg.title": "ภายในดาต้าเซ็นเตอร์ของคุณ Light Ops เฝ้าประสิทธิภาพ เซอร์วิส การรั่วไหล และความปลอดภัยแบบอ่านอย่างเดียวตลอด 24/7 ด้วยโมเดลที่เราเทรนเองภายในบน GPU ของคุณ โดยจะทำงานตามแผนการแก้ไขเมื่อได้รับการอนุมัติจากวิศวกรเท่านั้น มีการเชื่อมต่อภายนอกแค่เปิดใช้ไลเซนส์กับ Factor IO ไม่มีข้อมูลลูกค้าออกนอกไซต์",
       "svg.dc": "ดาต้าเซ็นเตอร์ของคุณ",
-      "svg.dcSub": "โค้ด ล็อก และคอนฟิกลูกค้าอยู่ข้างใน",
+      "svg.dcSub": "โค้ด ล็อก และค่าคอนฟิกอยู่ข้างในทั้งหมด",
       "svg.srv": "เซิร์ฟเวอร์, VM และ Kubernetes",
       "svg.tools": "เครื่องมือเดิมที่ใช้งานต่อ",
       "svg.t1": "Scanner",
       "svg.t2": "Monitoring",
       "svg.t3": "ระบบแพตช์",
-      "svg.ar1": "เฝ้า 24/7 (อ่านอย่างเดียว)",
+      "svg.ar1": "เฝ้าดู 24/7 (ไม่แก้เอง)",
       "svg.ar2": "เฉพาะแผนที่อนุมัติ",
       "svg.lo": "Light Ops",
       "svg.loSub": "1 VM · 24/7",
-      "svg.b1": "เฝ้าสุขภาพ คอนฟิก และสถานะ",
+      "svg.b1": "เช็กประสิทธิภาพ เซอร์วิส และจุดรั่วไหล",
       "svg.b2": "โมเดลที่เราเทรนเองภายใน (GPU คุณ)",
-      "svg.b3": "ฐาน CVE ออฟไลน์ลงนาม (ed25519)",
-      "svg.b4": "ด่านรันตามแผนเป๊ะ · ไม่เกินขอบเขต",
+      "svg.b3": "ฐานข้อมูลช่องโหว่ออฟไลน์ (ตรวจลายเซ็น)",
+      "svg.b4": "ทำเฉพาะแผนที่อนุมัติ · ห้ามทำนอกแผน",
       "svg.eng": "วิศวกรของคุณ",
-      "svg.engSub": "กด Go · แก้แผน = หยุด",
+      "svg.engSub": "กดอนุมัติ · แก้แผน = หยุด",
       "svg.fioSub": "ภายนอก · ออนไลน์",
       "svg.lic1": "เปิดใช้ไลเซนส์เท่านั้น",
       "svg.lic2": "ไม่มีข้อมูลลูกค้าออกนอกไซต์",
@@ -1071,39 +1072,39 @@ html[lang="th"] .trial h3 { font-size: 4.45mm; }
       "svg.m3v": "0 ไบต์",
       "svg.m3l": "ข้อมูลลูกค้าออกนอกไซต์",
 
-      "ctl.h": "ด่านคุมการรันงาน: รันตามแผนเป๊ะ ห้ามทำเกินขอบเขต",
-      "ctl.svgTitle": "ขั้นตอนด่านอนุมัติ 5 ขั้น: เฝ้าแบบอ่านอย่างเดียว จัดทำแผนพร้อมทางถอย วิศวกรกด Go รันตามแผนเป๊ะ และตรวจซ้ำพร้อมบันทึกลงนาม คำสั่งนอกแผนจะถูกบล็อกทันทีโดยไม่มีทางเกินขอบเขต และหากมีการแก้แผนหลังกด Go สิทธิ์อนุมัติจะถูกยกเลิกทันที",
-      "gt.s1t": "เฝ้าระบบ",
-      "gt.s1s": "อ่านอย่างเดียว",
-      "gt.s2t": "จัดทำแผน",
-      "gt.s2s": "ขั้นตอน+ทางถอย",
-      "gt.s3t": "คนกด Go",
-      "gt.s3s": "ล็อกขอบเขตแผน",
-      "gt.s4t": "รันตามแผน",
-      "gt.s4s": "เป๊ะตามที่อนุมัติ",
-      "gt.s5t": "พิสูจน์ผล",
-      "gt.s5s": "ตรวจซ้ำ+บันทึก",
+      "ctl.h": "แผนการแก้ไข: ทำงานเมื่อได้รับการอนุมัติ ห้ามทำนอกแผน",
+      "ctl.svgTitle": "ขั้นตอนแผนการแก้ไข 5 ขั้น: เฝ้าดูแบบไม่แก้เอง จัดทำแผนการแก้ไขพร้อมวิธีถอยกลับ ทีมคุณกดอนุมัติ ระบบทำตามแผนเป๊ะ และเช็กซ้ำพร้อมบันทึกหลักฐาน คำสั่งนอกแผนจะถูกบล็อกทันทีทำงานไม่ได้ถ้าไม่ได้ขออนุมัติ และหากแก้แผนหลังอนุมัติจะยกเลิกและหยุดทันที",
+      "gt.s1t": "เฝ้าตรวจ",
+      "gt.s1s": "ดูอย่างเดียว ไม่แก้เอง",
+      "gt.s2t": "แผนการแก้ไข",
+      "gt.s2s": "ทุกขั้น + วิธีถอยกลับ",
+      "gt.s3t": "ขออนุมัติ",
+      "gt.s3s": "ล็อกขั้นตอนตามแผน",
+      "gt.s4t": "ทำตามแผนเป๊ะ",
+      "gt.s4s": "เฉพาะที่อนุมัติเท่านั้น",
+      "gt.s5t": "เช็กซ้ำ",
+      "gt.s5s": "ยืนยันผล + บันทึก",
       "gt.g1t": "คำสั่งนอกแผน -> บล็อกทันที",
-      "gt.g1s": "รันตามแผนเป๊ะ ไม่มีทางทำเกินขอบเขต",
-      "gt.g2t": "แก้แผนหลัง Go -> ยกเลิกทันที",
-      "gt.g2s": "หยุดรันทันทีจนกว่าจะอนุมัติใหม่",
+      "gt.g1s": "ทำงานไม่ได้ ถ้าไม่ได้ขออนุมัติในแผน",
+      "gt.g2t": "แก้แผนหลังอนุมัติ -> ยกเลิกทันที",
+      "gt.g2s": "หยุดทำงานทันที ต้องขออนุมัติใหม่ก่อน",
 
       "tm1.k": "ทีมดูแลระบบ",
       "tm1.v": "24/7",
-      "tm1.p": "ไร้ช่องว่างระหว่างกะ",
+      "tm1.p": "ไม่ปล่อยระบบว่างตอนดึกและวันหยุด",
       "tm2.k": "ความปลอดภัย",
       "tm2.v": "3",
-      "tm2.p": "จุดจริงจาก 42,180*",
+      "tm2.p": "จุดเสี่ยงจริงจาก 42,180 ช่องโหว่*",
       "tm3.k": "ผู้บริหาร",
       "tm3.v": "< 15",
       "tm3.u": "นาที*",
-      "tm3.p": "พบจนตรวจยืนยัน",
+      "tm3.p": "เจอปัญหา แก้ และเช็กซ้ำเสร็จ",
       "tm4.k": "ทีมตรวจสอบ",
       "tm4.v": "1",
-      "tm4.u": "บันทึก",
-      "tm4.p": "แผน · ผู้อนุมัติ · ผลตรวจ",
+      "tm4.u": "รายงาน",
+      "tm4.p": "แก้อะไร · ใครอนุมัติ · ผลเช็กซ้ำ",
 
-      "sz.h": "สเปกฮาร์ดแวร์แบบเผื่อความปลอดภัย (บน GPU ของคุณเอง)",
+      "sz.h": "ขนาดเครื่อง GPU ที่แนะนำ (เผื่อไว้ปลอดภัย บนเครื่องคุณเอง)",
       "sz1.k": "นำร่อง / เล็ก",
       "sz1.t": "ไม่เกิน 25 เซิร์ฟเวอร์",
       "sz1.s": "เซิร์ฟเวอร์ GPU 1 เครื่อง · GPU 1-2 ตัว",
@@ -1113,23 +1114,23 @@ html[lang="th"] .trial h3 { font-size: 4.45mm; }
       "sz3.k": "องค์กรขนาดใหญ่",
       "sz3.t": "250+ เซิร์ฟเวอร์",
       "sz3.s": "เซิร์ฟเวอร์ GPU 4+ เครื่อง · GPU 8+ ตัว",
-      "sz.note": "เกณฑ์เริ่มต้นแบบเผื่อความปลอดภัย · วัดสเปก GPU จริงในช่วงทดลอง 30 วัน · *ตัวเลขจากกรณีตัวอย่าง (ผลจริงขึ้นกับระบบคุณ)",
+      "sz.note": "เกณฑ์เริ่มต้นแบบเผื่อไว้ก่อน · วัดจำนวน GPU จริงให้ในช่วงทดลอง 30 วัน · *ตัวเลขจากตัวอย่างจริง (ผลจริงขึ้นกับระบบคุณ)",
 
-      "tr.h": "พิสูจน์ผลลัพธ์จริง 30 วัน",
-      "tr.sub": "บนฮาร์ดแวร์และระบบของคุณเอง",
-      "tr.w1.k": "ส.1",
-      "tr.w1.t": "ติดตั้ง OVA",
-      "tr.w1.p": "ติดตั้งในบ้าน ~15 นาที",
-      "tr.w2.k": "ส.2",
-      "tr.w2.t": "เฝ้าระบบจริง",
-      "tr.w2.p": "เฝ้า 24/7 อ่านอย่างเดียว",
-      "tr.w3.k": "ส.3",
-      "tr.w3.t": "ซ้อมด่านคุม",
-      "tr.w3.p": "ลองกด Go บล็อก และยกเลิก",
-      "tr.w4.k": "ส.4",
+      "tr.h": "ทดลองใช้งานจริง 30 วัน",
+      "tr.sub": "เห็นผลและคุมสิทธิ์ได้ตั้งแต่วันแรก บนเครื่องคุณเอง",
+      "tr.w1.k": "15 นาที",
+      "tr.w1.t": "ติดตั้ง 1 VM",
+      "tr.w1.p": "เริ่มสแกนระบบในเครือข่ายทันที",
+      "tr.w2.k": "วันแรก",
+      "tr.w2.t": "เฝ้าระบบครบตั้งแต่วันแรก",
+      "tr.w2.p": "ดูประสิทธิภาพ เซอร์วิส และจุดรั่วไหลทันที",
+      "tr.w3.k": "วันแรก",
+      "tr.w3.t": "แก้อัตโนมัติเมื่ออนุมัติ",
+      "tr.w3.p": "ออกแผนแก้ทันที · ทำงานเมื่อได้รับการอนุมัติ",
+      "tr.w4.k": "30 วัน",
       "tr.w4.t": "สรุปสเปกจริง",
-      "tr.w4.p": "ส่งรายงานสเปก GPU ที่วัดได้",
-      "tr.ind": "ออกแบบสำหรับองค์กรควบคุมเข้ม: ธนาคาร · ภาครัฐ · สาธารณสุข · โทรคมนาคม · พลังงาน · อุตสาหกรรม",
+      "tr.w4.p": "จำนวน GPU จริงจากการใช้งาน",
+      "tr.ind": "เหมาะกับองค์กรที่ต้องการความปลอดภัยสูง: ธนาคาร · ภาครัฐ · โรงพยาบาล · โทรคมนาคม · พลังงาน · โรงงาน",
       "s2.pg": "Light Ops · 2 / 2"
     }
   };

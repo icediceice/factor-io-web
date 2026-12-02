@@ -1,19 +1,19 @@
 {
   "schema": "factor-io.tco-manifest/1.0.0",
-  "refresh_id": "refresh-1796104952515",
-  "generated_at": "2026-12-01T06:02:32.515Z",
-  "snapshot_digest": "a36c5c586c1ce5f4",
+  "refresh_id": "refresh-1796191851402",
+  "generated_at": "2026-12-02T06:10:51.402Z",
+  "snapshot_digest": "93f19f69d0cd2442",
   "resources": {
     "catalog": {
       "kind": "external",
-      "path": "catalog-a36c5c586c1ce5f4.json",
-      "digest": "a36c5c586c1ce5f4",
-      "bytes": 5049346
+      "path": "catalog-93f19f69d0cd2442.json",
+      "digest": "93f19f69d0cd2442",
+      "bytes": 5062222
     },
     "fx": {
       "kind": "external",
       "path": "fx.json",
-      "digest": "93aa9490705ba9b6",
+      "digest": "a312caae78e28494",
       "bytes": 377
     }
   },
@@ -21,30 +21,30 @@
     "openrouter": {
       "source_id": "openrouter",
       "status": "fresh",
-      "observed_at": "2026-12-01T06:02:32.515Z",
-      "last_success_at": "2026-12-01T06:02:32.515Z",
-      "expires_at": "2026-12-04T06:02:32.515Z",
-      "root_digest": "d922b4d6c866de3b",
-      "record_count": 449,
+      "observed_at": "2026-12-02T06:10:51.402Z",
+      "last_success_at": "2026-12-02T06:10:51.402Z",
+      "expires_at": "2026-12-05T06:10:51.402Z",
+      "root_digest": "baf2008334d3e3e8",
+      "record_count": 446,
       "missing_streak": 0
     },
     "litellm": {
       "source_id": "litellm",
       "status": "fresh",
-      "observed_at": "2026-12-01T06:02:32.515Z",
-      "last_success_at": "2026-12-01T06:02:32.515Z",
-      "expires_at": "2026-12-04T06:02:32.515Z",
-      "root_digest": "1c61855e3f053d58",
-      "record_count": 4571,
+      "observed_at": "2026-12-02T06:10:51.402Z",
+      "last_success_at": "2026-12-02T06:10:51.402Z",
+      "expires_at": "2026-12-05T06:10:51.402Z",
+      "root_digest": "93c5cb734313c5a5",
+      "record_count": 4583,
       "missing_streak": 0
     },
     "fx": {
       "source_id": "fx",
       "status": "fresh",
-      "observed_at": "2026-11-30T00:00:00.000Z",
-      "last_success_at": "2026-12-01T06:03:02.800Z",
-      "expires_at": "2026-12-07T23:59:59.999Z",
-      "root_digest": "93aa9490705ba9b6",
+      "observed_at": "2026-12-01T00:00:00.000Z",
+      "last_success_at": "2026-12-02T06:11:21.655Z",
+      "expires_at": "2026-12-08T23:59:59.999Z",
+      "root_digest": "a312caae78e28494",
       "record_count": 1,
       "origin": "snapshot",
       "integrity": "digest-pinned"
@@ -23893,9 +23893,15 @@
       "state": "active",
       "meters": [
         "cache_write",
+        "cache_write|tier=priority",
         "cache_read",
+        "cache_read|tier=priority",
         "input",
-        "output"
+        "input|tier=priority",
+        "op_dbu_in",
+        "output",
+        "output|tier=priority",
+        "op_dbu_out"
       ]
     },
     {
@@ -32680,6 +32686,18 @@
       ]
     },
     {
+      "id": "litellm:global.amazon.ergo-1.0",
+      "name": "global.amazon.ergo-1.0",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
       "id": "litellm:global.amazon.nova-2-lite-v1:0",
       "name": "global.amazon.nova-2-lite-v1:0",
       "tariff": "token",
@@ -33093,6 +33111,22 @@
       ]
     },
     {
+      "id": "litellm:global.openai.gpt-6-cyber",
+      "name": "global.openai.gpt-6-cyber",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "cache_write|>272000",
+        "cache_read",
+        "cache_read|>272000",
+        "input",
+        "input|>272000",
+        "output",
+        "output|>272000"
+      ]
+    },
+    {
       "id": "litellm:global.openai.gpt-6-luna",
       "name": "global.openai.gpt-6-luna",
       "tariff": "token",
@@ -33191,6 +33225,38 @@
     {
       "id": "litellm:global.openai.gpt-daybreak-blue-5.6-sol",
       "name": "global.openai.gpt-daybreak-blue-5.6-sol",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "input",
+        "input|>272000",
+        "cache_write",
+        "cache_write|>272000",
+        "cache_read",
+        "cache_read|>272000",
+        "output",
+        "output|>272000"
+      ]
+    },
+    {
+      "id": "litellm:global.openai.gpt-daybreak-blue-6-luna",
+      "name": "global.openai.gpt-daybreak-blue-6-luna",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "input",
+        "input|>272000",
+        "cache_write",
+        "cache_write|>272000",
+        "cache_read",
+        "cache_read|>272000",
+        "output",
+        "output|>272000"
+      ]
+    },
+    {
+      "id": "litellm:global.openai.gpt-daybreak-blue-6-sol",
+      "name": "global.openai.gpt-daybreak-blue-6-sol",
       "tariff": "token",
       "state": "active",
       "meters": [
@@ -34413,6 +34479,17 @@
     {
       "id": "litellm:gmi/tencent/hy4",
       "name": "gmi/tencent/hy4",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:gmi/tencent/hy4-flash",
+      "name": "gmi/tencent/hy4-flash",
       "tariff": "token",
       "state": "active",
       "meters": [
@@ -39314,6 +39391,17 @@
     {
       "id": "litellm:mistral/glm-5-2",
       "name": "mistral/glm-5-2",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:mistral/glm-5-latest",
+      "name": "mistral/glm-5-latest",
       "tariff": "token",
       "state": "active",
       "meters": [
@@ -44323,6 +44411,28 @@
     {
       "id": "litellm:perplexity_orchestrator/google/gemini-3.8-flash",
       "name": "perplexity_orchestrator/google/gemini-3.8-flash",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:perplexity_orchestrator/google/gemini-4-hydrogen",
+      "name": "perplexity_orchestrator/google/gemini-4-hydrogen",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:perplexity_orchestrator/google/gemini-4-neon",
+      "name": "perplexity_orchestrator/google/gemini-4-neon",
       "tariff": "token",
       "state": "active",
       "meters": [
@@ -49841,6 +49951,18 @@
       ]
     },
     {
+      "id": "litellm:us.amazon.ergo-1.0",
+      "name": "us.amazon.ergo-1.0",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
       "id": "litellm:us.amazon.nova-2-lite-v1:0",
       "name": "us.amazon.nova-2-lite-v1:0",
       "tariff": "token",
@@ -50575,6 +50697,22 @@
       ]
     },
     {
+      "id": "litellm:us.openai.gpt-6-cyber",
+      "name": "us.openai.gpt-6-cyber",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "cache_write|>272000",
+        "cache_read",
+        "cache_read|>272000",
+        "input",
+        "input|>272000",
+        "output",
+        "output|>272000"
+      ]
+    },
+    {
       "id": "litellm:us.openai.gpt-6-luna",
       "name": "us.openai.gpt-6-luna",
       "tariff": "token",
@@ -50673,6 +50811,38 @@
     {
       "id": "litellm:us.openai.gpt-daybreak-blue-5.6-sol",
       "name": "us.openai.gpt-daybreak-blue-5.6-sol",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "input",
+        "input|>272000",
+        "cache_write",
+        "cache_write|>272000",
+        "cache_read",
+        "cache_read|>272000",
+        "output",
+        "output|>272000"
+      ]
+    },
+    {
+      "id": "litellm:us.openai.gpt-daybreak-blue-6-luna",
+      "name": "us.openai.gpt-daybreak-blue-6-luna",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "input",
+        "input|>272000",
+        "cache_write",
+        "cache_write|>272000",
+        "cache_read",
+        "cache_read|>272000",
+        "output",
+        "output|>272000"
+      ]
+    },
+    {
+      "id": "litellm:us.openai.gpt-daybreak-blue-6-sol",
+      "name": "us.openai.gpt-daybreak-blue-6-sol",
       "tariff": "token",
       "state": "active",
       "meters": [
@@ -55676,6 +55846,18 @@
       ]
     },
     {
+      "id": "openrouter:amazon/ergo-1.0",
+      "name": "Amazon Ergo",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "input",
+        "output",
+        "web_search",
+        "cache_read"
+      ]
+    },
+    {
       "id": "openrouter:amazon/nova-2-lite-v1",
       "name": "Amazon: Nova 2 Lite",
       "tariff": "token",
@@ -57226,7 +57408,7 @@
       "id": "openrouter:inclusionai/ling-3.2-flash",
       "name": "inclusionAI: Ling 3.2 Flash",
       "tariff": "token",
-      "state": "active",
+      "state": "suspect_missing",
       "meters": [
         "input",
         "output",
@@ -57962,16 +58144,6 @@
       "name": "NVIDIA: Nemotron 3 Ultra (free)",
       "tariff": "token",
       "state": "active",
-      "meters": [
-        "input",
-        "output"
-      ]
-    },
-    {
-      "id": "openrouter:nvidia/nemotron-3.5-content-safety",
-      "name": "NVIDIA: Nemotron 3.5 Content Safety",
-      "tariff": "token",
-      "state": "suspect_missing",
       "meters": [
         "input",
         "output"
@@ -59346,7 +59518,7 @@
       "id": "openrouter:particle-ai/particle-1:free",
       "name": "Particle AI: Particle-1 (free)",
       "tariff": "token",
-      "state": "active",
+      "state": "suspect_missing",
       "meters": [
         "input",
         "output"
@@ -59701,7 +59873,8 @@
       "state": "active",
       "meters": [
         "input",
-        "output"
+        "output",
+        "cache_read"
       ]
     },
     {
@@ -60034,6 +60207,16 @@
       ]
     },
     {
+      "id": "openrouter:scaledown/toolcall:free",
+      "name": "ScaleDown: Toolcall (free)",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "input",
+        "output"
+      ]
+    },
+    {
       "id": "openrouter:stepfun/step-3.7-flash",
       "name": "StepFun: Step 3.7 Flash",
       "tariff": "token",
@@ -60250,7 +60433,7 @@
     },
     {
       "id": "openrouter:upstage/solar-mini-4-5",
-      "name": "Upstage: Solar Mini 4.5 (Preview)",
+      "name": "Upstage: Solar Mini 4.5",
       "tariff": "token",
       "state": "active",
       "meters": [
@@ -60652,6 +60835,17 @@
       ]
     },
     {
+      "id": "openrouter:z-ai/glm-5.4",
+      "name": "Z.ai: GLM 5.4",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "input",
+        "output",
+        "cache_read"
+      ]
+    },
+    {
       "id": "openrouter:z-ai/glm-5v-turbo",
       "name": "Z.ai: GLM 5V Turbo",
       "tariff": "token",
@@ -60728,7 +60922,7 @@
       {
         "offer": "openrouter:~z-ai/glm-latest",
         "rule": "alias_skipped",
-        "target": "z-ai/glm-5.3"
+        "target": "z-ai/glm-5.4"
       },
       {
         "offer": "openrouter:~deepseek/deepseek-v4-flash-latest",
@@ -60800,18 +60994,6 @@
       },
       {
         "offer": "openrouter:google/gemini-3.1-pro-preview",
-        "rule": "override_entry_skipped",
-        "index": 0,
-        "reason": "unrecognized_condition_field"
-      },
-      {
-        "offer": "openrouter:google/gemini-2.5-pro",
-        "rule": "override_entry_skipped",
-        "index": 0,
-        "reason": "unrecognized_field:input_audio_cache"
-      },
-      {
-        "offer": "openrouter:google/gemini-2.5-pro",
         "rule": "override_entry_skipped",
         "index": 0,
         "reason": "unrecognized_condition_field"
@@ -62690,6 +62872,16 @@
         "offer": "litellm:gnani/prisma-v3.0",
         "rule": "skipped_out_of_scope_mode",
         "mode": "audio_transcription"
+      },
+      {
+        "offer": "litellm:gnani/timbre-v2.5",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "audio_speech"
+      },
+      {
+        "offer": "litellm:gnani/timbre-v3.0",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "audio_speech"
       },
       {
         "offer": "litellm:elevenlabs/scribe_v1",
@@ -64730,6 +64922,11 @@
         "offer": "litellm:hostinger_router/text-embedding-3-small",
         "rule": "skipped_out_of_scope_mode",
         "mode": "embedding"
+      },
+      {
+        "offer": "litellm:jina-reranker-v3",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "rerank"
       },
       {
         "offer": "litellm:jina-reranker-v3.5",
@@ -66923,6 +67120,16 @@
       },
       {
         "offer": "litellm:bedrock_mantle/openai.gpt-5.6-luna",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "responses"
+      },
+      {
+        "offer": "litellm:bedrock_mantle/openai.gpt-daybreak-blue-6-sol",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "responses"
+      },
+      {
+        "offer": "litellm:bedrock_mantle/openai.gpt-daybreak-blue-6-luna",
         "rule": "skipped_out_of_scope_mode",
         "mode": "responses"
       },
@@ -74047,6 +74254,16 @@
         "mode": "responses"
       },
       {
+        "offer": "litellm:jina-embeddings-v3",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "embedding"
+      },
+      {
+        "offer": "litellm:jina-clip-v2",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "embedding"
+      },
+      {
         "offer": "litellm:jina-embeddings-v5-text-small",
         "rule": "skipped_out_of_scope_mode",
         "mode": "embedding"
@@ -74150,6 +74367,16 @@
         "offer": "litellm:replicate/prunaai/p-video-2-pro-lipsync",
         "rule": "skipped_out_of_scope_mode",
         "mode": "video_generation"
+      },
+      {
+        "offer": "litellm:fal_ai/bria/upscale/image/exact",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:bedrock_mantle/openai.gpt-6-cyber",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "responses"
       }
     ],
     "source_errors": {

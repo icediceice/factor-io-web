@@ -1,19 +1,9 @@
 # Project: factor-io-web
 
 > Initialized: 2026-03-03 15:33
-> Last updated: 2026-12-02 (Light Ops natural Thai copy + Day-1 observability & auto-remediation pitch)
+> Last updated: 2026-12-02 (Light Ops graphic-first EN/TH 2-page A4 brief rework)
 
 ## Current Focus
-
-**Light Ops natural Thai copy rewrite + Day-1 platform observability & auto-remediation pitch (2026-12-02, plan `local:8bf9148a8ad3696be16f05f6fd5e9853`).**
-- **What:** Rewrote all Thai (`DICT.th`) copy in `light-ops-brief.html` into natural, concrete everyday Thai using the operator's exact phrasing (`ทำงานเมื่อได้รับการอนุมัติ`, `ทำงานไม่ได้ ถ้าไม่ได้ขออนุมัติ`, `ไม่ทำงานตอนกลางคืน`, `เห็นแค่ข้อมูลที่เราใส่ลงไป`, `ทำงานได้แบบไม่โดนควบคุม` / `ทำพังได้ และตอบได้แบบคร่าวๆ`, `จุดรั่ว ความผิดปกติ และคอนฟิก` / `ตรวจความผิดปกติ และ คอนฟิกที่ไม่ตรงตามกำหนด*`, `ช่องโหว่ทั้งหมด` -> `เรียกถึงในโค้ด`, `แผนการแก้ไข`, `ทีมคุณอนุมัติ`, `รายงานลงนาม`), removed insider jargon from EN HTML fallbacks and `DICT.en` (`Only Fixes You Approve.`, `Only the steps you approve`, `Signed offline vulnerability updates`, `probe to takeover (CVE-2026-109618)`, `Vulnerability noise cut`, `environments vary`, `regulated industries`), leaned the EN + TH pitch on Day-1 platform observability, administration, leak coverage, performance/service monitoring, and approval-gated auto-remediation, and replaced the artificial 4-week strip with an instant Day-1 pill timeline (`15 min` Install 1 VM -> `Day 1` Instant Observability -> `Day 1` Auto-Remediation -> `Day 30` Measured Sizing), resolving all 5 `verify-ship` findings (G1–G5).
-- **Files:** `light-ops-brief.html`, `.interface-design/log.json`, `PROGRESS.md`.
-- **Verification:**
-  - Combined static, HTML-fallback/`DICT.en` parity, jargon sweep, PDF MediaBox, stroke-aware SVG containment, per-box SVG tile containment (`vs-svg`, `gate-svg`, `arch-svg`, `funnel-svg`), pairwise SVG text overlap, DOM overflow (`.scard`, `.team`, `.job`, `.trow`, `.wk`), and live `?lang=th` / `EN -> TH -> EN` accessibility probe passed with **zero issues** across 175 keys / 168 elements (`cmd_1796226236157_05669445`).
-  - Buyer prose lint (`human-writing/scripts/lint-prose.py --mode buyer`) passed with **0 errors** (`cmd_1796226258499_848af236`).
-  - Headless Chromium print-to-PDF generated exact 2-page A4 PDFs (MediaBox `[0 0 594.96 841.92]` pt) for EN (`543,455 B`, `cmd_1796226082104_8946d9af`) and TH (`329,916 B`, `cmd_1796226087815_fceced4e`), plus fresh `794x2380` screenshots `/tmp/light-ops-brief-{en,th}.png` (`cmd_1796226090142_fbb09c8d`, `cmd_1796226091602_ea1298f7`).
-- **Next:**
-  - Operator reviews updated Thai copy and Day-1 observability pitch, then decides when to link from site nav and push to `origin/main`.
 
 **Light Ops graphic-first 2-page A4 brief rework in EN + native Thai (2026-12-02, plan `local:25f0089e9bf539c0758696417f968088`).**
 - **What:** Redesigned `light-ops-brief.html` into a graphic-first, low-text 2-page A4 brief in EN + native Thai (`?lang=th` + `EN | ไทย` toolbar toggle hidden in print, localized `aria-label`s, `lang="en"/"th"` buttons, self-hosted `IBM Plex Sans Thai` 400/500/600 + `Geist` + `Geist Mono`), addressing operator feedback:

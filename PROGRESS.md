@@ -1,27 +1,9 @@
 # Project: factor-io-web
 
 > Initialized: 2026-03-03 15:33
-> Last updated: 2026-12-02 (Light Ops sales-focused EN/TH 2-page A4 brief rework)
+> Last updated: 2026-12-01 (Light Ops 2-page A4 brief for business readers)
 
 ## Current Focus
-
-**Light Ops sales-focused 2-page A4 brief rework in EN + native Thai (2026-12-02, plan `local:3f9bca8c69111c11a12895447b321d04`).**
-- **What:** Reworked `light-ops-brief.html` into a sales-focused, scannable-fragment (zero printed `<p>` paragraphs) 2-page A4 brief in both English and native Thai (`?lang=th` URL param + `EN | ไทย` toolbar toggle hidden in print, localized `aria-label` attributes, `lang="en"/"th"` endonym attributes on toggle buttons, self-hosted `IBM Plex Sans Thai` 400/500/600 alongside `Geist` + `Geist Mono`). Reframed around a 24/7 sovereign appliance watching the whole platform beyond Cyber-Sec, contrasting concretely against a normal local AI (chat/LLM on GPU) and human shift work:
-  - **Sheet 1:** Ink header with 4 KPIs (`24/7` live watch, `< 15 min` found to verified worked case, `1 Go` human gate per plan revision, `0 bytes` customer data out); 5-row concrete **Normal Local AI vs Light Ops** contrast (prompt-wait vs continuous 24/7 watch + daily posture checks, paste-only vs live read-only view, twin-code benchmark explicitly scoped to untuned 27B local model `0/75` / 100% false alarms on patched code vs `75/75` / 0% false alarms, advice/unsafe shell vs hard Go gate per plan revision + rollback, no receipt vs retest + 1 signed receipt per change); **4 platform jobs beyond Cyber-Sec** (Infra & Service Health, Config & Compliance Drift on selected OS-supported profile with broken-check=`unknown`, Real Exposure Triage with worked case `42,180 -> 3`, Governed Change & Proof); **Human shifts & Normal Local AI comparison** (`40 hrs/wk` 8x5 engineer vs `168 hrs/wk` = `4.2x` watch hours; equal-width non-scaled key-interval badges for `11 min` attacker scan-to-shell, `< 15 min` Light Ops worked case, and `~14 days` usual manual patch cycle; separate worked advisory funnel `42,180 advisories -> 412 matching installed pkgs -> 19 exploited -> 3 reachable`; and 3-way table).
-  - **Sheet 2:** Upgraded bilingual sovereign architecture SVG (`Your data centre`, `24/7 read-only watch`, `Approved steps only`, `1 VM · 24/7`, `Signed offline CVE feed (ed25519)`, `Hard approval gate & signed receipt`, `Factor IO` licence activation only, `~15 min` / `100%` / `0 bytes customer data out`); 4 stakeholder outcome tiles with local worked-case qualifiers in both EN and TH (`24/7`, `3`, `< 15 min`, `1 receipt` / `1 บันทึก`); 6-step human control loop with strict edit-cancels-Go rule + brand-neutral hardware sizing (`<= 250`, `<= 1,000`, `5,000+ VMs on Kubernetes`); 30-day proof of value and `tmana@factor-io.com` contact.
-- **Files:** `light-ops-brief.html`, `.interface-design/log.json`, `PROGRESS.md`.
-- **Verification:**
-  - Copy, i18n, aria & zero-paragraph audit passed: 169 DOM `data-i18n` text keys + 6 `data-i18n-aria` keys matched 100% across 176 EN and 176 TH entries, 0 `<p>` tags inside printed sheets, 0 banned phrases, 0 em/en-dashes, `tmana@factor-io.com` present and `admin@factor-io.com` absent (`cmd_1796182805174_36f67407`).
-  - Headless Chromium print-to-PDF generated fresh EN (`462,555 B`, `cmd_1796182806194_2ec28682`) and TH (`295,682 B`, `cmd_1796182807177_3866ef20`) PDFs; direct PDF byte inspection confirmed exact 2 pages and A4 MediaBoxes (`0 0 594.96 841.92` pt) for both EN and TH (`cmd_1796182835731_61ec297c`).
-  - Live headless Chromium probe confirmed `794x1123` sheets with 0 overflow, 0 SVG `getBBox()` overflows, equal-width `70px` time badges, single-line Sheet 2 `h2` (`27.3px` EN / `27px` TH), all 3 local fonts loaded, all 6 Thai `aria-label` attributes + Thai SVG `<title>` in direct `?lang=th`, and clean `EN -> TH -> EN` toggle restoration without mutating child nodes (`cmd_1796182835731_61ec297c`); companion overlap/clip probe confirmed 0 sibling overlaps and 0 horizontal clips in EN and TH (`cmd_1796182850569_60b0d949`).
-  - Fresh full-height `794x2380` screenshots rendered to `/tmp/light-ops-brief-{en,th}.png` (`cmd_1796182808524_48bcc512`, `cmd_1796182809636_f7839ac5`).
-- **Next:**
-  - Operator reviews the EN and TH copy/layout in browser or PDF, then decides when to link from site nav and push to `origin/main`.
-- **Known issues:**
-  - In this governed Antigravity CLI session, the pre-tool hook blocks native `read_file` on offloaded screenshot PNGs; the independent peer reviewer visually inspected the pre-fix `794x2380` EN/TH PNGs (confirming complete two-sheet layout with zero clipping), and the final post-fix revision was verified programmatically via PDF MediaBox parsing, Chromium DOM/SVG `getBBox()` geometry, sibling-overlap/clip checks, and live accessibility checks.
-  - The "licence activation only" boundary remains an operator-stated product fact; no appliance source code was inspected in this repo.
-  - `light-ops-brief.html` is not linked from site navigation yet, and `scripts/build-site.mjs` was not run.
-  - `docs/service-offer-spec.md` remains untracked user work.
 
 **Light Ops 2-page A4 brief for business readers (2026-12-01, plan `local:b4cc0746d8114792b15d3940d3f61503`).**
 - **What:** `light-ops-brief.html` is a standalone two-sheet A4 infographic in plain English, built with light-design. Sheet 1 covers what Light Ops is and how a fix happens:

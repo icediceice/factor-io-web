@@ -401,10 +401,10 @@ html[lang="th"] .trial h3 { font-size: 4.45mm; }
       <h3 data-i18n="hum.h">Human Shifts vs 24/7 Appliance</h3>
       <div class="c-visual">
         <!-- 7x24 Shift Coverage Grid SVG -->
-        <svg class="gfx-svg shift-svg" viewBox="0 0 94 55" role="img" aria-labelledby="shift-t">
+        <svg class="gfx-svg shift-svg" viewBox="0 0 96 55" role="img" aria-labelledby="shift-t">
           <title id="shift-t" data-i18n="shift.svgTitle">Weekly coverage grid comparing one 8x5 engineer at 40 hours per week with 128 overnight and weekend blind hours, against Light Ops watching all 168 hours per week (4.2x).</title>
           <text x="0" y="3.5" font-size="2.95" font-weight="600" style="fill:#555B62" data-i18n="sh.h1">1 Engineer (8x5) · 40 hrs/wk</text>
-          <text x="93.5" y="3.5" font-size="2.7" font-weight="600" text-anchor="end" style="fill:#B91C1C" data-i18n="sh.blind">128 hrs blind</text>
+          <text x="94.5" y="3.5" font-size="2.7" font-weight="600" text-anchor="end" style="fill:#B91C1C" data-i18n="sh.blind">128 hrs blind</text>
 
           <!-- Day labels M T W T F S S -->
           <g font-size="2.2" text-anchor="middle" style="fill:#555B62">
@@ -448,7 +448,7 @@ html[lang="th"] .trial h3 { font-size: 4.45mm; }
 
           <!-- Light Ops 24/7 -->
           <text x="0" y="32" font-size="2.95" font-weight="600" style="fill:#C0410E" data-i18n="sh.h2">Light Ops (24/7) · 168 hrs/wk</text>
-          <text x="93.5" y="32" font-size="2.95" font-weight="700" text-anchor="end" style="fill:#C0410E" data-i18n="sh.mult">4.2x watch</text>
+          <text x="94.5" y="32" font-size="2.95" font-weight="700" text-anchor="end" style="fill:#C0410E" data-i18n="sh.mult">4.2x watch</text>
           <g font-size="2.2" style="fill:#555B62">
             <text x="0" y="38.5" data-i18n="sh.day2">Day</text>
             <text x="0" y="43.5" data-i18n="sh.eve2">Eve</text>
@@ -466,7 +466,7 @@ html[lang="th"] .trial h3 { font-size: 4.45mm; }
           <div>
             <div class="sub-h" data-i18n="bar2.h">Key intervals (not to scale)</div>
             <div class="time-list">
-              <div class="trow"><span class="tbadge atk" data-i18n="bar2.av">11 min</span><span class="tdesc" data-i18n="bar2.a">Attacker: scan to shell</span></div>
+              <div class="trow"><span class="tbadge atk" data-i18n="bar2.av">11 min</span><span class="tdesc" data-i18n="bar2.a">Attacker: scan to shell (CVE-2026-109618)</span></div>
               <div class="trow"><span class="tbadge lo" data-i18n="bar2.bv">&lt; 15 min</span><span class="tdesc" data-i18n="bar2.b">Light Ops: found to verified*</span></div>
               <div class="trow"><span class="tbadge human" data-i18n="bar2.cv">~14 days</span><span class="tdesc" data-i18n="bar2.c">Usual manual patch cycle</span></div>
             </div>
@@ -475,7 +475,7 @@ html[lang="th"] .trial h3 { font-size: 4.45mm; }
           <div>
             <div class="sub-h" data-i18n="fn.h">Advisory noise cut (worked case*)</div>
             <svg class="gfx-svg funnel-svg" viewBox="0 0 85 22" role="img" aria-labelledby="fn-t">
-              <title id="fn-t" data-i18n="fn.svgTitle">Worked case advisory funnel: 42,180 raw advisories narrowed to 412 matching installed packages, 19 actively exploited, and 3 reachable in code.</title>
+              <title id="fn-t" data-i18n="fn.svgTitle">Worked case advisory funnel: 42,180 raw advisories narrowed to 412 advisories matched installed packages, 19 actively exploited, and 3 reachable in code.</title>
               <!-- 4 chevrons -->
               <polygon points="0.5,1 18.5,1 21,11 18.5,21 0.5,21" fill="#E6E8EA"/>
               <text x="9.8" y="10.2" font-size="3.9" font-weight="700" text-anchor="middle">42,180</text>
@@ -483,7 +483,7 @@ html[lang="th"] .trial h3 { font-size: 4.45mm; }
 
               <polygon points="20.5,1 39.5,1 42,11 39.5,21 20.5,21 23,11" fill="#D5D9DE"/>
               <text x="31.5" y="10.2" font-size="4.1" font-weight="700" text-anchor="middle">412</text>
-              <text x="31.5" y="15.6" font-size="2.1" text-anchor="middle" style="fill:#121417" data-i18n="fn.l2">Installed pkg</text>
+              <text x="31.5" y="15.6" font-size="2.1" text-anchor="middle" style="fill:#121417" data-i18n="fn.l2">Pkg matches</text>
 
               <polygon points="41.5,1 60.5,1 63,11 60.5,21 41.5,21 44,11" fill="#121417"/>
               <text x="52.5" y="10.2" font-size="4.1" font-weight="700" text-anchor="middle" style="fill:#fff">19</text>
@@ -521,7 +521,7 @@ html[lang="th"] .trial h3 { font-size: 4.45mm; }
     <!-- Graphic 4: Sovereign Topology SVG -->
     <section class="sec" aria-label="How Light Ops sits inside your data centre" data-i18n-aria="aria.arch">
       <svg class="gfx-svg arch-svg" viewBox="0 0 184 74" role="img" aria-labelledby="arch-t">
-        <title id="arch-t" data-i18n="svg.title">Inside your data centre, Light Ops watches servers 24/7 read-only using our own in-house trained model on your GPUs. Approved plans run strictly as-is on your engineer's Go. Only licence activation connects outside to Factor IO.</title>
+        <title id="arch-t" data-i18n="svg.title">Inside your data centre, Light Ops watches servers 24/7 read-only using our own in-house trained model on your GPUs. Approved plans run strictly as-is on your engineer's Go. Only licence activation connects outside to Factor IO. No customer data leaves.</title>
         <defs>
           <marker id="ah-g" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L6 3L0 6z" fill="#555B62"/></marker>
           <marker id="ah-o" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L6 3L0 6z" fill="#FF5A1F"/></marker>
@@ -569,7 +569,7 @@ html[lang="th"] .trial h3 { font-size: 4.45mm; }
         <rect x="147.5" y="13" width="35.5" height="13" rx="2" fill="#fff" stroke="#555B62" stroke-width="0.3"/>
         <text x="165.25" y="18.2" font-size="2.95" font-weight="600" text-anchor="middle">Factor IO</text>
         <text x="165.25" y="23.2" font-size="2.3" text-anchor="middle" style="fill:#555B62" data-i18n="svg.fioSub">Outside · online</text>
-        <text x="147.5" y="30.8" font-size="2.4" font-weight="600" data-i18n="svg.lic1">Licence check only</text>
+        <text x="147.5" y="30.8" font-size="2.4" font-weight="600" data-i18n="svg.lic1">Licence activation only</text>
         <text x="147.5" y="35.6" font-size="2.3" style="fill:#555B62" data-i18n="svg.lic2">Zero customer data leaves</text>
 
         <path d="M147.5 38.2H183" stroke="#121417" stroke-width="0.3"/>
@@ -664,8 +664,8 @@ html[lang="th"] .trial h3 { font-size: 4.45mm; }
         </div>
         <div class="team">
           <span class="k" data-i18n="tm3.k">Management</span>
-          <div class="num-row"><span class="big-n" data-i18n="tm3.v">&lt; 15</span><span class="unit" data-i18n="tm3.u">min</span></div>
-          <span class="desc" data-i18n="tm3.p">vs ~14d manual*</span>
+          <div class="num-row"><span class="big-n" data-i18n="tm3.v">&lt; 15</span><span class="unit" data-i18n="tm3.u">min*</span></div>
+          <span class="desc" data-i18n="tm3.p">Found to verified</span>
         </div>
         <div class="team">
           <span class="k" data-i18n="tm4.k">Audit</span>
@@ -830,16 +830,16 @@ html[lang="th"] .trial h3 { font-size: 4.45mm; }
 
       "bar2.h": "Key intervals (not to scale)",
       "bar2.av": "11 min",
-      "bar2.a": "Attacker: scan to shell",
+      "bar2.a": "Attacker: scan to shell (CVE-2026-109618)",
       "bar2.bv": "< 15 min",
       "bar2.b": "Light Ops: found to verified*",
       "bar2.cv": "~14 days",
       "bar2.c": "Usual manual patch cycle",
 
       "fn.h": "Advisory noise cut (worked case*)",
-      "fn.svgTitle": "Worked case advisory funnel: 42,180 raw advisories narrowed to 412 matching installed packages, 19 actively exploited, and 3 reachable in code.",
+      "fn.svgTitle": "Worked case advisory funnel: 42,180 raw advisories narrowed to 412 advisories matched installed packages, 19 actively exploited, and 3 reachable in code.",
       "fn.l1": "Advisories",
-      "fn.l2": "Installed pkg",
+      "fn.l2": "Pkg matches",
       "fn.l3": "Exploited",
       "fn.l4": "Reachable",
 
@@ -852,7 +852,7 @@ html[lang="th"] .trial h3 { font-size: 4.45mm; }
       "s2.c2": "Our own in-house trained model",
       "s2.c3": "Existing tools kept",
 
-      "svg.title": "Inside your data centre, Light Ops watches servers 24/7 read-only using our own in-house trained model on your GPUs. Approved plans run strictly as-is on your engineer's Go. Only licence activation connects outside to Factor IO.",
+      "svg.title": "Inside your data centre, Light Ops watches servers 24/7 read-only using our own in-house trained model on your GPUs. Approved plans run strictly as-is on your engineer's Go. Only licence activation connects outside to Factor IO. No customer data leaves.",
       "svg.dc": "Your data centre",
       "svg.dcSub": "Customer code, logs, configs stay inside",
       "svg.srv": "Servers, VMs & Kubernetes",
@@ -871,7 +871,7 @@ html[lang="th"] .trial h3 { font-size: 4.45mm; }
       "svg.eng": "Your engineer",
       "svg.engSub": "Go · Edit = Stop",
       "svg.fioSub": "Outside · online",
-      "svg.lic1": "Licence check only",
+      "svg.lic1": "Licence activation only",
       "svg.lic2": "Zero customer data leaves",
       "svg.m1v": "~15 min",
       "svg.m1l": "OVA install",
@@ -905,8 +905,8 @@ html[lang="th"] .trial h3 { font-size: 4.45mm; }
       "tm2.p": "Real risks of 42,180*",
       "tm3.k": "Management",
       "tm3.v": "< 15",
-      "tm3.u": "min",
-      "tm3.p": "vs ~14d manual*",
+      "tm3.u": "min*",
+      "tm3.p": "Found to verified",
       "tm4.k": "Audit",
       "tm4.v": "1",
       "tm4.u": "receipt",
@@ -1021,7 +1021,7 @@ html[lang="th"] .trial h3 { font-size: 4.45mm; }
 
       "bar2.h": "ช่วงเวลาสำคัญ (ไม่ตามสัดส่วนจริง)",
       "bar2.av": "11 นาที",
-      "bar2.a": "ผู้โจมตี: สแกนจนยึดเชลล์",
+      "bar2.a": "ผู้โจมตี: สแกนจนยึดเชลล์ (CVE-2026-109618)",
       "bar2.bv": "< 15 นาที",
       "bar2.b": "Light Ops: เจอจนตรวจผ่าน*",
       "bar2.cv": "~14 วัน",
@@ -1032,7 +1032,7 @@ html[lang="th"] .trial h3 { font-size: 4.45mm; }
       "fn.l1": "คำเตือน",
       "fn.l2": "ตรงแพ็กเกจ",
       "fn.l3": "ถูกใช้เจาะ",
-      "fn.l4": "โดนได้จริง",
+      "fn.l4": "เรียกถึงในโค้ด",
 
       "s1.foot": "*เกณฑ์ตรวจขึ้นกับ OS ของเซิร์ฟเวอร์ · ตัวเลข <15 นาที และ 42,180->3 มาจากกรณีตัวอย่าง (ผลจริงขึ้นกับระบบคุณ)",
       "s1.pg": "Light Ops · 1 / 2",
@@ -1043,7 +1043,7 @@ html[lang="th"] .trial h3 { font-size: 4.45mm; }
       "s2.c2": "โมเดลที่เราเทรนเองภายใน",
       "s2.c3": "ใช้เครื่องมือเดิมต่อได้",
 
-      "svg.title": "ภายในดาต้าเซ็นเตอร์ของคุณ Light Ops เฝ้าเซิร์ฟเวอร์แบบอ่านอย่างเดียวตลอด 24/7 ด้วยโมเดลที่เราเทรนเองภายในบน GPU ของคุณ แผนที่อนุมัติจะรันตามแผนเป๊ะเมื่อวิศวกรกด Go โดยมีการเชื่อมต่อภายนอกแค่ยืนยันไลเซนส์กับ Factor IO",
+      "svg.title": "ภายในดาต้าเซ็นเตอร์ของคุณ Light Ops เฝ้าเซิร์ฟเวอร์แบบอ่านอย่างเดียวตลอด 24/7 ด้วยโมเดลที่เราเทรนเองภายในบน GPU ของคุณ แผนที่อนุมัติจะรันตามแผนเป๊ะเมื่อวิศวกรกด Go โดยมีการเชื่อมต่อภายนอกแค่เปิดใช้ไลเซนส์กับ Factor IO ไม่มีข้อมูลลูกค้าออกนอกไซต์",
       "svg.dc": "ดาต้าเซ็นเตอร์ของคุณ",
       "svg.dcSub": "โค้ด ล็อก และคอนฟิกลูกค้าอยู่ข้างใน",
       "svg.srv": "เซิร์ฟเวอร์, VM และ Kubernetes",
@@ -1062,7 +1062,7 @@ html[lang="th"] .trial h3 { font-size: 4.45mm; }
       "svg.eng": "วิศวกรของคุณ",
       "svg.engSub": "กด Go · แก้แผน = หยุด",
       "svg.fioSub": "ภายนอก · ออนไลน์",
-      "svg.lic1": "ยืนยันไลเซนส์เท่านั้น",
+      "svg.lic1": "เปิดใช้ไลเซนส์เท่านั้น",
       "svg.lic2": "ไม่มีข้อมูลลูกค้าออกนอกไซต์",
       "svg.m1v": "~15 นาที",
       "svg.m1l": "ติดตั้งแบบ OVA",
@@ -1096,8 +1096,8 @@ html[lang="th"] .trial h3 { font-size: 4.45mm; }
       "tm2.p": "จุดจริงจาก 42,180*",
       "tm3.k": "ผู้บริหาร",
       "tm3.v": "< 15",
-      "tm3.u": "นาที",
-      "tm3.p": "เทียบ ~14 วันทำมือ*",
+      "tm3.u": "นาที*",
+      "tm3.p": "พบจนตรวจยืนยัน",
       "tm4.k": "ทีมตรวจสอบ",
       "tm4.v": "1",
       "tm4.u": "บันทึก",
@@ -1106,14 +1106,14 @@ html[lang="th"] .trial h3 { font-size: 4.45mm; }
       "sz.h": "สเปกฮาร์ดแวร์แบบเผื่อความปลอดภัย (บน GPU ของคุณเอง)",
       "sz1.k": "นำร่อง / เล็ก",
       "sz1.t": "ไม่เกิน 25 เซิร์ฟเวอร์",
-      "sz1.s": "GPU 1 เครื่อง · 1-2 GPUs",
+      "sz1.s": "เซิร์ฟเวอร์ GPU 1 เครื่อง · GPU 1-2 ตัว",
       "sz2.k": "ใช้งานจริง",
       "sz2.t": "ไม่เกิน 100 เซิร์ฟเวอร์",
-      "sz2.s": "GPU 2 เครื่อง · 4 GPUs",
+      "sz2.s": "เซิร์ฟเวอร์ GPU 2 เครื่อง · GPU 4 ตัว",
       "sz3.k": "องค์กรขนาดใหญ่",
       "sz3.t": "250+ เซิร์ฟเวอร์",
-      "sz3.s": "GPU 4+ เครื่อง · 8+ GPUs",
-      "sz.note": "เกณฑ์เริ่มต้นแบบเผื่อความปลอดภัย · วัดสเปก GPU จริงในช่วงทดลอง 30 วัน · *ตัวเลขจากกรณีตัวอย่าง",
+      "sz3.s": "เซิร์ฟเวอร์ GPU 4+ เครื่อง · GPU 8+ ตัว",
+      "sz.note": "เกณฑ์เริ่มต้นแบบเผื่อความปลอดภัย · วัดสเปก GPU จริงในช่วงทดลอง 30 วัน · *ตัวเลขจากกรณีตัวอย่าง (ผลจริงขึ้นกับระบบคุณ)",
 
       "tr.h": "พิสูจน์ผลลัพธ์จริง 30 วัน",
       "tr.sub": "บนฮาร์ดแวร์และระบบของคุณเอง",

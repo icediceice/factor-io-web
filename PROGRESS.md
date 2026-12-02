@@ -1,9 +1,26 @@
 # Project: factor-io-web
 
 > Initialized: 2026-03-03 15:33
-> Last updated: 2026-12-02 (Light Ops sales-focused EN/TH 2-page A4 brief rework)
+> Last updated: 2026-12-02 (Light Ops graphic-first EN/TH 2-page A4 brief rework)
 
 ## Current Focus
+
+**Light Ops graphic-first 2-page A4 brief rework in EN + native Thai (2026-12-02, plan `local:25f0089e9bf539c0758696417f968088`).**
+- **What:** Redesigned `light-ops-brief.html` into a graphic-first, low-text 2-page A4 brief in EN + native Thai (`?lang=th` + `EN | ไทย` toolbar toggle hidden in print, localized `aria-label`s, `lang="en"/"th"` buttons, self-hosted `IBM Plex Sans Thai` 400/500/600 + `Geist` + `Geist Mono`), addressing operator feedback:
+  - Removed all twin-pair benchmark claims (`0/75`, `75/75`) and all model size/name references; describes Light Ops AI simply as **our own in-house trained model** (`โมเดลที่เราเทรนเองภายใน`) on customer GPUs.
+  - Promoted **strict as-is execution / zero overscope possible** to a Sheet 1 KPI (`0 off-plan actions allowed`), inside the AI vs Light Ops visual flow, and as a dedicated **Exact-Plan Execution Gate SVG** on Sheet 2 (`Off-plan command -> BLOCKED / No overscope possible` + `Plan edited after Go -> REVOKED`).
+  - Replaced aggressive sizing (`250 / 1,000 / 5,000 VMs`) with **conservative brand-neutral rack-icon sizing cards**: Pilot/Small (`<= 25 servers`, 1 GPU server / 1-2 GPUs), Production (`<= 100 servers`, 2 GPU servers / 4 GPUs), Enterprise (`250+ servers`, 4+ GPU servers / 8+ GPUs), labeled as a conservative baseline measured during the 30-day PoV.
+  - Eliminated walls of text with 5 bespoke inline SVG graphics + 2-6 word captions (Normal Local AI vs Light Ops visual flow, 7x24 weekly shift coverage grid showing 128 blind hours vs 4.2x 24/7 watch, 4-stage chevron advisory funnel `42,180 -> 412 -> 19 -> 3*`, Sovereign Data Centre Topology, and Exact-Plan Execution Gate), plus 4 large-icon platform jobs, 4 minimal stakeholder number tiles, and a 4-week PoV milestone timeline with `tmana@factor-io.com`.
+- **Files:** `light-ops-brief.html`, `.interface-design/log.json`, `PROGRESS.md`.
+- **Verification:**
+  - Combined static, PDF MediaBox, pairwise SVG `getBBox()` overlap, DOM geometry, and live accessibility probe passed with zero issues (`cmd_1796194760151_480792ee`): 167 text keys + 6 aria keys (174 EN+TH entries), 0 printed `<p>` tags, 0 twin-pair / model-size tokens, 0 em/en-dashes, `tmana@factor-io.com` present, 0 SVG text overlaps/overflows across all SVGs in EN and TH, 0 horizontal clips or sibling overlaps, all 3 local fonts loaded, all 5 SVG `<title>`s and 6 `aria-label`s localized in direct `?lang=th` and restored on `EN -> TH -> EN`.
+  - Headless Chromium print-to-PDF generated fresh 2-page A4 PDFs (MediaBox `[0 0 594.96 841.92]` pt) for EN (`516,128 B`, `cmd_1796194711814_35708197`) and TH (`326,041 B`, `cmd_1796194713126_1e0b5752`), plus `794x2380` screenshots `/tmp/light-ops-brief-{en,th}.png` (`cmd_1796194714414_2c6a9c1d`, `cmd_1796194715576_0a64deed`).
+- **Next:**
+  - Operator reviews EN/TH visual layout and copy, then decides when to link from site nav and push to `origin/main`.
+- **Known issues:**
+  - Governed CLI pre-tool hook blocks native `read_file` on offloaded screenshot PNGs; pairwise SVG `getBBox()` overlap, box containment, PDF MediaBox, and DOM clip probes were used to verify layout deterministically, and peer `verify-ship` inspects the saved screenshots independently.
+  - `light-ops-brief.html` is not linked from site navigation yet, and `scripts/build-site.mjs` was not run.
+  - `docs/service-offer-spec.md` remains untracked user work.
 
 **Light Ops sales-focused 2-page A4 brief rework in EN + native Thai (2026-12-02, plan `local:3f9bca8c69111c11a12895447b321d04`).**
 - **What:** Reworked `light-ops-brief.html` into a sales-focused, scannable-fragment (zero printed `<p>` paragraphs) 2-page A4 brief in both English and native Thai (`?lang=th` URL param + `EN | ไทย` toolbar toggle hidden in print, localized `aria-label` attributes, `lang="en"/"th"` endonym attributes on toggle buttons, self-hosted `IBM Plex Sans Thai` 400/500/600 alongside `Geist` + `Geist Mono`). Reframed around a 24/7 sovereign appliance watching the whole platform beyond Cyber-Sec, contrasting concretely against a normal local AI (chat/LLM on GPU) and human shift work:

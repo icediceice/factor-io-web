@@ -1,19 +1,19 @@
 {
   "schema": "factor-io.tco-manifest/1.0.0",
-  "refresh_id": "refresh-1796364258060",
-  "generated_at": "2026-12-04T06:04:18.060Z",
-  "snapshot_digest": "85fcc5010fb2e785",
+  "refresh_id": "refresh-1796452177545",
+  "generated_at": "2026-12-05T06:29:37.545Z",
+  "snapshot_digest": "945e1d634477fbc3",
   "resources": {
     "catalog": {
       "kind": "external",
-      "path": "catalog-85fcc5010fb2e785.json",
-      "digest": "85fcc5010fb2e785",
-      "bytes": 5088999
+      "path": "catalog-945e1d634477fbc3.json",
+      "digest": "945e1d634477fbc3",
+      "bytes": 5105788
     },
     "fx": {
       "kind": "external",
       "path": "fx.json",
-      "digest": "247b559f65844ef5",
+      "digest": "df08d8074601a6d1",
       "bytes": 377
     }
   },
@@ -21,19 +21,19 @@
     "openrouter": {
       "source_id": "openrouter",
       "status": "fresh",
-      "observed_at": "2026-12-04T06:04:18.060Z",
-      "last_success_at": "2026-12-04T06:04:18.060Z",
-      "expires_at": "2026-12-07T06:04:18.060Z",
-      "root_digest": "cad1aff68db804fa",
-      "record_count": 442,
+      "observed_at": "2026-12-05T06:29:37.545Z",
+      "last_success_at": "2026-12-05T06:29:37.545Z",
+      "expires_at": "2026-12-08T06:29:37.545Z",
+      "root_digest": "91813f15ba9620b3",
+      "record_count": 446,
       "missing_streak": 0
     },
     "litellm": {
       "source_id": "litellm",
       "status": "fresh",
-      "observed_at": "2026-12-04T06:04:18.060Z",
-      "last_success_at": "2026-12-04T06:04:18.060Z",
-      "expires_at": "2026-12-07T06:04:18.060Z",
+      "observed_at": "2026-12-05T06:29:37.545Z",
+      "last_success_at": "2026-12-05T06:29:37.545Z",
+      "expires_at": "2026-12-08T06:29:37.545Z",
       "root_digest": "72c0bcfd566f59aa",
       "record_count": 4607,
       "missing_streak": 0
@@ -41,10 +41,10 @@
     "fx": {
       "source_id": "fx",
       "status": "fresh",
-      "observed_at": "2026-12-03T00:00:00.000Z",
-      "last_success_at": "2026-12-04T06:04:47.208Z",
-      "expires_at": "2026-12-10T23:59:59.999Z",
-      "root_digest": "247b559f65844ef5",
+      "observed_at": "2026-12-04T00:00:00.000Z",
+      "last_success_at": "2026-12-05T06:30:07.304Z",
+      "expires_at": "2026-12-11T23:59:59.999Z",
+      "root_digest": "df08d8074601a6d1",
       "record_count": 1,
       "origin": "snapshot",
       "integrity": "digest-pinned"
@@ -1170,12 +1170,15 @@
       "meters": [
         "cache_write",
         "cache_read",
+        "cache_read|tier=flex",
         "cache_read|tier=priority",
         "input",
         "input|tier=batches",
+        "input|tier=flex",
         "input|tier=priority",
         "output",
         "output|tier=batches",
+        "output|tier=flex",
         "output|tier=priority"
       ]
     },
@@ -1191,9 +1194,11 @@
         "image_in_tok",
         "audio_in_tok",
         "input|tier=batches",
+        "input|tier=flex",
         "input|tier=priority",
         "output",
         "output|tier=batches",
+        "output|tier=flex",
         "output|tier=priority"
       ]
     },
@@ -1233,12 +1238,15 @@
       "meters": [
         "cache_write",
         "cache_read",
+        "cache_read|tier=flex",
         "cache_read|tier=priority",
         "input",
         "input|tier=batches",
+        "input|tier=flex",
         "input|tier=priority",
         "output",
         "output|tier=batches",
+        "output|tier=flex",
         "output|tier=priority"
       ]
     },
@@ -1825,8 +1833,14 @@
       "meters": [
         "cache_write",
         "cache_read",
+        "cache_read|tier=flex",
+        "cache_read|tier=priority",
         "input",
-        "output"
+        "input|tier=flex",
+        "input|tier=priority",
+        "output",
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -1876,10 +1890,13 @@
         "cache_write",
         "cache_read",
         "cache_read|tier=flex",
+        "cache_read|tier=priority",
         "input",
         "input|tier=flex",
+        "input|tier=priority",
         "output",
-        "output|tier=flex"
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -7497,8 +7514,10 @@
       "meters": [
         "cache_write",
         "input",
+        "input|tier=flex",
         "input|tier=priority",
         "output",
+        "output|tier=flex",
         "output|tier=priority"
       ]
     },
@@ -7510,10 +7529,13 @@
       "meters": [
         "cache_write",
         "cache_read",
+        "cache_read|tier=flex",
         "cache_read|tier=priority",
         "input",
+        "input|tier=flex",
         "input|tier=priority",
         "output",
+        "output|tier=flex",
         "output|tier=priority"
       ]
     },
@@ -7610,10 +7632,13 @@
         "cache_write",
         "cache_read",
         "cache_read|tier=flex",
+        "cache_read|tier=priority",
         "input",
         "input|tier=flex",
+        "input|tier=priority",
         "output",
-        "output|tier=flex"
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -7623,7 +7648,11 @@
       "state": "active",
       "meters": [
         "input",
-        "output"
+        "input|tier=flex",
+        "input|tier=priority",
+        "output",
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -7650,8 +7679,10 @@
       "meters": [
         "cache_write",
         "input",
+        "input|tier=flex",
         "input|tier=priority",
         "output",
+        "output|tier=flex",
         "output|tier=priority"
       ]
     },
@@ -7866,8 +7897,10 @@
       "state": "active",
       "meters": [
         "input",
+        "input|tier=flex",
         "input|tier=priority",
         "output",
+        "output|tier=flex",
         "output|tier=priority"
       ]
     },
@@ -7879,8 +7912,10 @@
       "meters": [
         "input",
         "input|tier=flex",
+        "input|tier=priority",
         "output",
-        "output|tier=flex"
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -8019,8 +8054,10 @@
       "meters": [
         "input",
         "input|tier=flex",
+        "input|tier=priority",
         "output",
-        "output|tier=flex"
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -8044,7 +8081,11 @@
       "state": "active",
       "meters": [
         "input",
-        "output"
+        "input|tier=flex",
+        "input|tier=priority",
+        "output",
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -8055,8 +8096,10 @@
       "meters": [
         "input",
         "input|tier=flex",
+        "input|tier=priority",
         "output",
-        "output|tier=flex"
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -8080,8 +8123,10 @@
       "state": "active",
       "meters": [
         "input",
+        "input|tier=flex",
         "input|tier=priority",
         "output",
+        "output|tier=flex",
         "output|tier=priority"
       ]
     },
@@ -8204,10 +8249,13 @@
         "cache_write",
         "cache_read",
         "cache_read|tier=flex",
+        "cache_read|tier=priority",
         "input",
         "input|tier=flex",
+        "input|tier=priority",
         "output",
-        "output|tier=flex"
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -8218,8 +8266,10 @@
       "meters": [
         "cache_write",
         "input",
+        "input|tier=flex",
         "input|tier=priority",
         "output",
+        "output|tier=flex",
         "output|tier=priority"
       ]
     },
@@ -8286,10 +8336,13 @@
         "cache_write",
         "cache_read",
         "cache_read|tier=flex",
+        "cache_read|tier=priority",
         "input",
         "input|tier=flex",
+        "input|tier=priority",
         "output",
-        "output|tier=flex"
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -8299,7 +8352,11 @@
       "state": "active",
       "meters": [
         "input",
-        "output"
+        "input|tier=flex",
+        "input|tier=priority",
+        "output",
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -8326,8 +8383,10 @@
       "meters": [
         "cache_write",
         "input",
+        "input|tier=flex",
         "input|tier=priority",
         "output",
+        "output|tier=flex",
         "output|tier=priority"
       ]
     },
@@ -8588,8 +8647,10 @@
       "state": "active",
       "meters": [
         "input",
+        "input|tier=flex",
         "input|tier=priority",
         "output",
+        "output|tier=flex",
         "output|tier=priority"
       ]
     },
@@ -8601,8 +8662,10 @@
       "meters": [
         "input",
         "input|tier=flex",
+        "input|tier=priority",
         "output",
-        "output|tier=flex"
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -8741,8 +8804,10 @@
       "meters": [
         "input",
         "input|tier=flex",
+        "input|tier=priority",
         "output",
-        "output|tier=flex"
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -8766,7 +8831,11 @@
       "state": "active",
       "meters": [
         "input",
-        "output"
+        "input|tier=flex",
+        "input|tier=priority",
+        "output",
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -8777,8 +8846,10 @@
       "meters": [
         "input",
         "input|tier=flex",
+        "input|tier=priority",
         "output",
-        "output|tier=flex"
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -8804,8 +8875,10 @@
       "state": "active",
       "meters": [
         "input",
+        "input|tier=flex",
         "input|tier=priority",
         "output",
+        "output|tier=flex",
         "output|tier=priority"
       ]
     },
@@ -8928,10 +9001,13 @@
         "cache_write",
         "cache_read",
         "cache_read|tier=flex",
+        "cache_read|tier=priority",
         "input",
         "input|tier=flex",
+        "input|tier=priority",
         "output",
-        "output|tier=flex"
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -8942,8 +9018,10 @@
       "meters": [
         "cache_write",
         "input",
+        "input|tier=flex",
         "input|tier=priority",
         "output",
+        "output|tier=flex",
         "output|tier=priority"
       ]
     },
@@ -9011,8 +9089,10 @@
       "meters": [
         "cache_write",
         "input",
+        "input|tier=flex",
         "input|tier=priority",
         "output",
+        "output|tier=flex",
         "output|tier=priority"
       ]
     },
@@ -9237,7 +9317,11 @@
       "state": "active",
       "meters": [
         "input",
-        "output"
+        "input|tier=flex",
+        "input|tier=priority",
+        "output",
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -9248,8 +9332,10 @@
       "meters": [
         "input",
         "input|tier=flex",
+        "input|tier=priority",
         "output",
-        "output|tier=flex"
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -9260,8 +9346,10 @@
       "meters": [
         "cache_write",
         "input",
+        "input|tier=flex",
         "input|tier=priority",
         "output",
+        "output|tier=flex",
         "output|tier=priority"
       ]
     },
@@ -9273,8 +9361,10 @@
       "meters": [
         "input",
         "input|tier=flex",
+        "input|tier=priority",
         "output",
-        "output|tier=flex"
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -9285,8 +9375,10 @@
       "meters": [
         "input",
         "input|tier=flex",
+        "input|tier=priority",
         "output",
-        "output|tier=flex"
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -9311,8 +9403,10 @@
       "meters": [
         "input",
         "input|tier=flex",
+        "input|tier=priority",
         "output",
-        "output|tier=flex"
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -9365,8 +9459,10 @@
       "meters": [
         "input",
         "input|tier=flex",
+        "input|tier=priority",
         "output",
-        "output|tier=flex"
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -9390,7 +9486,11 @@
       "state": "active",
       "meters": [
         "input",
-        "output"
+        "input|tier=flex",
+        "input|tier=priority",
+        "output",
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -9401,8 +9501,10 @@
       "meters": [
         "input",
         "input|tier=flex",
+        "input|tier=priority",
         "output",
-        "output|tier=flex"
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -9500,10 +9602,13 @@
         "cache_write",
         "cache_read",
         "cache_read|tier=flex",
+        "cache_read|tier=priority",
         "input",
         "input|tier=flex",
+        "input|tier=priority",
         "output",
-        "output|tier=flex"
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -9514,8 +9619,10 @@
       "meters": [
         "cache_write",
         "input",
+        "input|tier=flex",
         "input|tier=priority",
         "output",
+        "output|tier=flex",
         "output|tier=priority"
       ]
     },
@@ -9539,8 +9646,10 @@
       "meters": [
         "cache_write",
         "input",
+        "input|tier=flex",
         "input|tier=priority",
         "output",
+        "output|tier=flex",
         "output|tier=priority"
       ]
     },
@@ -9552,8 +9661,10 @@
       "meters": [
         "cache_write",
         "input",
+        "input|tier=flex",
         "input|tier=priority",
         "output",
+        "output|tier=flex",
         "output|tier=priority"
       ]
     },
@@ -9577,8 +9688,10 @@
       "meters": [
         "cache_write",
         "input",
+        "input|tier=flex",
         "input|tier=priority",
         "output",
+        "output|tier=flex",
         "output|tier=priority"
       ]
     },
@@ -9590,10 +9703,13 @@
       "meters": [
         "cache_write",
         "cache_read",
+        "cache_read|tier=flex",
         "cache_read|tier=priority",
         "input",
+        "input|tier=flex",
         "input|tier=priority",
         "output",
+        "output|tier=flex",
         "output|tier=priority"
       ]
     },
@@ -9617,8 +9733,10 @@
       "meters": [
         "cache_write",
         "input",
+        "input|tier=flex",
         "input|tier=priority",
         "output",
+        "output|tier=flex",
         "output|tier=priority"
       ]
     },
@@ -9680,10 +9798,13 @@
       "meters": [
         "cache_write",
         "cache_read",
+        "cache_read|tier=flex",
         "cache_read|tier=priority",
         "input",
+        "input|tier=flex",
         "input|tier=priority",
         "output",
+        "output|tier=flex",
         "output|tier=priority"
       ]
     },
@@ -9695,8 +9816,10 @@
       "meters": [
         "cache_write",
         "input",
+        "input|tier=flex",
         "input|tier=priority",
         "output",
+        "output|tier=flex",
         "output|tier=priority"
       ]
     },
@@ -9972,10 +10095,13 @@
       "meters": [
         "cache_write",
         "cache_read",
+        "cache_read|tier=flex",
         "cache_read|tier=priority",
         "input",
+        "input|tier=flex",
         "input|tier=priority",
         "output",
+        "output|tier=flex",
         "output|tier=priority"
       ]
     },
@@ -10073,8 +10199,10 @@
       "meters": [
         "cache_write",
         "input",
+        "input|tier=flex",
         "input|tier=priority",
         "output",
+        "output|tier=flex",
         "output|tier=priority"
       ]
     },
@@ -10208,8 +10336,10 @@
       "meters": [
         "input",
         "input|tier=flex",
+        "input|tier=priority",
         "output",
-        "output|tier=flex"
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -10234,8 +10364,10 @@
       "meters": [
         "input",
         "input|tier=flex",
+        "input|tier=priority",
         "output",
-        "output|tier=flex"
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -10302,10 +10434,13 @@
       "meters": [
         "cache_write",
         "cache_read",
+        "cache_read|tier=flex",
         "cache_read|tier=priority",
         "input",
+        "input|tier=flex",
         "input|tier=priority",
         "output",
+        "output|tier=flex",
         "output|tier=priority"
       ]
     },
@@ -10375,8 +10510,14 @@
       "meters": [
         "cache_write",
         "cache_read",
+        "cache_read|tier=flex",
+        "cache_read|tier=priority",
         "input",
-        "output"
+        "input|tier=flex",
+        "input|tier=priority",
+        "output",
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -10412,10 +10553,13 @@
         "cache_write",
         "cache_read",
         "cache_read|tier=flex",
+        "cache_read|tier=priority",
         "input",
         "input|tier=flex",
+        "input|tier=priority",
         "output",
-        "output|tier=flex"
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -10426,8 +10570,10 @@
       "meters": [
         "cache_write",
         "input",
+        "input|tier=flex",
         "input|tier=priority",
         "output",
+        "output|tier=flex",
         "output|tier=priority"
       ]
     },
@@ -10585,10 +10731,13 @@
       "meters": [
         "cache_write",
         "cache_read",
+        "cache_read|tier=flex",
         "cache_read|tier=priority",
         "input",
+        "input|tier=flex",
         "input|tier=priority",
         "output",
+        "output|tier=flex",
         "output|tier=priority"
       ]
     },
@@ -10656,8 +10805,14 @@
       "meters": [
         "cache_write",
         "cache_read",
+        "cache_read|tier=flex",
+        "cache_read|tier=priority",
         "input",
-        "output"
+        "input|tier=flex",
+        "input|tier=priority",
+        "output",
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -10693,10 +10848,13 @@
         "cache_write",
         "cache_read",
         "cache_read|tier=flex",
+        "cache_read|tier=priority",
         "input",
         "input|tier=flex",
+        "input|tier=priority",
         "output",
-        "output|tier=flex"
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -10707,8 +10865,10 @@
       "meters": [
         "cache_write",
         "input",
+        "input|tier=flex",
         "input|tier=priority",
         "output",
+        "output|tier=flex",
         "output|tier=priority"
       ]
     },
@@ -10776,8 +10936,10 @@
       "meters": [
         "input",
         "input|tier=flex",
+        "input|tier=priority",
         "output",
-        "output|tier=flex"
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -10788,8 +10950,10 @@
       "meters": [
         "input",
         "input|tier=flex",
+        "input|tier=priority",
         "output",
-        "output|tier=flex"
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -11024,8 +11188,10 @@
       "meters": [
         "input",
         "input|tier=flex",
+        "input|tier=priority",
         "output",
-        "output|tier=flex"
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -11050,8 +11216,10 @@
       "meters": [
         "input",
         "input|tier=flex",
+        "input|tier=priority",
         "output",
-        "output|tier=flex"
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -11061,8 +11229,10 @@
       "state": "active",
       "meters": [
         "input",
+        "input|tier=flex",
         "input|tier=priority",
         "output",
+        "output|tier=flex",
         "output|tier=priority"
       ]
     },
@@ -11130,10 +11300,13 @@
       "meters": [
         "cache_write",
         "cache_read",
+        "cache_read|tier=flex",
         "cache_read|tier=priority",
         "input",
+        "input|tier=flex",
         "input|tier=priority",
         "output",
+        "output|tier=flex",
         "output|tier=priority"
       ]
     },
@@ -11187,8 +11360,14 @@
       "meters": [
         "cache_write",
         "cache_read",
+        "cache_read|tier=flex",
+        "cache_read|tier=priority",
         "input",
-        "output"
+        "input|tier=flex",
+        "input|tier=priority",
+        "output",
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -11224,10 +11403,13 @@
         "cache_write",
         "cache_read",
         "cache_read|tier=flex",
+        "cache_read|tier=priority",
         "input",
         "input|tier=flex",
+        "input|tier=priority",
         "output",
-        "output|tier=flex"
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -11238,8 +11420,10 @@
       "meters": [
         "cache_write",
         "input",
+        "input|tier=flex",
         "input|tier=priority",
         "output",
+        "output|tier=flex",
         "output|tier=priority"
       ]
     },
@@ -11251,10 +11435,13 @@
       "meters": [
         "cache_write",
         "cache_read",
+        "cache_read|tier=flex",
         "cache_read|tier=priority",
         "input",
+        "input|tier=flex",
         "input|tier=priority",
         "output",
+        "output|tier=flex",
         "output|tier=priority"
       ]
     },
@@ -11322,8 +11509,14 @@
       "meters": [
         "cache_write",
         "cache_read",
+        "cache_read|tier=flex",
+        "cache_read|tier=priority",
         "input",
-        "output"
+        "input|tier=flex",
+        "input|tier=priority",
+        "output",
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -11359,10 +11552,13 @@
         "cache_write",
         "cache_read",
         "cache_read|tier=flex",
+        "cache_read|tier=priority",
         "input",
         "input|tier=flex",
+        "input|tier=priority",
         "output",
-        "output|tier=flex"
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -11393,8 +11589,10 @@
       "meters": [
         "cache_write",
         "input",
+        "input|tier=flex",
         "input|tier=priority",
         "output",
+        "output|tier=flex",
         "output|tier=priority"
       ]
     },
@@ -11802,8 +12000,10 @@
       "meters": [
         "input",
         "input|tier=flex",
+        "input|tier=priority",
         "output",
-        "output|tier=flex"
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -11827,8 +12027,10 @@
       "state": "active",
       "meters": [
         "input",
+        "input|tier=flex",
         "input|tier=priority",
         "output",
+        "output|tier=flex",
         "output|tier=priority"
       ]
     },
@@ -11932,7 +12134,11 @@
       "state": "active",
       "meters": [
         "input",
-        "output"
+        "input|tier=flex",
+        "input|tier=priority",
+        "output",
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -11957,8 +12163,10 @@
       "meters": [
         "cache_write",
         "input",
+        "input|tier=flex",
         "input|tier=priority",
         "output",
+        "output|tier=flex",
         "output|tier=priority"
       ]
     },
@@ -12338,8 +12546,10 @@
       "meters": [
         "input",
         "input|tier=flex",
+        "input|tier=priority",
         "output",
-        "output|tier=flex"
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -12363,7 +12573,11 @@
       "state": "active",
       "meters": [
         "input",
-        "output"
+        "input|tier=flex",
+        "input|tier=priority",
+        "output",
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -12403,8 +12617,10 @@
       "state": "active",
       "meters": [
         "input",
+        "input|tier=flex",
         "input|tier=priority",
         "output",
+        "output|tier=flex",
         "output|tier=priority"
       ]
     },
@@ -12472,10 +12688,13 @@
       "meters": [
         "cache_write",
         "cache_read",
+        "cache_read|tier=flex",
         "cache_read|tier=priority",
         "input",
+        "input|tier=flex",
         "input|tier=priority",
         "output",
+        "output|tier=flex",
         "output|tier=priority"
       ]
     },
@@ -12529,8 +12748,14 @@
       "meters": [
         "cache_write",
         "cache_read",
+        "cache_read|tier=flex",
+        "cache_read|tier=priority",
         "input",
-        "output"
+        "input|tier=flex",
+        "input|tier=priority",
+        "output",
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -12566,10 +12791,13 @@
         "cache_write",
         "cache_read",
         "cache_read|tier=flex",
+        "cache_read|tier=priority",
         "input",
         "input|tier=flex",
+        "input|tier=priority",
         "output",
-        "output|tier=flex"
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -12590,8 +12818,10 @@
       "meters": [
         "cache_write",
         "input",
+        "input|tier=flex",
         "input|tier=priority",
         "output",
+        "output|tier=flex",
         "output|tier=priority"
       ]
     },
@@ -12708,10 +12938,13 @@
         "cache_write",
         "cache_read",
         "cache_read|tier=flex",
+        "cache_read|tier=priority",
         "input",
         "input|tier=flex",
+        "input|tier=priority",
         "output",
-        "output|tier=flex"
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -12722,8 +12955,10 @@
       "meters": [
         "cache_write",
         "input",
+        "input|tier=flex",
         "input|tier=priority",
         "output",
+        "output|tier=flex",
         "output|tier=priority"
       ]
     },
@@ -12896,10 +13131,13 @@
         "cache_write",
         "cache_read",
         "cache_read|tier=flex",
+        "cache_read|tier=priority",
         "input",
         "input|tier=flex",
+        "input|tier=priority",
         "output",
-        "output|tier=flex"
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -12910,8 +13148,10 @@
       "meters": [
         "input",
         "input|tier=flex",
+        "input|tier=priority",
         "output",
-        "output|tier=flex"
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -13201,8 +13441,10 @@
       "state": "active",
       "meters": [
         "input",
+        "input|tier=flex",
         "input|tier=priority",
         "output",
+        "output|tier=flex",
         "output|tier=priority"
       ]
     },
@@ -13214,8 +13456,10 @@
       "meters": [
         "input",
         "input|tier=flex",
+        "input|tier=priority",
         "output",
-        "output|tier=flex"
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -13368,8 +13612,10 @@
       "meters": [
         "input",
         "input|tier=flex",
+        "input|tier=priority",
         "output",
-        "output|tier=flex"
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -13393,8 +13639,10 @@
       "state": "active",
       "meters": [
         "input",
+        "input|tier=flex",
         "input|tier=priority",
         "output",
+        "output|tier=flex",
         "output|tier=priority"
       ]
     },
@@ -13462,10 +13710,13 @@
       "meters": [
         "cache_write",
         "cache_read",
+        "cache_read|tier=flex",
         "cache_read|tier=priority",
         "input",
+        "input|tier=flex",
         "input|tier=priority",
         "output",
+        "output|tier=flex",
         "output|tier=priority"
       ]
     },
@@ -13647,8 +13898,10 @@
       "meters": [
         "input",
         "input|tier=flex",
+        "input|tier=priority",
         "output",
-        "output|tier=flex"
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -13707,10 +13960,13 @@
       "meters": [
         "cache_write",
         "cache_read",
+        "cache_read|tier=flex",
         "cache_read|tier=priority",
         "input",
+        "input|tier=flex",
         "input|tier=priority",
         "output",
+        "output|tier=flex",
         "output|tier=priority"
       ]
     },
@@ -13812,8 +14068,10 @@
       "meters": [
         "input",
         "input|tier=flex",
+        "input|tier=priority",
         "output",
-        "output|tier=flex"
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -13840,8 +14098,10 @@
       "meters": [
         "input",
         "input|tier=flex",
+        "input|tier=priority",
         "output",
-        "output|tier=flex"
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -14560,10 +14820,13 @@
       "meters": [
         "cache_write",
         "cache_read",
+        "cache_read|tier=flex",
         "cache_read|tier=priority",
         "input",
+        "input|tier=flex",
         "input|tier=priority",
         "output",
+        "output|tier=flex",
         "output|tier=priority"
       ]
     },
@@ -14601,8 +14864,10 @@
       "meters": [
         "cache_write",
         "input",
+        "input|tier=flex",
         "input|tier=priority",
         "output",
+        "output|tier=flex",
         "output|tier=priority"
       ]
     },
@@ -14678,10 +14943,13 @@
       "meters": [
         "cache_write",
         "cache_read",
+        "cache_read|tier=flex",
         "cache_read|tier=priority",
         "input",
+        "input|tier=flex",
         "input|tier=priority",
         "output",
+        "output|tier=flex",
         "output|tier=priority"
       ]
     },
@@ -14843,8 +15111,10 @@
       "meters": [
         "input",
         "input|tier=flex",
+        "input|tier=priority",
         "output",
-        "output|tier=flex"
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -14871,8 +15141,10 @@
       "meters": [
         "input",
         "input|tier=flex",
+        "input|tier=priority",
         "output",
-        "output|tier=flex"
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -23848,6 +24120,7 @@
       "state": "active",
       "meters": [
         "cache_write",
+        "cache_write|>200000",
         "cache_read",
         "cache_read|>200000",
         "input",
@@ -25753,7 +26026,11 @@
       "state": "active",
       "meters": [
         "input",
-        "output"
+        "input|tier=flex",
+        "input|tier=priority",
+        "output",
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -26934,8 +27211,14 @@
       "meters": [
         "cache_write",
         "cache_read",
+        "cache_read|tier=flex",
+        "cache_read|tier=priority",
         "input",
-        "output"
+        "input|tier=flex",
+        "input|tier=priority",
+        "output",
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -26985,10 +27268,13 @@
         "cache_write",
         "cache_read",
         "cache_read|tier=flex",
+        "cache_read|tier=priority",
         "input",
         "input|tier=flex",
+        "input|tier=priority",
         "output",
-        "output|tier=flex"
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -27323,8 +27609,10 @@
       "meters": [
         "input",
         "input|tier=flex",
+        "input|tier=priority",
         "output",
-        "output|tier=flex"
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -32919,12 +33207,15 @@
       "meters": [
         "cache_write",
         "cache_read",
+        "cache_read|tier=flex",
         "cache_read|tier=priority",
         "input",
         "input|tier=batches",
+        "input|tier=flex",
         "input|tier=priority",
         "output",
         "output|tier=batches",
+        "output|tier=flex",
         "output|tier=priority"
       ]
     },
@@ -40260,9 +40551,11 @@
       "meters": [
         "input",
         "input|tier=batches",
+        "input|tier=flex",
         "input|tier=priority",
         "output",
         "output|tier=batches",
+        "output|tier=flex",
         "output|tier=priority"
       ]
     },
@@ -45581,8 +45874,10 @@
       "meters": [
         "input",
         "input|tier=flex",
+        "input|tier=priority",
         "output",
         "output|tier=flex",
+        "output|tier=priority",
         "input|tier=batches",
         "output|tier=batches"
       ]
@@ -45611,9 +45906,11 @@
       "meters": [
         "input",
         "input|tier=batches",
+        "input|tier=flex",
         "input|tier=priority",
         "output",
         "output|tier=batches",
+        "output|tier=flex",
         "output|tier=priority"
       ]
     },
@@ -45624,7 +45921,11 @@
       "state": "active",
       "meters": [
         "input",
-        "output"
+        "input|tier=flex",
+        "input|tier=priority",
+        "output",
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -45665,9 +45966,11 @@
       "meters": [
         "input",
         "input|tier=batches",
+        "input|tier=flex",
         "input|tier=priority",
         "output",
         "output|tier=batches",
+        "output|tier=flex",
         "output|tier=priority"
       ]
     },
@@ -50216,7 +50519,11 @@
       "state": "active",
       "meters": [
         "input",
-        "output"
+        "input|tier=flex",
+        "input|tier=priority",
+        "output",
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -50226,7 +50533,11 @@
       "state": "active",
       "meters": [
         "input",
-        "output"
+        "input|tier=flex",
+        "input|tier=priority",
+        "output",
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -50236,7 +50547,11 @@
       "state": "active",
       "meters": [
         "input",
-        "output"
+        "input|tier=flex",
+        "input|tier=priority",
+        "output",
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -50246,7 +50561,11 @@
       "state": "active",
       "meters": [
         "input",
-        "output"
+        "input|tier=flex",
+        "input|tier=priority",
+        "output",
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -50311,7 +50630,11 @@
       "state": "active",
       "meters": [
         "input",
-        "output"
+        "input|tier=flex",
+        "input|tier=priority",
+        "output",
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -50321,7 +50644,11 @@
       "state": "active",
       "meters": [
         "input",
-        "output"
+        "input|tier=flex",
+        "input|tier=priority",
+        "output",
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -50331,8 +50658,14 @@
       "state": "active",
       "meters": [
         "input",
+        "input|tier=flex",
+        "input|tier=priority",
         "output",
-        "cache_read"
+        "cache_read",
+        "cache_read|tier=flex",
+        "cache_read|tier=priority",
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -50398,9 +50731,11 @@
         "image_in_tok",
         "audio_in_tok",
         "input|tier=batches",
+        "input|tier=flex",
         "input|tier=priority",
         "output",
         "output|tier=batches",
+        "output|tier=flex",
         "output|tier=priority"
       ]
     },
@@ -56331,7 +56666,7 @@
       "id": "openrouter:anthracite-org/magnum-v4-72b",
       "name": "Magnum v4 72B",
       "tariff": "token",
-      "state": "active",
+      "state": "suspect_missing",
       "meters": [
         "input",
         "output",
@@ -56467,6 +56802,48 @@
     {
       "id": "openrouter:anthropic/claude-haiku-5.5:batch",
       "name": "Anthropic: Claude Haiku 5.5 (batch)",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "input",
+        "output",
+        "web_search",
+        "cache_read",
+        "cache_write",
+        "cache_write|age=1hr"
+      ]
+    },
+    {
+      "id": "openrouter:anthropic/claude-mythos-5",
+      "name": "Anthropic: Claude Mythos 5",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "input",
+        "output",
+        "web_search",
+        "cache_read",
+        "cache_write",
+        "cache_write|age=1hr"
+      ]
+    },
+    {
+      "id": "openrouter:anthropic/claude-mythos-5.1",
+      "name": "Anthropic: Claude Mythos 5.1",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "input",
+        "output",
+        "web_search",
+        "cache_read",
+        "cache_write",
+        "cache_write|age=1hr"
+      ]
+    },
+    {
+      "id": "openrouter:anthropic/claude-mythos-5.2",
+      "name": "Anthropic: Claude Mythos 5.2",
       "tariff": "token",
       "state": "active",
       "meters": [
@@ -57751,8 +58128,7 @@
       "state": "active",
       "meters": [
         "input",
-        "output",
-        "cache_read"
+        "output"
       ]
     },
     {
@@ -57890,7 +58266,7 @@
       "id": "openrouter:mancer/weaver",
       "name": "Mancer: Weaver (alpha)",
       "tariff": "token",
-      "state": "active",
+      "state": "suspect_missing",
       "meters": [
         "input",
         "output",
@@ -58060,6 +58436,7 @@
       "meters": [
         "input",
         "output",
+        "web_search",
         "cache_read"
       ]
     },
@@ -58318,16 +58695,6 @@
         "output",
         "audio_in",
         "cache_read"
-      ]
-    },
-    {
-      "id": "openrouter:moonshotai/kimi-k2-0905",
-      "name": "MoonshotAI: Kimi K2 0905",
-      "tariff": "token",
-      "state": "suspect_missing",
-      "meters": [
-        "input",
-        "output"
       ]
     },
     {
@@ -58604,17 +58971,6 @@
       ]
     },
     {
-      "id": "openrouter:openai/gpt-4-turbo:batch",
-      "name": "OpenAI: GPT-4 Turbo (batch)",
-      "tariff": "token",
-      "state": "suspect_missing",
-      "meters": [
-        "input",
-        "output",
-        "web_search"
-      ]
-    },
-    {
       "id": "openrouter:openai/gpt-4.1",
       "name": "OpenAI: GPT-4.1",
       "tariff": "token",
@@ -58658,18 +59014,6 @@
       "meters": [
         "input",
         "output",
-        "cache_read"
-      ]
-    },
-    {
-      "id": "openrouter:openai/gpt-4.1-nano:batch",
-      "name": "OpenAI: GPT-4.1 Nano (batch)",
-      "tariff": "token",
-      "state": "suspect_missing",
-      "meters": [
-        "input",
-        "output",
-        "web_search",
         "cache_read"
       ]
     },
@@ -59155,6 +59499,19 @@
         "output",
         "web_search",
         "cache_read"
+      ]
+    },
+    {
+      "id": "openrouter:openai/gpt-5.6-cyber",
+      "name": "OpenAI: GPT-5.6 Cyber",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "input",
+        "output",
+        "web_search",
+        "cache_read",
+        "cache_write"
       ]
     },
     {
@@ -59702,8 +60059,7 @@
       "state": "active",
       "meters": [
         "input",
-        "output",
-        "cache_read"
+        "output"
       ]
     },
     {
@@ -59751,18 +60107,6 @@
       ]
     },
     {
-      "id": "openrouter:openai/o3-mini:batch",
-      "name": "OpenAI: o3 Mini (batch)",
-      "tariff": "token",
-      "state": "suspect_missing",
-      "meters": [
-        "input",
-        "output",
-        "web_search",
-        "cache_read"
-      ]
-    },
-    {
       "id": "openrouter:openai/o3-pro",
       "name": "OpenAI: o3 Pro",
       "tariff": "token",
@@ -59778,18 +60122,6 @@
       "name": "OpenAI: o3 (batch)",
       "tariff": "token",
       "state": "active",
-      "meters": [
-        "input",
-        "output",
-        "web_search",
-        "cache_read"
-      ]
-    },
-    {
-      "id": "openrouter:openai/o4-mini:batch",
-      "name": "OpenAI: o4 Mini (batch)",
-      "tariff": "token",
-      "state": "suspect_missing",
       "meters": [
         "input",
         "output",
@@ -60408,6 +60740,17 @@
       ]
     },
     {
+      "id": "openrouter:qwen/qwen4-35b-a3b",
+      "name": "Qwen: Qwen4 35B A3B",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "input",
+        "output",
+        "cache_read"
+      ]
+    },
+    {
       "id": "openrouter:qwen/qwen4-max",
       "name": "Qwen: Qwen4 Max",
       "tariff": "token",
@@ -60428,16 +60771,6 @@
         "input",
         "output",
         "cache_read"
-      ]
-    },
-    {
-      "id": "openrouter:recursive/flint-v1.0:free",
-      "name": "Recursive: Flint (free)",
-      "tariff": "token",
-      "state": "suspect_missing",
-      "meters": [
-        "input",
-        "output"
       ]
     },
     {
@@ -60591,6 +60924,16 @@
       ]
     },
     {
+      "id": "openrouter:stealth/tinsel-alpha",
+      "name": "Tinsel Alpha",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "input",
+        "output"
+      ]
+    },
+    {
       "id": "openrouter:stepfun/step-3.7-flash",
       "name": "StepFun: Step 3.7 Flash",
       "tariff": "token",
@@ -60606,17 +60949,6 @@
       "name": "StepFun: Step 5",
       "tariff": "token",
       "state": "active",
-      "meters": [
-        "input",
-        "output",
-        "cache_read"
-      ]
-    },
-    {
-      "id": "openrouter:stepfun/step-5-preview",
-      "name": "StepFun: Step 5 Preview",
-      "tariff": "token",
-      "state": "suspect_missing",
       "meters": [
         "input",
         "output",
@@ -60777,7 +61109,7 @@
       "id": "openrouter:tngtech/deepseek-r1t2-chimera",
       "name": "TNG: DeepSeek R1T2 Chimera",
       "tariff": "token",
-      "state": "suspect_missing",
+      "state": "active",
       "meters": [
         "input",
         "output",
@@ -60798,7 +61130,7 @@
       "id": "openrouter:undi95/remm-slerp-l2-13b",
       "name": "ReMM SLERP 13B",
       "tariff": "token",
-      "state": "active",
+      "state": "suspect_missing",
       "meters": [
         "input",
         "output",
@@ -60810,17 +61142,6 @@
       "name": "Upstage: Solar Mini 4.5",
       "tariff": "token",
       "state": "active",
-      "meters": [
-        "input",
-        "output",
-        "cache_read"
-      ]
-    },
-    {
-      "id": "openrouter:upstage/solar-mini4",
-      "name": "Upstage: Solar Mini 4",
-      "tariff": "token",
-      "state": "suspect_missing",
       "meters": [
         "input",
         "output",
@@ -63210,6 +63531,21 @@
       },
       {
         "offer": "litellm:webiq/search",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "search"
+      },
+      {
+        "offer": "litellm:seltz/search",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "search"
+      },
+      {
+        "offer": "litellm:seltz/search-pro",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "search"
+      },
+      {
+        "offer": "litellm:seltz/search-base",
         "rule": "skipped_out_of_scope_mode",
         "mode": "search"
       },

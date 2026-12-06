@@ -1,19 +1,19 @@
 {
   "schema": "factor-io.tco-manifest/1.0.0",
-  "refresh_id": "refresh-1795154514897",
-  "generated_at": "2026-11-20T06:01:54.897Z",
-  "snapshot_digest": "a18125534db38da6",
+  "refresh_id": "refresh-1796452177545",
+  "generated_at": "2026-12-05T06:29:37.545Z",
+  "snapshot_digest": "945e1d634477fbc3",
   "resources": {
     "catalog": {
       "kind": "external",
-      "path": "catalog-a18125534db38da6.json",
-      "digest": "a18125534db38da6",
-      "bytes": 4948229
+      "path": "catalog-945e1d634477fbc3.json",
+      "digest": "945e1d634477fbc3",
+      "bytes": 5105788
     },
     "fx": {
       "kind": "external",
       "path": "fx.json",
-      "digest": "42a8b7258de81f0e",
+      "digest": "df08d8074601a6d1",
       "bytes": 377
     }
   },
@@ -21,30 +21,30 @@
     "openrouter": {
       "source_id": "openrouter",
       "status": "fresh",
-      "observed_at": "2026-11-20T06:01:54.897Z",
-      "last_success_at": "2026-11-20T06:01:54.897Z",
-      "expires_at": "2026-11-23T06:01:54.897Z",
-      "root_digest": "9b5447c2fdbb4b81",
-      "record_count": 458,
+      "observed_at": "2026-12-05T06:29:37.545Z",
+      "last_success_at": "2026-12-05T06:29:37.545Z",
+      "expires_at": "2026-12-08T06:29:37.545Z",
+      "root_digest": "91813f15ba9620b3",
+      "record_count": 446,
       "missing_streak": 0
     },
     "litellm": {
       "source_id": "litellm",
       "status": "fresh",
-      "observed_at": "2026-11-20T06:01:54.897Z",
-      "last_success_at": "2026-11-20T06:01:54.897Z",
-      "expires_at": "2026-11-23T06:01:54.897Z",
-      "root_digest": "f2b2642e2dd6db34",
-      "record_count": 4477,
+      "observed_at": "2026-12-05T06:29:37.545Z",
+      "last_success_at": "2026-12-05T06:29:37.545Z",
+      "expires_at": "2026-12-08T06:29:37.545Z",
+      "root_digest": "72c0bcfd566f59aa",
+      "record_count": 4607,
       "missing_streak": 0
     },
     "fx": {
       "source_id": "fx",
       "status": "fresh",
-      "observed_at": "2026-11-19T00:00:00.000Z",
-      "last_success_at": "2026-11-20T06:02:28.975Z",
-      "expires_at": "2026-11-26T23:59:59.999Z",
-      "root_digest": "42a8b7258de81f0e",
+      "observed_at": "2026-12-04T00:00:00.000Z",
+      "last_success_at": "2026-12-05T06:30:07.304Z",
+      "expires_at": "2026-12-11T23:59:59.999Z",
+      "root_digest": "df08d8074601a6d1",
       "record_count": 1,
       "origin": "snapshot",
       "integrity": "digest-pinned"
@@ -168,6 +168,17 @@
       ]
     },
     {
+      "id": "litellm:aiand/deepseek-ai/deepseek-v4-pro-0813",
+      "name": "aiand/deepseek-ai/deepseek-v4-pro-0813",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
       "id": "litellm:aiand/deepseek-ai/deepseek-v4.1-flash",
       "name": "aiand/deepseek-ai/deepseek-v4.1-flash",
       "tariff": "token",
@@ -225,6 +236,17 @@
     {
       "id": "litellm:aiand/moonshotai/kimi-k3",
       "name": "aiand/moonshotai/kimi-k3",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:aiand/moonshotai/kimi-k3.1-pro",
+      "name": "aiand/moonshotai/kimi-k3.1-pro",
       "tariff": "token",
       "state": "active",
       "meters": [
@@ -1146,13 +1168,17 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "cache_read",
+        "cache_read|tier=flex",
         "cache_read|tier=priority",
         "input",
         "input|tier=batches",
+        "input|tier=flex",
         "input|tier=priority",
         "output",
         "output|tier=batches",
+        "output|tier=flex",
         "output|tier=priority"
       ]
     },
@@ -1162,14 +1188,17 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "cache_read",
         "input",
         "image_in_tok",
         "audio_in_tok",
         "input|tier=batches",
+        "input|tier=flex",
         "input|tier=priority",
         "output",
         "output|tier=batches",
+        "output|tier=flex",
         "output|tier=priority"
       ]
     },
@@ -1179,6 +1208,7 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "cache_read",
         "input",
         "input|tier=batches",
@@ -1192,6 +1222,7 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "cache_read",
         "input",
         "input|tier=batches",
@@ -1205,13 +1236,17 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "cache_read",
+        "cache_read|tier=flex",
         "cache_read|tier=priority",
         "input",
         "input|tier=batches",
+        "input|tier=flex",
         "input|tier=priority",
         "output",
         "output|tier=batches",
+        "output|tier=flex",
         "output|tier=priority"
       ]
     },
@@ -1221,6 +1256,7 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "cache_read",
         "cache_read|tier=flex",
         "cache_read|tier=priority",
@@ -1795,9 +1831,16 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "cache_read",
+        "cache_read|tier=flex",
+        "cache_read|tier=priority",
         "input",
-        "output"
+        "input|tier=flex",
+        "input|tier=priority",
+        "output",
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -1806,6 +1849,7 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "cache_read",
         "input",
         "image_in_tok",
@@ -1819,6 +1863,7 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "cache_read",
         "input",
         "output"
@@ -1830,6 +1875,7 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "cache_read",
         "input",
         "output"
@@ -1841,12 +1887,16 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "cache_read",
         "cache_read|tier=flex",
+        "cache_read|tier=priority",
         "input",
         "input|tier=flex",
+        "input|tier=priority",
         "output",
-        "output|tier=flex"
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -5889,6 +5939,17 @@
       ]
     },
     {
+      "id": "litellm:azure_ai/MAI-Code-2-Flash",
+      "name": "azure_ai/MAI-Code-2-Flash",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
       "id": "litellm:azure_ai/MAI-Cyber-1-Flash",
       "name": "azure_ai/MAI-Cyber-1-Flash",
       "tariff": "token",
@@ -6311,6 +6372,26 @@
       ]
     },
     {
+      "id": "litellm:azure_ai/eu/grok-4-1-fast-non-reasoning",
+      "name": "azure_ai/eu/grok-4-1-fast-non-reasoning",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:azure_ai/eu/grok-4-1-fast-reasoning",
+      "name": "azure_ai/eu/grok-4-1-fast-reasoning",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "input",
+        "output"
+      ]
+    },
+    {
       "id": "litellm:azure_ai/gpt-5.4",
       "name": "azure_ai/gpt-5.4",
       "tariff": "token",
@@ -6467,6 +6548,166 @@
       ]
     },
     {
+      "id": "litellm:azure_ai/gpt-5.6-luna",
+      "name": "azure_ai/gpt-5.6-luna",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "input|>272000",
+        "cache_read|>272000",
+        "cache_write|>272000",
+        "output|>272000",
+        "input|>272000|tier=flex",
+        "cache_read|>272000|tier=flex",
+        "cache_write|>272000|tier=flex",
+        "output|>272000|tier=flex",
+        "cache_write",
+        "cache_write|tier=flex",
+        "cache_read",
+        "cache_read|tier=flex",
+        "input",
+        "input|tier=flex",
+        "output",
+        "output|tier=flex"
+      ]
+    },
+    {
+      "id": "litellm:azure_ai/gpt-5.6-luna-2026-07-09",
+      "name": "azure_ai/gpt-5.6-luna-2026-07-09",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "input|>272000",
+        "cache_read|>272000",
+        "cache_write|>272000",
+        "output|>272000",
+        "input|>272000|tier=flex",
+        "cache_read|>272000|tier=flex",
+        "cache_write|>272000|tier=flex",
+        "output|>272000|tier=flex",
+        "cache_write",
+        "cache_write|tier=flex",
+        "cache_read",
+        "cache_read|tier=flex",
+        "input",
+        "input|tier=flex",
+        "output",
+        "output|tier=flex"
+      ]
+    },
+    {
+      "id": "litellm:azure_ai/gpt-5.6-sol",
+      "name": "azure_ai/gpt-5.6-sol",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "input|>272000",
+        "cache_read|>272000",
+        "cache_write|>272000",
+        "output|>272000",
+        "input|>272000|tier=flex",
+        "cache_read|>272000|tier=flex",
+        "cache_write|>272000|tier=flex",
+        "output|>272000|tier=flex",
+        "cache_write",
+        "cache_write|tier=flex",
+        "cache_write|tier=priority",
+        "cache_read",
+        "cache_read|tier=flex",
+        "cache_read|tier=priority",
+        "input",
+        "input|tier=flex",
+        "input|tier=priority",
+        "output",
+        "output|tier=flex",
+        "output|tier=priority"
+      ]
+    },
+    {
+      "id": "litellm:azure_ai/gpt-5.6-sol-2026-07-09",
+      "name": "azure_ai/gpt-5.6-sol-2026-07-09",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "input|>272000",
+        "cache_read|>272000",
+        "cache_write|>272000",
+        "output|>272000",
+        "input|>272000|tier=flex",
+        "cache_read|>272000|tier=flex",
+        "cache_write|>272000|tier=flex",
+        "output|>272000|tier=flex",
+        "cache_write",
+        "cache_write|tier=flex",
+        "cache_write|tier=priority",
+        "cache_read",
+        "cache_read|tier=flex",
+        "cache_read|tier=priority",
+        "input",
+        "input|tier=flex",
+        "input|tier=priority",
+        "output",
+        "output|tier=flex",
+        "output|tier=priority"
+      ]
+    },
+    {
+      "id": "litellm:azure_ai/gpt-5.6-terra",
+      "name": "azure_ai/gpt-5.6-terra",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "input|>272000",
+        "cache_read|>272000",
+        "cache_write|>272000",
+        "output|>272000",
+        "input|>272000|tier=flex",
+        "cache_read|>272000|tier=flex",
+        "cache_write|>272000|tier=flex",
+        "output|>272000|tier=flex",
+        "cache_write",
+        "cache_write|tier=flex",
+        "cache_write|tier=priority",
+        "cache_read",
+        "cache_read|tier=flex",
+        "cache_read|tier=priority",
+        "input",
+        "input|tier=flex",
+        "input|tier=priority",
+        "output",
+        "output|tier=flex",
+        "output|tier=priority"
+      ]
+    },
+    {
+      "id": "litellm:azure_ai/gpt-5.6-terra-2026-07-09",
+      "name": "azure_ai/gpt-5.6-terra-2026-07-09",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "input|>272000",
+        "cache_read|>272000",
+        "cache_write|>272000",
+        "output|>272000",
+        "input|>272000|tier=flex",
+        "cache_read|>272000|tier=flex",
+        "cache_write|>272000|tier=flex",
+        "output|>272000|tier=flex",
+        "cache_write",
+        "cache_write|tier=flex",
+        "cache_write|tier=priority",
+        "cache_read",
+        "cache_read|tier=flex",
+        "cache_read|tier=priority",
+        "input",
+        "input|tier=flex",
+        "input|tier=priority",
+        "output",
+        "output|tier=flex",
+        "output|tier=priority"
+      ]
+    },
+    {
       "id": "litellm:azure_ai/gpt-6-astra",
       "name": "azure_ai/gpt-6-astra",
       "tariff": "token",
@@ -6533,6 +6774,38 @@
     {
       "id": "litellm:azure_ai/gpt-6.1-terra",
       "name": "azure_ai/gpt-6.1-terra",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "cache_write|>272000",
+        "cache_read",
+        "cache_read|>272000",
+        "input",
+        "input|>272000",
+        "output",
+        "output|>272000"
+      ]
+    },
+    {
+      "id": "litellm:azure_ai/gpt-6.2-astra",
+      "name": "azure_ai/gpt-6.2-astra",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "cache_write|>272000",
+        "cache_read",
+        "cache_read|>272000",
+        "input",
+        "input|>272000",
+        "output",
+        "output|>272000"
+      ]
+    },
+    {
+      "id": "litellm:azure_ai/gpt-6.2-sol",
+      "name": "azure_ai/gpt-6.2-sol",
       "tariff": "token",
       "state": "active",
       "meters": [
@@ -6761,6 +7034,7 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_read",
         "input",
         "output"
       ]
@@ -6828,6 +7102,26 @@
     {
       "id": "litellm:azure_ai/model_router",
       "name": "azure_ai/model_router",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:azure_ai/us/grok-4-1-fast-non-reasoning",
+      "name": "azure_ai/us/grok-4-1-fast-non-reasoning",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:azure_ai/us/grok-4-1-fast-reasoning",
+      "name": "azure_ai/us/grok-4-1-fast-reasoning",
       "tariff": "token",
       "state": "active",
       "meters": [
@@ -7202,14 +7496,28 @@
       ]
     },
     {
+      "id": "litellm:baseten/zai-org/GLM-5.4",
+      "name": "baseten/zai-org/GLM-5.4",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
       "id": "litellm:bedrock/ap-east-2/global.amazon.nova-2-lite-v1:0",
       "name": "bedrock/ap-east-2/global.amazon.nova-2-lite-v1:0",
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "input",
+        "input|tier=flex",
         "input|tier=priority",
         "output",
+        "output|tier=flex",
         "output|tier=priority"
       ]
     },
@@ -7221,10 +7529,13 @@
       "meters": [
         "cache_write",
         "cache_read",
+        "cache_read|tier=flex",
         "cache_read|tier=priority",
         "input",
+        "input|tier=flex",
         "input|tier=priority",
         "output",
+        "output|tier=flex",
         "output|tier=priority"
       ]
     },
@@ -7234,6 +7545,7 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "cache_read",
         "input",
         "output"
@@ -7245,6 +7557,7 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "cache_read",
         "input",
         "output"
@@ -7256,6 +7569,7 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "cache_read",
         "cache_read|tier=flex",
         "cache_read|tier=priority",
@@ -7303,6 +7617,7 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "cache_read",
         "input",
         "output"
@@ -7314,12 +7629,16 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "cache_read",
         "cache_read|tier=flex",
+        "cache_read|tier=priority",
         "input",
         "input|tier=flex",
+        "input|tier=priority",
         "output",
-        "output|tier=flex"
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -7329,7 +7648,11 @@
       "state": "active",
       "meters": [
         "input",
-        "output"
+        "input|tier=flex",
+        "input|tier=priority",
+        "output",
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -7354,9 +7677,12 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "input",
+        "input|tier=flex",
         "input|tier=priority",
         "output",
+        "output|tier=flex",
         "output|tier=priority"
       ]
     },
@@ -7571,8 +7897,10 @@
       "state": "active",
       "meters": [
         "input",
+        "input|tier=flex",
         "input|tier=priority",
         "output",
+        "output|tier=flex",
         "output|tier=priority"
       ]
     },
@@ -7584,8 +7912,10 @@
       "meters": [
         "input",
         "input|tier=flex",
+        "input|tier=priority",
         "output",
-        "output|tier=flex"
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -7724,8 +8054,10 @@
       "meters": [
         "input",
         "input|tier=flex",
+        "input|tier=priority",
         "output",
-        "output|tier=flex"
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -7749,7 +8081,11 @@
       "state": "active",
       "meters": [
         "input",
-        "output"
+        "input|tier=flex",
+        "input|tier=priority",
+        "output",
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -7760,8 +8096,10 @@
       "meters": [
         "input",
         "input|tier=flex",
+        "input|tier=priority",
         "output",
-        "output|tier=flex"
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -7785,8 +8123,10 @@
       "state": "active",
       "meters": [
         "input",
+        "input|tier=flex",
         "input|tier=priority",
         "output",
+        "output|tier=flex",
         "output|tier=priority"
       ]
     },
@@ -7852,6 +8192,7 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "cache_read",
         "input",
         "output"
@@ -7863,6 +8204,7 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "cache_read",
         "input",
         "output"
@@ -7874,6 +8216,7 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "cache_read",
         "cache_read|tier=flex",
         "cache_read|tier=priority",
@@ -7891,6 +8234,7 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "cache_read",
         "input",
         "output"
@@ -7902,12 +8246,16 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "cache_read",
         "cache_read|tier=flex",
+        "cache_read|tier=priority",
         "input",
         "input|tier=flex",
+        "input|tier=priority",
         "output",
-        "output|tier=flex"
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -7916,9 +8264,12 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "input",
+        "input|tier=flex",
         "input|tier=priority",
         "output",
+        "output|tier=flex",
         "output|tier=priority"
       ]
     },
@@ -7928,6 +8279,7 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "cache_read",
         "input",
         "output"
@@ -7939,6 +8291,7 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "cache_read",
         "input",
         "output"
@@ -7950,6 +8303,7 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "cache_read",
         "cache_read|tier=flex",
         "cache_read|tier=priority",
@@ -7967,6 +8321,7 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "cache_read",
         "input",
         "output"
@@ -7978,12 +8333,16 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "cache_read",
         "cache_read|tier=flex",
+        "cache_read|tier=priority",
         "input",
         "input|tier=flex",
+        "input|tier=priority",
         "output",
-        "output|tier=flex"
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -7993,7 +8352,11 @@
       "state": "active",
       "meters": [
         "input",
-        "output"
+        "input|tier=flex",
+        "input|tier=priority",
+        "output",
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -8018,9 +8381,12 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "input",
+        "input|tier=flex",
         "input|tier=priority",
         "output",
+        "output|tier=flex",
         "output|tier=priority"
       ]
     },
@@ -8281,8 +8647,10 @@
       "state": "active",
       "meters": [
         "input",
+        "input|tier=flex",
         "input|tier=priority",
         "output",
+        "output|tier=flex",
         "output|tier=priority"
       ]
     },
@@ -8294,8 +8662,10 @@
       "meters": [
         "input",
         "input|tier=flex",
+        "input|tier=priority",
         "output",
-        "output|tier=flex"
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -8434,8 +8804,10 @@
       "meters": [
         "input",
         "input|tier=flex",
+        "input|tier=priority",
         "output",
-        "output|tier=flex"
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -8459,7 +8831,11 @@
       "state": "active",
       "meters": [
         "input",
-        "output"
+        "input|tier=flex",
+        "input|tier=priority",
+        "output",
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -8470,8 +8846,10 @@
       "meters": [
         "input",
         "input|tier=flex",
+        "input|tier=priority",
         "output",
-        "output|tier=flex"
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -8497,8 +8875,10 @@
       "state": "active",
       "meters": [
         "input",
+        "input|tier=flex",
         "input|tier=priority",
         "output",
+        "output|tier=flex",
         "output|tier=priority"
       ]
     },
@@ -8564,6 +8944,7 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "cache_read",
         "input",
         "output"
@@ -8575,6 +8956,7 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "cache_read",
         "input",
         "output"
@@ -8586,6 +8968,7 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "cache_read",
         "cache_read|tier=flex",
         "cache_read|tier=priority",
@@ -8603,6 +8986,7 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "cache_read",
         "input",
         "output"
@@ -8614,12 +8998,16 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "cache_read",
         "cache_read|tier=flex",
+        "cache_read|tier=priority",
         "input",
         "input|tier=flex",
+        "input|tier=priority",
         "output",
-        "output|tier=flex"
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -8628,9 +9016,12 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "input",
+        "input|tier=flex",
         "input|tier=priority",
         "output",
+        "output|tier=flex",
         "output|tier=priority"
       ]
     },
@@ -8640,6 +9031,7 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "cache_read",
         "input",
         "output"
@@ -8651,6 +9043,7 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "cache_read",
         "input",
         "output"
@@ -8662,6 +9055,7 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "cache_read",
         "cache_read|tier=flex",
         "cache_read|tier=priority",
@@ -8693,9 +9087,12 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "input",
+        "input|tier=flex",
         "input|tier=priority",
         "output",
+        "output|tier=flex",
         "output|tier=priority"
       ]
     },
@@ -8920,7 +9317,11 @@
       "state": "active",
       "meters": [
         "input",
-        "output"
+        "input|tier=flex",
+        "input|tier=priority",
+        "output",
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -8931,8 +9332,10 @@
       "meters": [
         "input",
         "input|tier=flex",
+        "input|tier=priority",
         "output",
-        "output|tier=flex"
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -8941,9 +9344,12 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "input",
+        "input|tier=flex",
         "input|tier=priority",
         "output",
+        "output|tier=flex",
         "output|tier=priority"
       ]
     },
@@ -8955,8 +9361,10 @@
       "meters": [
         "input",
         "input|tier=flex",
+        "input|tier=priority",
         "output",
-        "output|tier=flex"
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -8967,8 +9375,10 @@
       "meters": [
         "input",
         "input|tier=flex",
+        "input|tier=priority",
         "output",
-        "output|tier=flex"
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -8993,8 +9403,10 @@
       "meters": [
         "input",
         "input|tier=flex",
+        "input|tier=priority",
         "output",
-        "output|tier=flex"
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -9047,8 +9459,10 @@
       "meters": [
         "input",
         "input|tier=flex",
+        "input|tier=priority",
         "output",
-        "output|tier=flex"
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -9072,7 +9486,11 @@
       "state": "active",
       "meters": [
         "input",
-        "output"
+        "input|tier=flex",
+        "input|tier=priority",
+        "output",
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -9083,8 +9501,10 @@
       "meters": [
         "input",
         "input|tier=flex",
+        "input|tier=priority",
         "output",
-        "output|tier=flex"
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -9182,10 +9602,13 @@
         "cache_write",
         "cache_read",
         "cache_read|tier=flex",
+        "cache_read|tier=priority",
         "input",
         "input|tier=flex",
+        "input|tier=priority",
         "output",
-        "output|tier=flex"
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -9194,9 +9617,12 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "input",
+        "input|tier=flex",
         "input|tier=priority",
         "output",
+        "output|tier=flex",
         "output|tier=priority"
       ]
     },
@@ -9206,6 +9632,7 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "cache_read",
         "input",
         "output"
@@ -9217,9 +9644,12 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "input",
+        "input|tier=flex",
         "input|tier=priority",
         "output",
+        "output|tier=flex",
         "output|tier=priority"
       ]
     },
@@ -9229,9 +9659,12 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "input",
+        "input|tier=flex",
         "input|tier=priority",
         "output",
+        "output|tier=flex",
         "output|tier=priority"
       ]
     },
@@ -9253,9 +9686,12 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "input",
+        "input|tier=flex",
         "input|tier=priority",
         "output",
+        "output|tier=flex",
         "output|tier=priority"
       ]
     },
@@ -9267,10 +9703,13 @@
       "meters": [
         "cache_write",
         "cache_read",
+        "cache_read|tier=flex",
         "cache_read|tier=priority",
         "input",
+        "input|tier=flex",
         "input|tier=priority",
         "output",
+        "output|tier=flex",
         "output|tier=priority"
       ]
     },
@@ -9292,9 +9731,12 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "input",
+        "input|tier=flex",
         "input|tier=priority",
         "output",
+        "output|tier=flex",
         "output|tier=priority"
       ]
     },
@@ -9356,10 +9798,13 @@
       "meters": [
         "cache_write",
         "cache_read",
+        "cache_read|tier=flex",
         "cache_read|tier=priority",
         "input",
+        "input|tier=flex",
         "input|tier=priority",
         "output",
+        "output|tier=flex",
         "output|tier=priority"
       ]
     },
@@ -9369,9 +9814,12 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "input",
+        "input|tier=flex",
         "input|tier=priority",
         "output",
+        "output|tier=flex",
         "output|tier=priority"
       ]
     },
@@ -9647,10 +10095,13 @@
       "meters": [
         "cache_write",
         "cache_read",
+        "cache_read|tier=flex",
         "cache_read|tier=priority",
         "input",
+        "input|tier=flex",
         "input|tier=priority",
         "output",
+        "output|tier=flex",
         "output|tier=priority"
       ]
     },
@@ -9660,6 +10111,7 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "cache_read",
         "input",
         "output"
@@ -9671,6 +10123,7 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "cache_read",
         "input",
         "output"
@@ -9682,6 +10135,7 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "cache_read",
         "cache_read|tier=flex",
         "cache_read|tier=priority",
@@ -9743,9 +10197,12 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "input",
+        "input|tier=flex",
         "input|tier=priority",
         "output",
+        "output|tier=flex",
         "output|tier=priority"
       ]
     },
@@ -9879,8 +10336,10 @@
       "meters": [
         "input",
         "input|tier=flex",
+        "input|tier=priority",
         "output",
-        "output|tier=flex"
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -9905,8 +10364,10 @@
       "meters": [
         "input",
         "input|tier=flex",
+        "input|tier=priority",
         "output",
-        "output|tier=flex"
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -9973,10 +10434,13 @@
       "meters": [
         "cache_write",
         "cache_read",
+        "cache_read|tier=flex",
         "cache_read|tier=priority",
         "input",
+        "input|tier=flex",
         "input|tier=priority",
         "output",
+        "output|tier=flex",
         "output|tier=priority"
       ]
     },
@@ -9986,6 +10450,7 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "cache_read",
         "input",
         "output"
@@ -9997,6 +10462,7 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "cache_read",
         "input",
         "output"
@@ -10008,6 +10474,7 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "cache_read",
         "cache_read|tier=flex",
         "cache_read|tier=priority",
@@ -10043,8 +10510,14 @@
       "meters": [
         "cache_write",
         "cache_read",
+        "cache_read|tier=flex",
+        "cache_read|tier=priority",
         "input",
-        "output"
+        "input|tier=flex",
+        "input|tier=priority",
+        "output",
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -10053,6 +10526,7 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "cache_read",
         "input",
         "output"
@@ -10064,6 +10538,7 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "cache_read",
         "input",
         "output"
@@ -10075,12 +10550,16 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "cache_read",
         "cache_read|tier=flex",
+        "cache_read|tier=priority",
         "input",
         "input|tier=flex",
+        "input|tier=priority",
         "output",
-        "output|tier=flex"
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -10089,9 +10568,12 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "input",
+        "input|tier=flex",
         "input|tier=priority",
         "output",
+        "output|tier=flex",
         "output|tier=priority"
       ]
     },
@@ -10249,10 +10731,13 @@
       "meters": [
         "cache_write",
         "cache_read",
+        "cache_read|tier=flex",
         "cache_read|tier=priority",
         "input",
+        "input|tier=flex",
         "input|tier=priority",
         "output",
+        "output|tier=flex",
         "output|tier=priority"
       ]
     },
@@ -10262,6 +10747,7 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "cache_read",
         "input",
         "output"
@@ -10273,6 +10759,7 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "cache_read",
         "input",
         "output"
@@ -10284,6 +10771,7 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "cache_read",
         "cache_read|tier=flex",
         "cache_read|tier=priority",
@@ -10317,8 +10805,14 @@
       "meters": [
         "cache_write",
         "cache_read",
+        "cache_read|tier=flex",
+        "cache_read|tier=priority",
         "input",
-        "output"
+        "input|tier=flex",
+        "input|tier=priority",
+        "output",
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -10327,6 +10821,7 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "cache_read",
         "input",
         "output"
@@ -10338,6 +10833,7 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "cache_read",
         "input",
         "output"
@@ -10349,12 +10845,16 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "cache_read",
         "cache_read|tier=flex",
+        "cache_read|tier=priority",
         "input",
         "input|tier=flex",
+        "input|tier=priority",
         "output",
-        "output|tier=flex"
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -10363,9 +10863,12 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "input",
+        "input|tier=flex",
         "input|tier=priority",
         "output",
+        "output|tier=flex",
         "output|tier=priority"
       ]
     },
@@ -10433,8 +10936,10 @@
       "meters": [
         "input",
         "input|tier=flex",
+        "input|tier=priority",
         "output",
-        "output|tier=flex"
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -10445,8 +10950,10 @@
       "meters": [
         "input",
         "input|tier=flex",
+        "input|tier=priority",
         "output",
-        "output|tier=flex"
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -10681,8 +11188,10 @@
       "meters": [
         "input",
         "input|tier=flex",
+        "input|tier=priority",
         "output",
-        "output|tier=flex"
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -10707,8 +11216,10 @@
       "meters": [
         "input",
         "input|tier=flex",
+        "input|tier=priority",
         "output",
-        "output|tier=flex"
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -10718,8 +11229,10 @@
       "state": "active",
       "meters": [
         "input",
+        "input|tier=flex",
         "input|tier=priority",
         "output",
+        "output|tier=flex",
         "output|tier=priority"
       ]
     },
@@ -10787,10 +11300,13 @@
       "meters": [
         "cache_write",
         "cache_read",
+        "cache_read|tier=flex",
         "cache_read|tier=priority",
         "input",
+        "input|tier=flex",
         "input|tier=priority",
         "output",
+        "output|tier=flex",
         "output|tier=priority"
       ]
     },
@@ -10800,6 +11316,7 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "cache_read",
         "input",
         "output"
@@ -10811,6 +11328,7 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "cache_read",
         "input",
         "output"
@@ -10822,6 +11340,7 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "cache_read",
         "cache_read|tier=flex",
         "cache_read|tier=priority",
@@ -10841,8 +11360,14 @@
       "meters": [
         "cache_write",
         "cache_read",
+        "cache_read|tier=flex",
+        "cache_read|tier=priority",
         "input",
-        "output"
+        "input|tier=flex",
+        "input|tier=priority",
+        "output",
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -10851,6 +11376,7 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "cache_read",
         "input",
         "output"
@@ -10862,6 +11388,7 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "cache_read",
         "input",
         "output"
@@ -10873,12 +11400,16 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "cache_read",
         "cache_read|tier=flex",
+        "cache_read|tier=priority",
         "input",
         "input|tier=flex",
+        "input|tier=priority",
         "output",
-        "output|tier=flex"
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -10887,9 +11418,12 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "input",
+        "input|tier=flex",
         "input|tier=priority",
         "output",
+        "output|tier=flex",
         "output|tier=priority"
       ]
     },
@@ -10901,10 +11435,13 @@
       "meters": [
         "cache_write",
         "cache_read",
+        "cache_read|tier=flex",
         "cache_read|tier=priority",
         "input",
+        "input|tier=flex",
         "input|tier=priority",
         "output",
+        "output|tier=flex",
         "output|tier=priority"
       ]
     },
@@ -10914,6 +11451,7 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "cache_read",
         "input",
         "output"
@@ -10925,6 +11463,7 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "cache_read",
         "input",
         "output"
@@ -10936,6 +11475,7 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "cache_read",
         "cache_read|tier=flex",
         "cache_read|tier=priority",
@@ -10969,8 +11509,14 @@
       "meters": [
         "cache_write",
         "cache_read",
+        "cache_read|tier=flex",
+        "cache_read|tier=priority",
         "input",
-        "output"
+        "input|tier=flex",
+        "input|tier=priority",
+        "output",
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -10979,6 +11525,7 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "cache_read",
         "input",
         "output"
@@ -10990,6 +11537,7 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "cache_read",
         "input",
         "output"
@@ -11001,12 +11549,16 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "cache_read",
         "cache_read|tier=flex",
+        "cache_read|tier=priority",
         "input",
         "input|tier=flex",
+        "input|tier=priority",
         "output",
-        "output|tier=flex"
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -11035,9 +11587,12 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "input",
+        "input|tier=flex",
         "input|tier=priority",
         "output",
+        "output|tier=flex",
         "output|tier=priority"
       ]
     },
@@ -11445,8 +12000,10 @@
       "meters": [
         "input",
         "input|tier=flex",
+        "input|tier=priority",
         "output",
-        "output|tier=flex"
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -11470,8 +12027,10 @@
       "state": "active",
       "meters": [
         "input",
+        "input|tier=flex",
         "input|tier=priority",
         "output",
+        "output|tier=flex",
         "output|tier=priority"
       ]
     },
@@ -11537,6 +12096,7 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "input",
         "output"
       ]
@@ -11547,6 +12107,7 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "input",
         "output"
       ]
@@ -11557,6 +12118,7 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "input",
         "input|tier=flex",
         "input|tier=priority",
@@ -11572,7 +12134,11 @@
       "state": "active",
       "meters": [
         "input",
-        "output"
+        "input|tier=flex",
+        "input|tier=priority",
+        "output",
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -11595,9 +12161,12 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "input",
+        "input|tier=flex",
         "input|tier=priority",
         "output",
+        "output|tier=flex",
         "output|tier=priority"
       ]
     },
@@ -11977,8 +12546,10 @@
       "meters": [
         "input",
         "input|tier=flex",
+        "input|tier=priority",
         "output",
-        "output|tier=flex"
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -12002,7 +12573,11 @@
       "state": "active",
       "meters": [
         "input",
-        "output"
+        "input|tier=flex",
+        "input|tier=priority",
+        "output",
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -12042,8 +12617,10 @@
       "state": "active",
       "meters": [
         "input",
+        "input|tier=flex",
         "input|tier=priority",
         "output",
+        "output|tier=flex",
         "output|tier=priority"
       ]
     },
@@ -12111,10 +12688,13 @@
       "meters": [
         "cache_write",
         "cache_read",
+        "cache_read|tier=flex",
         "cache_read|tier=priority",
         "input",
+        "input|tier=flex",
         "input|tier=priority",
         "output",
+        "output|tier=flex",
         "output|tier=priority"
       ]
     },
@@ -12124,6 +12704,7 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "cache_read",
         "input",
         "output"
@@ -12135,6 +12716,7 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "cache_read",
         "input",
         "output"
@@ -12146,6 +12728,7 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "cache_read",
         "cache_read|tier=flex",
         "cache_read|tier=priority",
@@ -12165,8 +12748,14 @@
       "meters": [
         "cache_write",
         "cache_read",
+        "cache_read|tier=flex",
+        "cache_read|tier=priority",
         "input",
-        "output"
+        "input|tier=flex",
+        "input|tier=priority",
+        "output",
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -12175,6 +12764,7 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "cache_read",
         "input",
         "output"
@@ -12186,6 +12776,7 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "cache_read",
         "input",
         "output"
@@ -12197,12 +12788,16 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "cache_read",
         "cache_read|tier=flex",
+        "cache_read|tier=priority",
         "input",
         "input|tier=flex",
+        "input|tier=priority",
         "output",
-        "output|tier=flex"
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -12221,9 +12816,12 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "input",
+        "input|tier=flex",
         "input|tier=priority",
         "output",
+        "output|tier=flex",
         "output|tier=priority"
       ]
     },
@@ -12340,10 +12938,13 @@
         "cache_write",
         "cache_read",
         "cache_read|tier=flex",
+        "cache_read|tier=priority",
         "input",
         "input|tier=flex",
+        "input|tier=priority",
         "output",
-        "output|tier=flex"
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -12352,9 +12953,12 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "input",
+        "input|tier=flex",
         "input|tier=priority",
         "output",
+        "output|tier=flex",
         "output|tier=priority"
       ]
     },
@@ -12396,24 +13000,6 @@
         "input|tier=batches",
         "output",
         "output|tier=batches"
-      ]
-    },
-    {
-      "id": "litellm:bedrock/mantle/anthropic.claude-haiku-5-5",
-      "name": "bedrock/mantle/anthropic.claude-haiku-5-5",
-      "tariff": "token",
-      "state": "suspect_missing",
-      "meters": [
-        "input|>100000",
-        "output|>100000",
-        "cache_write|>100000",
-        "cache_write|>100000|age=1hr",
-        "cache_read|>100000",
-        "cache_write",
-        "cache_write|age=1hr",
-        "cache_read",
-        "input",
-        "output"
       ]
     },
     {
@@ -12495,19 +13081,6 @@
       ]
     },
     {
-      "id": "litellm:bedrock/mantle/anthropic.claude-sonnet-5-5",
-      "name": "bedrock/mantle/anthropic.claude-sonnet-5-5",
-      "tariff": "token",
-      "state": "suspect_missing",
-      "meters": [
-        "cache_write",
-        "cache_write|age=1hr",
-        "cache_read",
-        "input",
-        "output"
-      ]
-    },
-    {
       "id": "litellm:bedrock/me-central-1/amazon.nova-lite-v1:0",
       "name": "bedrock/me-central-1/amazon.nova-lite-v1:0",
       "tariff": "token",
@@ -12558,10 +13131,13 @@
         "cache_write",
         "cache_read",
         "cache_read|tier=flex",
+        "cache_read|tier=priority",
         "input",
         "input|tier=flex",
+        "input|tier=priority",
         "output",
-        "output|tier=flex"
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -12572,8 +13148,10 @@
       "meters": [
         "input",
         "input|tier=flex",
+        "input|tier=priority",
         "output",
-        "output|tier=flex"
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -12863,8 +13441,10 @@
       "state": "active",
       "meters": [
         "input",
+        "input|tier=flex",
         "input|tier=priority",
         "output",
+        "output|tier=flex",
         "output|tier=priority"
       ]
     },
@@ -12876,8 +13456,10 @@
       "meters": [
         "input",
         "input|tier=flex",
+        "input|tier=priority",
         "output",
-        "output|tier=flex"
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -13030,8 +13612,10 @@
       "meters": [
         "input",
         "input|tier=flex",
+        "input|tier=priority",
         "output",
-        "output|tier=flex"
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -13055,8 +13639,10 @@
       "state": "active",
       "meters": [
         "input",
+        "input|tier=flex",
         "input|tier=priority",
         "output",
+        "output|tier=flex",
         "output|tier=priority"
       ]
     },
@@ -13124,10 +13710,13 @@
       "meters": [
         "cache_write",
         "cache_read",
+        "cache_read|tier=flex",
         "cache_read|tier=priority",
         "input",
+        "input|tier=flex",
         "input|tier=priority",
         "output",
+        "output|tier=flex",
         "output|tier=priority"
       ]
     },
@@ -13309,8 +13898,10 @@
       "meters": [
         "input",
         "input|tier=flex",
+        "input|tier=priority",
         "output",
-        "output|tier=flex"
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -13369,10 +13960,13 @@
       "meters": [
         "cache_write",
         "cache_read",
+        "cache_read|tier=flex",
         "cache_read|tier=priority",
         "input",
+        "input|tier=flex",
         "input|tier=priority",
         "output",
+        "output|tier=flex",
         "output|tier=priority"
       ]
     },
@@ -13474,8 +14068,10 @@
       "meters": [
         "input",
         "input|tier=flex",
+        "input|tier=priority",
         "output",
-        "output|tier=flex"
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -13502,8 +14098,10 @@
       "meters": [
         "input",
         "input|tier=flex",
+        "input|tier=priority",
         "output",
-        "output|tier=flex"
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -13512,6 +14110,7 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "cache_read",
         "input",
         "output"
@@ -13853,6 +14452,7 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "cache_read",
         "input",
         "input|tier=batches",
@@ -13866,6 +14466,7 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "cache_read",
         "input",
         "input|tier=batches",
@@ -13879,6 +14480,7 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "cache_read",
         "cache_read|tier=flex",
         "cache_read|tier=priority",
@@ -14218,10 +14820,13 @@
       "meters": [
         "cache_write",
         "cache_read",
+        "cache_read|tier=flex",
         "cache_read|tier=priority",
         "input",
+        "input|tier=flex",
         "input|tier=priority",
         "output",
+        "output|tier=flex",
         "output|tier=priority"
       ]
     },
@@ -14231,6 +14836,7 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "input",
         "output"
       ]
@@ -14241,6 +14847,7 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "input",
         "input|tier=flex",
         "input|tier=priority",
@@ -14255,9 +14862,12 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "input",
+        "input|tier=flex",
         "input|tier=priority",
         "output",
+        "output|tier=flex",
         "output|tier=priority"
       ]
     },
@@ -14305,6 +14915,7 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "input",
         "output"
       ]
@@ -14315,6 +14926,7 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "input",
         "input|tier=flex",
         "input|tier=priority",
@@ -14331,10 +14943,13 @@
       "meters": [
         "cache_write",
         "cache_read",
+        "cache_read|tier=flex",
         "cache_read|tier=priority",
         "input",
+        "input|tier=flex",
         "input|tier=priority",
         "output",
+        "output|tier=flex",
         "output|tier=priority"
       ]
     },
@@ -14496,8 +15111,10 @@
       "meters": [
         "input",
         "input|tier=flex",
+        "input|tier=priority",
         "output",
-        "output|tier=flex"
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -14524,8 +15141,10 @@
       "meters": [
         "input",
         "input|tier=flex",
+        "input|tier=priority",
         "output",
-        "output|tier=flex"
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -22766,10 +23385,14 @@
       "state": "active",
       "meters": [
         "cache_write",
+        "cache_write|tier=priority",
         "cache_read",
+        "cache_read|tier=priority",
         "input",
+        "input|tier=priority",
         "op_dbu_in",
         "output",
+        "output|tier=priority",
         "op_dbu_out"
       ]
     },
@@ -23097,8 +23720,8 @@
       ]
     },
     {
-      "id": "litellm:databricks/databricks-gemini-nano-banana-2-1",
-      "name": "databricks/databricks-gemini-nano-banana-2-1",
+      "id": "litellm:databricks/databricks-gemma-3-12b",
+      "name": "databricks/databricks-gemma-3-12b",
       "tariff": "token",
       "state": "active",
       "meters": [
@@ -23106,28 +23729,11 @@
         "cache_write|tier=priority",
         "cache_read",
         "cache_read|tier=priority",
-        "image_in_tok",
         "input",
         "input|tier=priority",
         "op_dbu_in",
-        "image_out_tok",
-        "image_out_tok|tier=priority",
         "output",
         "output|tier=priority",
-        "op_dbu_out"
-      ]
-    },
-    {
-      "id": "litellm:databricks/databricks-gemma-3-12b",
-      "name": "databricks/databricks-gemma-3-12b",
-      "tariff": "token",
-      "state": "active",
-      "meters": [
-        "cache_write",
-        "cache_read",
-        "input",
-        "op_dbu_in",
-        "output",
         "op_dbu_out"
       ]
     },
@@ -23464,10 +24070,14 @@
       "state": "active",
       "meters": [
         "cache_write",
+        "cache_write|tier=priority",
         "cache_read",
+        "cache_read|tier=priority",
         "input",
+        "input|tier=priority",
         "op_dbu_in",
         "output",
+        "output|tier=priority",
         "op_dbu_out"
       ]
     },
@@ -23478,10 +24088,14 @@
       "state": "active",
       "meters": [
         "cache_write",
+        "cache_write|tier=priority",
         "cache_read",
+        "cache_read|tier=priority",
         "input",
+        "input|tier=priority",
         "op_dbu_in",
         "output",
+        "output|tier=priority",
         "op_dbu_out"
       ]
     },
@@ -23506,10 +24120,14 @@
       "state": "active",
       "meters": [
         "cache_write",
+        "cache_write|>200000",
         "cache_read",
+        "cache_read|>200000",
         "input",
+        "input|>200000",
         "op_dbu_in",
         "output",
+        "output|>200000",
         "op_dbu_out"
       ]
     },
@@ -23566,6 +24184,24 @@
       "state": "active",
       "meters": [
         "cache_write",
+        "cache_write|tier=priority",
+        "cache_read",
+        "cache_read|tier=priority",
+        "input",
+        "input|tier=priority",
+        "op_dbu_in",
+        "output",
+        "output|tier=priority",
+        "op_dbu_out"
+      ]
+    },
+    {
+      "id": "litellm:databricks/databricks-kimi-k3-1-pro-fast",
+      "name": "databricks/databricks-kimi-k3-1-pro-fast",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
         "cache_read",
         "input",
         "op_dbu_in",
@@ -23580,10 +24216,14 @@
       "state": "active",
       "meters": [
         "cache_write",
+        "cache_write|tier=priority",
         "cache_read",
+        "cache_read|tier=priority",
         "input",
+        "input|tier=priority",
         "op_dbu_in",
         "output",
+        "output|tier=priority",
         "op_dbu_out"
       ]
     },
@@ -23594,10 +24234,14 @@
       "state": "active",
       "meters": [
         "cache_write",
+        "cache_write|tier=priority",
         "cache_read",
+        "cache_read|tier=priority",
         "input",
+        "input|tier=priority",
         "op_dbu_in",
         "output",
+        "output|tier=priority",
         "op_dbu_out"
       ]
     },
@@ -23608,10 +24252,14 @@
       "state": "active",
       "meters": [
         "cache_write",
+        "cache_write|tier=priority",
         "cache_read",
+        "cache_read|tier=priority",
         "input",
+        "input|tier=priority",
         "op_dbu_in",
         "output",
+        "output|tier=priority",
         "op_dbu_out"
       ]
     },
@@ -23622,10 +24270,14 @@
       "state": "active",
       "meters": [
         "cache_write",
+        "cache_write|tier=priority",
         "cache_read",
+        "cache_read|tier=priority",
         "input",
+        "input|tier=priority",
         "op_dbu_in",
         "output",
+        "output|tier=priority",
         "op_dbu_out"
       ]
     },
@@ -23699,6 +24351,24 @@
       ]
     },
     {
+      "id": "litellm:databricks/system.ai.gemini-4-neon",
+      "name": "databricks/system.ai.gemini-4-neon",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "cache_write|tier=priority",
+        "cache_read",
+        "cache_read|tier=priority",
+        "input",
+        "input|tier=priority",
+        "op_dbu_in",
+        "output",
+        "output|tier=priority",
+        "op_dbu_out"
+      ]
+    },
+    {
       "id": "litellm:databricks/system.ai.gpt-6-2-astra",
       "name": "databricks/system.ai.gpt-6-2-astra",
       "tariff": "token",
@@ -23720,6 +24390,24 @@
         "output",
         "output|>272000",
         "output|>272000|tier=priority",
+        "output|tier=priority",
+        "op_dbu_out"
+      ]
+    },
+    {
+      "id": "litellm:databricks/system.ai.kimi-k3",
+      "name": "databricks/system.ai.kimi-k3",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "cache_write|tier=priority",
+        "cache_read",
+        "cache_read|tier=priority",
+        "input",
+        "input|tier=priority",
+        "op_dbu_in",
+        "output",
         "output|tier=priority",
         "op_dbu_out"
       ]
@@ -25338,7 +26026,11 @@
       "state": "active",
       "meters": [
         "input",
-        "output"
+        "input|tier=flex",
+        "input|tier=priority",
+        "output",
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -26517,9 +27209,16 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "cache_read",
+        "cache_read|tier=flex",
+        "cache_read|tier=priority",
         "input",
-        "output"
+        "input|tier=flex",
+        "input|tier=priority",
+        "output",
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -26528,6 +27227,7 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "cache_read",
         "input",
         "image_in_tok",
@@ -26541,6 +27241,7 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "cache_read",
         "input",
         "output"
@@ -26552,6 +27253,7 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "cache_read",
         "input",
         "output"
@@ -26563,12 +27265,16 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "cache_read",
         "cache_read|tier=flex",
+        "cache_read|tier=priority",
         "input",
         "input|tier=flex",
+        "input|tier=priority",
         "output",
-        "output|tier=flex"
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -26903,8 +27609,10 @@
       "meters": [
         "input",
         "input|tier=flex",
+        "input|tier=priority",
         "output",
-        "output|tier=flex"
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -27875,6 +28583,17 @@
       ]
     },
     {
+      "id": "litellm:fireworks_ai/accounts/fireworks/models/glm-5p3-spot",
+      "name": "fireworks_ai/accounts/fireworks/models/glm-5p3-spot",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
       "id": "litellm:fireworks_ai/accounts/fireworks/models/gpt-oss-120b",
       "name": "fireworks_ai/accounts/fireworks/models/gpt-oss-120b",
       "tariff": "token",
@@ -27930,8 +28649,50 @@
       ]
     },
     {
+      "id": "litellm:fireworks_ai/accounts/fireworks/models/hy4-flash",
+      "name": "fireworks_ai/accounts/fireworks/models/hy4-flash",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "cache_read|tier=priority",
+        "input",
+        "input|tier=priority",
+        "output",
+        "output|tier=priority"
+      ]
+    },
+    {
       "id": "litellm:fireworks_ai/accounts/fireworks/models/inkling",
       "name": "fireworks_ai/accounts/fireworks/models/inkling",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "cache_read|tier=priority",
+        "input",
+        "input|tier=priority",
+        "output",
+        "output|tier=priority"
+      ]
+    },
+    {
+      "id": "litellm:fireworks_ai/accounts/fireworks/models/inkling-2-mini",
+      "name": "fireworks_ai/accounts/fireworks/models/inkling-2-mini",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "cache_read|tier=priority",
+        "input",
+        "input|tier=priority",
+        "output",
+        "output|tier=priority"
+      ]
+    },
+    {
+      "id": "litellm:fireworks_ai/accounts/fireworks/models/inkling-2-small",
+      "name": "fireworks_ai/accounts/fireworks/models/inkling-2-small",
       "tariff": "token",
       "state": "active",
       "meters": [
@@ -29582,6 +30343,20 @@
       ]
     },
     {
+      "id": "litellm:fireworks_ai/accounts/fireworks/models/qwen4-max",
+      "name": "fireworks_ai/accounts/fireworks/models/qwen4-max",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "cache_read|tier=priority",
+        "input",
+        "input|tier=priority",
+        "output",
+        "output|tier=priority"
+      ]
+    },
+    {
       "id": "litellm:fireworks_ai/accounts/fireworks/models/qwq-32b",
       "name": "fireworks_ai/accounts/fireworks/models/qwq-32b",
       "tariff": "token",
@@ -29803,6 +30578,20 @@
       ]
     },
     {
+      "id": "litellm:fireworks_ai/accounts/fireworks/routers/deepseek-v4p1-flash-1017-us",
+      "name": "fireworks_ai/accounts/fireworks/routers/deepseek-v4p1-flash-1017-us",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "cache_read|tier=priority",
+        "input",
+        "input|tier=priority",
+        "output",
+        "output|tier=priority"
+      ]
+    },
+    {
       "id": "litellm:fireworks_ai/accounts/fireworks/routers/deepseek-v4p1-flash-spot",
       "name": "fireworks_ai/accounts/fireworks/routers/deepseek-v4p1-flash-spot",
       "tariff": "token",
@@ -29872,6 +30661,17 @@
       ]
     },
     {
+      "id": "litellm:fireworks_ai/accounts/fireworks/routers/glm-5p3-flash-flex",
+      "name": "fireworks_ai/accounts/fireworks/routers/glm-5p3-flash-flex",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
       "id": "litellm:fireworks_ai/accounts/fireworks/routers/glm-5p3-flash-us",
       "name": "fireworks_ai/accounts/fireworks/routers/glm-5p3-flash-us",
       "tariff": "token",
@@ -29883,6 +30683,17 @@
         "input|tier=priority",
         "output",
         "output|tier=priority"
+      ]
+    },
+    {
+      "id": "litellm:fireworks_ai/accounts/fireworks/routers/glm-5p3-flex",
+      "name": "fireworks_ai/accounts/fireworks/routers/glm-5p3-flex",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
       ]
     },
     {
@@ -30007,6 +30818,31 @@
     {
       "id": "litellm:fireworks_ai/accounts/fireworks/routers/kimi-k3-us",
       "name": "fireworks_ai/accounts/fireworks/routers/kimi-k3-us",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "cache_read|tier=priority",
+        "input",
+        "input|tier=priority",
+        "output",
+        "output|tier=priority"
+      ]
+    },
+    {
+      "id": "litellm:fireworks_ai/accounts/fireworks/routers/kimi-k3p1-pro-ultrafast",
+      "name": "fireworks_ai/accounts/fireworks/routers/kimi-k3p1-pro-ultrafast",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:fireworks_ai/accounts/fireworks/routers/kimi-k3p1-pro-us",
+      "name": "fireworks_ai/accounts/fireworks/routers/kimi-k3p1-pro-us",
       "tariff": "token",
       "state": "active",
       "meters": [
@@ -32352,18 +33188,34 @@
       ]
     },
     {
+      "id": "litellm:global.amazon.ergo-1.0",
+      "name": "global.amazon.ergo-1.0",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
       "id": "litellm:global.amazon.nova-2-lite-v1:0",
       "name": "global.amazon.nova-2-lite-v1:0",
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "cache_read",
+        "cache_read|tier=flex",
         "cache_read|tier=priority",
         "input",
         "input|tier=batches",
+        "input|tier=flex",
         "input|tier=priority",
         "output",
         "output|tier=batches",
+        "output|tier=flex",
         "output|tier=priority"
       ]
     },
@@ -32765,6 +33617,22 @@
       ]
     },
     {
+      "id": "litellm:global.openai.gpt-6-cyber",
+      "name": "global.openai.gpt-6-cyber",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "cache_write|>272000",
+        "cache_read",
+        "cache_read|>272000",
+        "input",
+        "input|>272000",
+        "output",
+        "output|>272000"
+      ]
+    },
+    {
       "id": "litellm:global.openai.gpt-6-luna",
       "name": "global.openai.gpt-6-luna",
       "tariff": "token",
@@ -32863,6 +33731,38 @@
     {
       "id": "litellm:global.openai.gpt-daybreak-blue-5.6-sol",
       "name": "global.openai.gpt-daybreak-blue-5.6-sol",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "input",
+        "input|>272000",
+        "cache_write",
+        "cache_write|>272000",
+        "cache_read",
+        "cache_read|>272000",
+        "output",
+        "output|>272000"
+      ]
+    },
+    {
+      "id": "litellm:global.openai.gpt-daybreak-blue-6-luna",
+      "name": "global.openai.gpt-daybreak-blue-6-luna",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "input",
+        "input|>272000",
+        "cache_write",
+        "cache_write|>272000",
+        "cache_read",
+        "cache_read|>272000",
+        "output",
+        "output|>272000"
+      ]
+    },
+    {
+      "id": "litellm:global.openai.gpt-daybreak-blue-6-sol",
+      "name": "global.openai.gpt-daybreak-blue-6-sol",
       "tariff": "token",
       "state": "active",
       "meters": [
@@ -34085,6 +34985,17 @@
     {
       "id": "litellm:gmi/tencent/hy4",
       "name": "gmi/tencent/hy4",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:gmi/tencent/hy4-flash",
+      "name": "gmi/tencent/hy4-flash",
       "tariff": "token",
       "state": "active",
       "meters": [
@@ -35383,6 +36294,7 @@
       "state": "active",
       "meters": [
         "cache_write",
+        "cache_write|>272000",
         "cache_read",
         "cache_read|>272000",
         "input",
@@ -35917,6 +36829,50 @@
       ]
     },
     {
+      "id": "litellm:huawei_maas/deepseek-v4.1-flash",
+      "name": "huawei_maas/deepseek-v4.1-flash",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:huawei_maas/deepseek-v4.1-flash-1017",
+      "name": "huawei_maas/deepseek-v4.1-flash-1017",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:huawei_maas/glm-5.2",
+      "name": "huawei_maas/glm-5.2",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:huawei_maas/glm-5.3",
+      "name": "huawei_maas/glm-5.3",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
       "id": "litellm:hyperbolic/NousResearch/Hermes-3-Llama-3.1-70B",
       "name": "hyperbolic/NousResearch/Hermes-3-Llama-3.1-70B",
       "tariff": "token",
@@ -36167,6 +37123,17 @@
     {
       "id": "litellm:inferenceapis/MiniMaxAI/MiniMax-M3",
       "name": "inferenceapis/MiniMaxAI/MiniMax-M3",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:inferenceapis/MiniMaxAI/MiniMax-M3.1-Flash",
+      "name": "inferenceapis/MiniMaxAI/MiniMax-M3.1-Flash",
       "tariff": "token",
       "state": "active",
       "meters": [
@@ -36464,8 +37431,40 @@
       ]
     },
     {
+      "id": "litellm:inferenceapis/moonshotai/Kimi-K2.6",
+      "name": "inferenceapis/moonshotai/Kimi-K2.6",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "input",
+        "output"
+      ]
+    },
+    {
       "id": "litellm:inferenceapis/moonshotai/Kimi-K2.7-Code",
       "name": "inferenceapis/moonshotai/Kimi-K2.7-Code",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:inferenceapis/moonshotai/Kimi-K3.1-Pro",
+      "name": "inferenceapis/moonshotai/Kimi-K3.1-Pro",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:inferenceapis/nvidia/NVIDIA-Nemotron-3.5-Super-VL",
+      "name": "inferenceapis/nvidia/NVIDIA-Nemotron-3.5-Super-VL",
       "tariff": "token",
       "state": "active",
       "meters": [
@@ -36673,6 +37672,7 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "cache_read",
         "cache_read|tier=flex",
         "cache_read|tier=priority",
@@ -38237,6 +39237,149 @@
       ]
     },
     {
+      "id": "litellm:lyceum/deepseek/deepseek-v4-flash-0731",
+      "name": "lyceum/deepseek/deepseek-v4-flash-0731",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:lyceum/deepseek/deepseek-v4.1-flash",
+      "name": "lyceum/deepseek/deepseek-v4.1-flash",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:lyceum/deepseek/deepseek-v4.1-flash-1017",
+      "name": "lyceum/deepseek/deepseek-v4.1-flash-1017",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:lyceum/minimax/minimax-m3.1-flash",
+      "name": "lyceum/minimax/minimax-m3.1-flash",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:lyceum/moonshotai/kimi-k2.7-code",
+      "name": "lyceum/moonshotai/kimi-k2.7-code",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:lyceum/moonshotai/kimi-k3.1-pro",
+      "name": "lyceum/moonshotai/kimi-k3.1-pro",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:lyceum/qwen/qwen3.8-2.4t-a95b",
+      "name": "lyceum/qwen/qwen3.8-2.4t-a95b",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:lyceum/qwen/qwen3.8-27b",
+      "name": "lyceum/qwen/qwen3.8-27b",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:lyceum/qwen/qwen3.8-27b-instant",
+      "name": "lyceum/qwen/qwen3.8-27b-instant",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:lyceum/z-ai/glm-5.3",
+      "name": "lyceum/z-ai/glm-5.3",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:lyceum/z-ai/glm-5.3-flash",
+      "name": "lyceum/z-ai/glm-5.3-flash",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:lyceum/z-ai/glm-5.3-flash-instant",
+      "name": "lyceum/z-ai/glm-5.3-flash-instant",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:lyceum/z-ai/glm-5.3-instant",
+      "name": "lyceum/z-ai/glm-5.3-instant",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
       "id": "litellm:medlm-large",
       "name": "medlm-large",
       "tariff": "character",
@@ -38908,6 +40051,17 @@
       ]
     },
     {
+      "id": "litellm:mistral/glm-5-latest",
+      "name": "mistral/glm-5-latest",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
       "id": "litellm:mistral/labs-leanstral-1-5",
       "name": "mistral/labs-leanstral-1-5",
       "tariff": "token",
@@ -39368,6 +40522,17 @@
       ]
     },
     {
+      "id": "litellm:mistral/zai-glm-5-4",
+      "name": "mistral/zai-glm-5-4",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
       "id": "litellm:mistral/zai-glm-latest",
       "name": "mistral/zai-glm-latest",
       "tariff": "token",
@@ -39386,9 +40551,11 @@
       "meters": [
         "input",
         "input|tier=batches",
+        "input|tier=flex",
         "input|tier=priority",
         "output",
         "output|tier=batches",
+        "output|tier=flex",
         "output|tier=priority"
       ]
     },
@@ -40051,6 +41218,17 @@
       ]
     },
     {
+      "id": "litellm:nebius/deepseek-ai/DeepSeek-V4.1-Flash-1017-fast",
+      "name": "nebius/deepseek-ai/DeepSeek-V4.1-Flash-1017-fast",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "input",
+        "cache_read",
+        "output"
+      ]
+    },
+    {
       "id": "litellm:nebius/google/gemma-3-27b-it",
       "name": "nebius/google/gemma-3-27b-it",
       "tariff": "token",
@@ -40367,6 +41545,17 @@
         "input",
         "output",
         "cache_read"
+      ]
+    },
+    {
+      "id": "litellm:nebius/zai-org/GLM-5.4",
+      "name": "nebius/zai-org/GLM-5.4",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
       ]
     },
     {
@@ -43651,6 +44840,861 @@
       ]
     },
     {
+      "id": "litellm:perplexity_orchestrator/anthropic/claude-fable-5",
+      "name": "perplexity_orchestrator/anthropic/claude-fable-5",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "cache_write|age=1hr",
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:perplexity_orchestrator/anthropic/claude-fable-5-1",
+      "name": "perplexity_orchestrator/anthropic/claude-fable-5-1",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "cache_write|age=1hr",
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:perplexity_orchestrator/anthropic/claude-fable-5-2",
+      "name": "perplexity_orchestrator/anthropic/claude-fable-5-2",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "cache_write|age=1hr",
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:perplexity_orchestrator/anthropic/claude-haiku-4-5",
+      "name": "perplexity_orchestrator/anthropic/claude-haiku-4-5",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "cache_write|age=1hr",
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:perplexity_orchestrator/anthropic/claude-haiku-5-5",
+      "name": "perplexity_orchestrator/anthropic/claude-haiku-5-5",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "cache_write|>100000",
+        "cache_write|age=1hr",
+        "cache_write|>100000|age=1hr",
+        "cache_read",
+        "cache_read|>100000",
+        "input",
+        "input|>100000",
+        "output",
+        "output|>100000"
+      ]
+    },
+    {
+      "id": "litellm:perplexity_orchestrator/anthropic/claude-opus-4-5",
+      "name": "perplexity_orchestrator/anthropic/claude-opus-4-5",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "cache_write|age=1hr",
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:perplexity_orchestrator/anthropic/claude-opus-4-6",
+      "name": "perplexity_orchestrator/anthropic/claude-opus-4-6",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "cache_write|age=1hr",
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:perplexity_orchestrator/anthropic/claude-opus-4-7",
+      "name": "perplexity_orchestrator/anthropic/claude-opus-4-7",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "cache_write|age=1hr",
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:perplexity_orchestrator/anthropic/claude-opus-4-8",
+      "name": "perplexity_orchestrator/anthropic/claude-opus-4-8",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "cache_write|age=1hr",
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:perplexity_orchestrator/anthropic/claude-opus-5",
+      "name": "perplexity_orchestrator/anthropic/claude-opus-5",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "cache_write|age=1hr",
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:perplexity_orchestrator/anthropic/claude-opus-5-5",
+      "name": "perplexity_orchestrator/anthropic/claude-opus-5-5",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "cache_write|age=1hr",
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:perplexity_orchestrator/anthropic/claude-sonnet-4-5",
+      "name": "perplexity_orchestrator/anthropic/claude-sonnet-4-5",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "cache_write|age=1hr",
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:perplexity_orchestrator/anthropic/claude-sonnet-4-6",
+      "name": "perplexity_orchestrator/anthropic/claude-sonnet-4-6",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "cache_write|age=1hr",
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:perplexity_orchestrator/anthropic/claude-sonnet-5",
+      "name": "perplexity_orchestrator/anthropic/claude-sonnet-5",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "cache_write|age=1hr",
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:perplexity_orchestrator/anthropic/claude-sonnet-5-5",
+      "name": "perplexity_orchestrator/anthropic/claude-sonnet-5-5",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "cache_write|age=1hr",
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:perplexity_orchestrator/google/gemini-3.5-flash",
+      "name": "perplexity_orchestrator/google/gemini-3.5-flash",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:perplexity_orchestrator/google/gemini-3.5-flash-lite",
+      "name": "perplexity_orchestrator/google/gemini-3.5-flash-lite",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:perplexity_orchestrator/google/gemini-3.6-flash",
+      "name": "perplexity_orchestrator/google/gemini-3.6-flash",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:perplexity_orchestrator/google/gemini-3.7-flash",
+      "name": "perplexity_orchestrator/google/gemini-3.7-flash",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:perplexity_orchestrator/google/gemini-3.8-flash",
+      "name": "perplexity_orchestrator/google/gemini-3.8-flash",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:perplexity_orchestrator/google/gemini-4-hydrogen",
+      "name": "perplexity_orchestrator/google/gemini-4-hydrogen",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:perplexity_orchestrator/google/gemini-4-neon",
+      "name": "perplexity_orchestrator/google/gemini-4-neon",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:perplexity_orchestrator/openai/gpt-5",
+      "name": "perplexity_orchestrator/openai/gpt-5",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "cache_read|tier=flex",
+        "cache_read|tier=priority",
+        "input",
+        "input|tier=flex",
+        "input|tier=priority",
+        "output",
+        "output|tier=flex",
+        "output|tier=priority"
+      ]
+    },
+    {
+      "id": "litellm:perplexity_orchestrator/openai/gpt-5-mini",
+      "name": "perplexity_orchestrator/openai/gpt-5-mini",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "cache_read|tier=flex",
+        "cache_read|tier=priority",
+        "input",
+        "input|tier=flex",
+        "input|tier=priority",
+        "output",
+        "output|tier=flex",
+        "output|tier=priority"
+      ]
+    },
+    {
+      "id": "litellm:perplexity_orchestrator/openai/gpt-5-nano",
+      "name": "perplexity_orchestrator/openai/gpt-5-nano",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "cache_read|tier=flex",
+        "cache_read|tier=priority",
+        "input",
+        "input|tier=flex",
+        "input|tier=priority",
+        "output",
+        "output|tier=flex",
+        "output|tier=priority"
+      ]
+    },
+    {
+      "id": "litellm:perplexity_orchestrator/openai/gpt-5.1",
+      "name": "perplexity_orchestrator/openai/gpt-5.1",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "cache_read|tier=flex",
+        "cache_read|tier=priority",
+        "input",
+        "input|tier=flex",
+        "input|tier=priority",
+        "output",
+        "output|tier=flex",
+        "output|tier=priority"
+      ]
+    },
+    {
+      "id": "litellm:perplexity_orchestrator/openai/gpt-5.2",
+      "name": "perplexity_orchestrator/openai/gpt-5.2",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "cache_read|tier=flex",
+        "cache_read|tier=priority",
+        "input",
+        "input|tier=flex",
+        "input|tier=priority",
+        "output",
+        "output|tier=flex",
+        "output|tier=priority"
+      ]
+    },
+    {
+      "id": "litellm:perplexity_orchestrator/openai/gpt-5.3-codex",
+      "name": "perplexity_orchestrator/openai/gpt-5.3-codex",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "cache_read|tier=flex",
+        "cache_read|tier=priority",
+        "input",
+        "input|tier=flex",
+        "input|tier=priority",
+        "output",
+        "output|tier=flex",
+        "output|tier=priority"
+      ]
+    },
+    {
+      "id": "litellm:perplexity_orchestrator/openai/gpt-5.4",
+      "name": "perplexity_orchestrator/openai/gpt-5.4",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "cache_read|>272000",
+        "cache_read|>272000|tier=flex",
+        "cache_read|>272000|tier=priority",
+        "cache_read|tier=flex",
+        "cache_read|tier=priority",
+        "input",
+        "input|>272000",
+        "input|>272000|tier=flex",
+        "input|>272000|tier=priority",
+        "input|tier=flex",
+        "input|tier=priority",
+        "output",
+        "output|>272000",
+        "output|>272000|tier=flex",
+        "output|>272000|tier=priority",
+        "output|tier=flex",
+        "output|tier=priority"
+      ]
+    },
+    {
+      "id": "litellm:perplexity_orchestrator/openai/gpt-5.4-mini",
+      "name": "perplexity_orchestrator/openai/gpt-5.4-mini",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "cache_read|tier=flex",
+        "cache_read|tier=priority",
+        "input",
+        "input|tier=flex",
+        "input|tier=priority",
+        "output",
+        "output|tier=flex",
+        "output|tier=priority"
+      ]
+    },
+    {
+      "id": "litellm:perplexity_orchestrator/openai/gpt-5.4-nano",
+      "name": "perplexity_orchestrator/openai/gpt-5.4-nano",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "cache_read|tier=flex",
+        "cache_read|tier=priority",
+        "input",
+        "input|tier=flex",
+        "input|tier=priority",
+        "output",
+        "output|tier=flex",
+        "output|tier=priority"
+      ]
+    },
+    {
+      "id": "litellm:perplexity_orchestrator/openai/gpt-5.5",
+      "name": "perplexity_orchestrator/openai/gpt-5.5",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "cache_read|>272000",
+        "cache_read|>272000|tier=flex",
+        "cache_read|>272000|tier=priority",
+        "cache_read|tier=flex",
+        "cache_read|tier=priority",
+        "input",
+        "input|>272000",
+        "input|>272000|tier=flex",
+        "input|>272000|tier=priority",
+        "input|tier=flex",
+        "input|tier=priority",
+        "output",
+        "output|>272000",
+        "output|>272000|tier=flex",
+        "output|>272000|tier=priority",
+        "output|tier=flex",
+        "output|tier=priority"
+      ]
+    },
+    {
+      "id": "litellm:perplexity_orchestrator/openai/gpt-5.6-luna",
+      "name": "perplexity_orchestrator/openai/gpt-5.6-luna",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "cache_write|>272000",
+        "cache_write|>272000|tier=flex",
+        "cache_write|>272000|tier=priority",
+        "cache_write|tier=flex",
+        "cache_write|tier=priority",
+        "cache_read",
+        "cache_read|>272000",
+        "cache_read|>272000|tier=flex",
+        "cache_read|>272000|tier=priority",
+        "cache_read|tier=flex",
+        "cache_read|tier=priority",
+        "input",
+        "input|>272000",
+        "input|>272000|tier=flex",
+        "input|>272000|tier=priority",
+        "input|tier=flex",
+        "input|tier=priority",
+        "output",
+        "output|>272000",
+        "output|>272000|tier=flex",
+        "output|>272000|tier=priority",
+        "output|tier=flex",
+        "output|tier=priority"
+      ]
+    },
+    {
+      "id": "litellm:perplexity_orchestrator/openai/gpt-5.6-sol",
+      "name": "perplexity_orchestrator/openai/gpt-5.6-sol",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "cache_write|>272000",
+        "cache_write|>272000|tier=flex",
+        "cache_write|>272000|tier=priority",
+        "cache_write|tier=flex",
+        "cache_write|tier=priority",
+        "cache_read",
+        "cache_read|>272000",
+        "cache_read|>272000|tier=flex",
+        "cache_read|>272000|tier=priority",
+        "cache_read|tier=flex",
+        "cache_read|tier=priority",
+        "input",
+        "input|>272000",
+        "input|>272000|tier=flex",
+        "input|>272000|tier=priority",
+        "input|tier=flex",
+        "input|tier=priority",
+        "output",
+        "output|>272000",
+        "output|>272000|tier=flex",
+        "output|>272000|tier=priority",
+        "output|tier=flex",
+        "output|tier=priority"
+      ]
+    },
+    {
+      "id": "litellm:perplexity_orchestrator/openai/gpt-5.6-terra",
+      "name": "perplexity_orchestrator/openai/gpt-5.6-terra",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "cache_write|>272000",
+        "cache_write|>272000|tier=flex",
+        "cache_write|>272000|tier=priority",
+        "cache_write|tier=flex",
+        "cache_write|tier=priority",
+        "cache_read",
+        "cache_read|>272000",
+        "cache_read|>272000|tier=flex",
+        "cache_read|>272000|tier=priority",
+        "cache_read|tier=flex",
+        "cache_read|tier=priority",
+        "input",
+        "input|>272000",
+        "input|>272000|tier=flex",
+        "input|>272000|tier=priority",
+        "input|tier=flex",
+        "input|tier=priority",
+        "output",
+        "output|>272000",
+        "output|>272000|tier=flex",
+        "output|>272000|tier=priority",
+        "output|tier=flex",
+        "output|tier=priority"
+      ]
+    },
+    {
+      "id": "litellm:perplexity_orchestrator/openai/gpt-6-astra",
+      "name": "perplexity_orchestrator/openai/gpt-6-astra",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "cache_write|>272000",
+        "cache_write|>272000|tier=flex",
+        "cache_write|>272000|tier=priority",
+        "cache_write|tier=flex",
+        "cache_write|tier=priority",
+        "cache_read",
+        "cache_read|>272000",
+        "cache_read|>272000|tier=flex",
+        "cache_read|>272000|tier=priority",
+        "cache_read|tier=flex",
+        "cache_read|tier=priority",
+        "input",
+        "input|>272000",
+        "input|>272000|tier=flex",
+        "input|>272000|tier=priority",
+        "input|tier=flex",
+        "input|tier=priority",
+        "output",
+        "output|>272000",
+        "output|>272000|tier=flex",
+        "output|>272000|tier=priority",
+        "output|tier=flex",
+        "output|tier=priority"
+      ]
+    },
+    {
+      "id": "litellm:perplexity_orchestrator/openai/gpt-6-luna",
+      "name": "perplexity_orchestrator/openai/gpt-6-luna",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "cache_write|>272000",
+        "cache_write|>272000|tier=flex",
+        "cache_write|>272000|tier=priority",
+        "cache_write|tier=flex",
+        "cache_write|tier=priority",
+        "cache_read",
+        "cache_read|>272000",
+        "cache_read|>272000|tier=flex",
+        "cache_read|>272000|tier=priority",
+        "cache_read|tier=flex",
+        "cache_read|tier=priority",
+        "input",
+        "input|>272000",
+        "input|>272000|tier=flex",
+        "input|>272000|tier=priority",
+        "input|tier=flex",
+        "input|tier=priority",
+        "output",
+        "output|>272000",
+        "output|>272000|tier=flex",
+        "output|>272000|tier=priority",
+        "output|tier=flex",
+        "output|tier=priority"
+      ]
+    },
+    {
+      "id": "litellm:perplexity_orchestrator/openai/gpt-6-sol",
+      "name": "perplexity_orchestrator/openai/gpt-6-sol",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "cache_write|>272000",
+        "cache_write|>272000|tier=flex",
+        "cache_write|>272000|tier=priority",
+        "cache_write|tier=flex",
+        "cache_write|tier=priority",
+        "cache_read",
+        "cache_read|>272000",
+        "cache_read|>272000|tier=flex",
+        "cache_read|>272000|tier=priority",
+        "cache_read|tier=flex",
+        "cache_read|tier=priority",
+        "input",
+        "input|>272000",
+        "input|>272000|tier=flex",
+        "input|>272000|tier=priority",
+        "input|tier=flex",
+        "input|tier=priority",
+        "output",
+        "output|>272000",
+        "output|>272000|tier=flex",
+        "output|>272000|tier=priority",
+        "output|tier=flex",
+        "output|tier=priority"
+      ]
+    },
+    {
+      "id": "litellm:perplexity_orchestrator/openai/gpt-6.1-sol",
+      "name": "perplexity_orchestrator/openai/gpt-6.1-sol",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "cache_write|>272000",
+        "cache_write|>272000|tier=flex",
+        "cache_write|>272000|tier=priority",
+        "cache_write|tier=flex",
+        "cache_write|tier=priority",
+        "cache_read",
+        "cache_read|>272000",
+        "cache_read|>272000|tier=flex",
+        "cache_read|>272000|tier=priority",
+        "cache_read|tier=flex",
+        "cache_read|tier=priority",
+        "input",
+        "input|>272000",
+        "input|>272000|tier=flex",
+        "input|>272000|tier=priority",
+        "input|tier=flex",
+        "input|tier=priority",
+        "output",
+        "output|>272000",
+        "output|>272000|tier=flex",
+        "output|>272000|tier=priority",
+        "output|tier=flex",
+        "output|tier=priority"
+      ]
+    },
+    {
+      "id": "litellm:perplexity_orchestrator/openai/gpt-6.1-terra",
+      "name": "perplexity_orchestrator/openai/gpt-6.1-terra",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "cache_write|>272000",
+        "cache_write|>272000|tier=flex",
+        "cache_write|>272000|tier=priority",
+        "cache_write|tier=flex",
+        "cache_write|tier=priority",
+        "cache_read",
+        "cache_read|>272000",
+        "cache_read|>272000|tier=flex",
+        "cache_read|>272000|tier=priority",
+        "cache_read|tier=flex",
+        "cache_read|tier=priority",
+        "input",
+        "input|>272000",
+        "input|>272000|tier=flex",
+        "input|>272000|tier=priority",
+        "input|tier=flex",
+        "input|tier=priority",
+        "output",
+        "output|>272000",
+        "output|>272000|tier=flex",
+        "output|>272000|tier=priority",
+        "output|tier=flex",
+        "output|tier=priority"
+      ]
+    },
+    {
+      "id": "litellm:perplexity_orchestrator/openai/gpt-6.2-astra",
+      "name": "perplexity_orchestrator/openai/gpt-6.2-astra",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "cache_write|>272000",
+        "cache_write|>272000|tier=priority",
+        "cache_write|tier=priority",
+        "cache_read",
+        "cache_read|>272000",
+        "cache_read|>272000|tier=priority",
+        "cache_read|tier=priority",
+        "input",
+        "input|>272000",
+        "input|>272000|tier=priority",
+        "input|tier=priority",
+        "output",
+        "output|>272000",
+        "output|>272000|tier=priority",
+        "output|tier=priority"
+      ]
+    },
+    {
+      "id": "litellm:perplexity_orchestrator/openai/gpt-6.2-sol",
+      "name": "perplexity_orchestrator/openai/gpt-6.2-sol",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "cache_write|>272000",
+        "cache_write|>272000|tier=priority",
+        "cache_write|tier=priority",
+        "cache_read",
+        "cache_read|>272000",
+        "cache_read|>272000|tier=priority",
+        "cache_read|tier=priority",
+        "input",
+        "input|>272000",
+        "input|>272000|tier=priority",
+        "input|tier=priority",
+        "output",
+        "output|>272000",
+        "output|>272000|tier=priority",
+        "output|tier=priority"
+      ]
+    },
+    {
+      "id": "litellm:perplexity_orchestrator/perplexity/deepseek-v4-pro-0813",
+      "name": "perplexity_orchestrator/perplexity/deepseek-v4-pro-0813",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:perplexity_orchestrator/perplexity/glm-5.3",
+      "name": "perplexity_orchestrator/perplexity/glm-5.3",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:perplexity_orchestrator/perplexity/glm-5.3-flash",
+      "name": "perplexity_orchestrator/perplexity/glm-5.3-flash",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:perplexity_orchestrator/perplexity/kimi-k3",
+      "name": "perplexity_orchestrator/perplexity/kimi-k3",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:perplexity_orchestrator/xai/grok-4.5",
+      "name": "perplexity_orchestrator/xai/grok-4.5",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "cache_read|>200000",
+        "input",
+        "input|>200000",
+        "output",
+        "output|>200000"
+      ]
+    },
+    {
+      "id": "litellm:perplexity_orchestrator/xai/grok-4.6",
+      "name": "perplexity_orchestrator/xai/grok-4.6",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "cache_read|>200000",
+        "input",
+        "input|>200000",
+        "output",
+        "output|>200000"
+      ]
+    },
+    {
+      "id": "litellm:perplexity_orchestrator/xai/grok-4.7",
+      "name": "perplexity_orchestrator/xai/grok-4.7",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "cache_read|>200000",
+        "input",
+        "input|>200000",
+        "output",
+        "output|>200000"
+      ]
+    },
+    {
       "id": "litellm:pinstripes/ps/deepseek-v4-flash",
       "name": "pinstripes/ps/deepseek-v4-flash",
       "tariff": "token",
@@ -43830,8 +45874,10 @@
       "meters": [
         "input",
         "input|tier=flex",
+        "input|tier=priority",
         "output",
         "output|tier=flex",
+        "output|tier=priority",
         "input|tier=batches",
         "output|tier=batches"
       ]
@@ -43860,9 +45906,11 @@
       "meters": [
         "input",
         "input|tier=batches",
+        "input|tier=flex",
         "input|tier=priority",
         "output",
         "output|tier=batches",
+        "output|tier=flex",
         "output|tier=priority"
       ]
     },
@@ -43873,7 +45921,11 @@
       "state": "active",
       "meters": [
         "input",
-        "output"
+        "input|tier=flex",
+        "input|tier=priority",
+        "output",
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -43914,9 +45966,11 @@
       "meters": [
         "input",
         "input|tier=batches",
+        "input|tier=flex",
         "input|tier=priority",
         "output",
         "output|tier=batches",
+        "output|tier=flex",
         "output|tier=priority"
       ]
     },
@@ -45769,6 +47823,58 @@
       ]
     },
     {
+      "id": "litellm:resetdata/deepseek/deepseek-v4-flash",
+      "name": "resetdata/deepseek/deepseek-v4-flash",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:resetdata/google/gemma-4-26b-a4b-it",
+      "name": "resetdata/google/gemma-4-26b-a4b-it",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:resetdata/qwen/qwen3-coder-30b-a3b-instruct",
+      "name": "resetdata/qwen/qwen3-coder-30b-a3b-instruct",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:resetdata/qwen/qwen3.8-27b",
+      "name": "resetdata/qwen/qwen3.8-27b",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:resetdata/zai/glm-5.3",
+      "name": "resetdata/zai/glm-5.3",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
       "id": "litellm:sagemaker/meta-textgeneration-llama-2-13b",
       "name": "sagemaker/meta-textgeneration-llama-2-13b",
       "tariff": "token",
@@ -46359,6 +48465,17 @@
     {
       "id": "litellm:scx-ai/GLM-5.3",
       "name": "scx-ai/GLM-5.3",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:scx-ai/GLM-5.4",
+      "name": "scx-ai/GLM-5.4",
       "tariff": "token",
       "state": "active",
       "meters": [
@@ -47763,6 +49880,17 @@
       ]
     },
     {
+      "id": "litellm:together_ai/deepseek-ai/DeepSeek-V4.1-Flash-1017-fast",
+      "name": "together_ai/deepseek-ai/DeepSeek-V4.1-Flash-1017-fast",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
       "id": "litellm:together_ai/elorian-labs/glimpse-1.0",
       "name": "together_ai/elorian-labs/glimpse-1.0",
       "tariff": "token",
@@ -48065,6 +50193,17 @@
     {
       "id": "litellm:together_ai/ricursive-ai/Ripple-65B-Preview",
       "name": "together_ai/ricursive-ai/Ripple-65B-Preview",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:together_ai/stepfun-ai/Step-5",
+      "name": "together_ai/stepfun-ai/Step-5",
       "tariff": "token",
       "state": "active",
       "meters": [
@@ -48380,7 +50519,11 @@
       "state": "active",
       "meters": [
         "input",
-        "output"
+        "input|tier=flex",
+        "input|tier=priority",
+        "output",
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -48390,7 +50533,11 @@
       "state": "active",
       "meters": [
         "input",
-        "output"
+        "input|tier=flex",
+        "input|tier=priority",
+        "output",
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -48400,7 +50547,11 @@
       "state": "active",
       "meters": [
         "input",
-        "output"
+        "input|tier=flex",
+        "input|tier=priority",
+        "output",
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -48410,7 +50561,11 @@
       "state": "active",
       "meters": [
         "input",
-        "output"
+        "input|tier=flex",
+        "input|tier=priority",
+        "output",
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -48421,6 +50576,18 @@
       "meters": [
         "input",
         "cache_read",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:us-gov.openai.gpt-5.6-cyber",
+      "name": "us-gov.openai.gpt-5.6-cyber",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "cache_read",
+        "input",
         "output"
       ]
     },
@@ -48463,7 +50630,11 @@
       "state": "active",
       "meters": [
         "input",
-        "output"
+        "input|tier=flex",
+        "input|tier=priority",
+        "output",
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -48473,7 +50644,11 @@
       "state": "active",
       "meters": [
         "input",
-        "output"
+        "input|tier=flex",
+        "input|tier=priority",
+        "output",
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -48483,8 +50658,14 @@
       "state": "active",
       "meters": [
         "input",
+        "input|tier=flex",
+        "input|tier=priority",
         "output",
-        "cache_read"
+        "cache_read",
+        "cache_read|tier=flex",
+        "cache_read|tier=priority",
+        "output|tier=flex",
+        "output|tier=priority"
       ]
     },
     {
@@ -48507,11 +50688,24 @@
       ]
     },
     {
+      "id": "litellm:us.amazon.ergo-1.0",
+      "name": "us.amazon.ergo-1.0",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
       "id": "litellm:us.amazon.nova-2-lite-v1:0",
       "name": "us.amazon.nova-2-lite-v1:0",
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "cache_read",
         "cache_read|tier=flex",
         "cache_read|tier=priority",
@@ -48531,14 +50725,17 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "cache_read",
         "input",
         "image_in_tok",
         "audio_in_tok",
         "input|tier=batches",
+        "input|tier=flex",
         "input|tier=priority",
         "output",
         "output|tier=batches",
+        "output|tier=flex",
         "output|tier=priority"
       ]
     },
@@ -48548,6 +50745,7 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "cache_read",
         "input",
         "input|tier=batches",
@@ -48561,6 +50759,7 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "cache_read",
         "input",
         "input|tier=batches",
@@ -48574,6 +50773,7 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
         "cache_read",
         "cache_read|tier=flex",
         "cache_read|tier=priority",
@@ -49241,6 +51441,22 @@
       ]
     },
     {
+      "id": "litellm:us.openai.gpt-6-cyber",
+      "name": "us.openai.gpt-6-cyber",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "cache_write|>272000",
+        "cache_read",
+        "cache_read|>272000",
+        "input",
+        "input|>272000",
+        "output",
+        "output|>272000"
+      ]
+    },
+    {
       "id": "litellm:us.openai.gpt-6-luna",
       "name": "us.openai.gpt-6-luna",
       "tariff": "token",
@@ -49339,6 +51555,38 @@
     {
       "id": "litellm:us.openai.gpt-daybreak-blue-5.6-sol",
       "name": "us.openai.gpt-daybreak-blue-5.6-sol",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "input",
+        "input|>272000",
+        "cache_write",
+        "cache_write|>272000",
+        "cache_read",
+        "cache_read|>272000",
+        "output",
+        "output|>272000"
+      ]
+    },
+    {
+      "id": "litellm:us.openai.gpt-daybreak-blue-6-luna",
+      "name": "us.openai.gpt-daybreak-blue-6-luna",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "input",
+        "input|>272000",
+        "cache_write",
+        "cache_write|>272000",
+        "cache_read",
+        "cache_read|>272000",
+        "output",
+        "output|>272000"
+      ]
+    },
+    {
+      "id": "litellm:us.openai.gpt-daybreak-blue-6-sol",
+      "name": "us.openai.gpt-daybreak-blue-6-sol",
       "tariff": "token",
       "state": "active",
       "meters": [
@@ -51225,6 +53473,17 @@
       ]
     },
     {
+      "id": "litellm:vertex_ai/deepseek-ai/deepseek-v4.1-flash-1017-maas",
+      "name": "vertex_ai/deepseek-ai/deepseek-v4.1-flash-1017-maas",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
       "id": "litellm:vertex_ai/deepseek-ai/deepseek-v4.1-flash-maas",
       "name": "vertex_ai/deepseek-ai/deepseek-v4.1-flash-maas",
       "tariff": "token",
@@ -51241,6 +53500,8 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_read_audio",
+        "cache_read",
         "audio_in_tok",
         "audio_in_tok|tier=batches",
         "char_in",
@@ -51256,6 +53517,8 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_read_audio",
+        "cache_read",
         "audio_in_tok",
         "audio_in_tok|tier=batches",
         "char_in",
@@ -51636,6 +53899,26 @@
     {
       "id": "litellm:vertex_ai/gemini-4-neon",
       "name": "vertex_ai/gemini-4-neon",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "cache_read|tier=batches",
+        "cache_read|tier=priority",
+        "audio_in_tok",
+        "audio_in_tok|tier=batches",
+        "audio_in_tok|tier=priority",
+        "input",
+        "input|tier=batches",
+        "input|tier=priority",
+        "output",
+        "output|tier=batches",
+        "output|tier=priority"
+      ]
+    },
+    {
+      "id": "litellm:vertex_ai/gemini-4-neon-cyber-permissive",
+      "name": "vertex_ai/gemini-4-neon-cyber-permissive",
       "tariff": "token",
       "state": "active",
       "meters": [
@@ -53701,16 +55984,64 @@
       "meters": [
         "cache_read",
         "cache_read|>200000",
+        "cache_read|>200000|tier=batches",
+        "cache_read|tier=batches",
         "image_in_tok",
         "input",
         "input|>200000",
+        "input|>200000|tier=batches",
+        "input|tier=batches",
         "output",
-        "output|>200000"
+        "output|>200000",
+        "output|>200000|tier=batches",
+        "output|tier=batches"
+      ]
+    },
+    {
+      "id": "litellm:xai/grok-4.6-latest",
+      "name": "xai/grok-4.6-latest",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "cache_read|>200000",
+        "cache_read|>200000|tier=batches",
+        "cache_read|tier=batches",
+        "image_in_tok",
+        "input",
+        "input|>200000",
+        "input|>200000|tier=batches",
+        "input|tier=batches",
+        "output",
+        "output|>200000",
+        "output|>200000|tier=batches",
+        "output|tier=batches"
       ]
     },
     {
       "id": "litellm:xai/grok-4.7",
       "name": "xai/grok-4.7",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "cache_read|>200000",
+        "cache_read|>200000|tier=batches",
+        "cache_read|tier=batches",
+        "image_in_tok",
+        "input",
+        "input|>200000",
+        "input|>200000|tier=batches",
+        "input|tier=batches",
+        "output",
+        "output|>200000",
+        "output|>200000|tier=batches",
+        "output|tier=batches"
+      ]
+    },
+    {
+      "id": "litellm:xai/grok-4.7-latest",
+      "name": "xai/grok-4.7-latest",
       "tariff": "token",
       "state": "active",
       "meters": [
@@ -54270,6 +56601,17 @@
       ]
     },
     {
+      "id": "openrouter:amazon/ergo-1.0",
+      "name": "Amazon Ergo",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "input",
+        "output",
+        "cache_read"
+      ]
+    },
+    {
       "id": "openrouter:amazon/nova-2-lite-v1",
       "name": "Amazon: Nova 2 Lite",
       "tariff": "token",
@@ -54324,7 +56666,7 @@
       "id": "openrouter:anthracite-org/magnum-v4-72b",
       "name": "Magnum v4 72B",
       "tariff": "token",
-      "state": "active",
+      "state": "suspect_missing",
       "meters": [
         "input",
         "output",
@@ -54460,6 +56802,48 @@
     {
       "id": "openrouter:anthropic/claude-haiku-5.5:batch",
       "name": "Anthropic: Claude Haiku 5.5 (batch)",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "input",
+        "output",
+        "web_search",
+        "cache_read",
+        "cache_write",
+        "cache_write|age=1hr"
+      ]
+    },
+    {
+      "id": "openrouter:anthropic/claude-mythos-5",
+      "name": "Anthropic: Claude Mythos 5",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "input",
+        "output",
+        "web_search",
+        "cache_read",
+        "cache_write",
+        "cache_write|age=1hr"
+      ]
+    },
+    {
+      "id": "openrouter:anthropic/claude-mythos-5.1",
+      "name": "Anthropic: Claude Mythos 5.1",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "input",
+        "output",
+        "web_search",
+        "cache_read",
+        "cache_write",
+        "cache_write|age=1hr"
+      ]
+    },
+    {
+      "id": "openrouter:anthropic/claude-mythos-5.2",
+      "name": "Anthropic: Claude Mythos 5.2",
       "tariff": "token",
       "state": "active",
       "meters": [
@@ -54682,20 +57066,6 @@
       ]
     },
     {
-      "id": "openrouter:anthropic/claude-sonnet-4.5:batch",
-      "name": "Anthropic: Claude Sonnet 4.5 (batch)",
-      "tariff": "token",
-      "state": "active",
-      "meters": [
-        "input",
-        "output",
-        "web_search",
-        "cache_read",
-        "cache_write",
-        "cache_write|age=1hr"
-      ]
-    },
-    {
       "id": "openrouter:anthropic/claude-sonnet-4.6",
       "name": "Anthropic: Claude Sonnet 4.6",
       "tariff": "token",
@@ -54903,16 +57273,6 @@
       ]
     },
     {
-      "id": "openrouter:cohere/north-mini-code:free",
-      "name": "Cohere: North Mini Code (free)",
-      "tariff": "token",
-      "state": "suspect_missing",
-      "meters": [
-        "input",
-        "output"
-      ]
-    },
-    {
       "id": "openrouter:deepseek/deepseek-chat",
       "name": "DeepSeek: DeepSeek V3",
       "tariff": "token",
@@ -54929,8 +57289,7 @@
       "state": "active",
       "meters": [
         "input",
-        "output",
-        "cache_read"
+        "output"
       ]
     },
     {
@@ -54951,7 +57310,8 @@
       "state": "active",
       "meters": [
         "input",
-        "output"
+        "output",
+        "cache_read"
       ]
     },
     {
@@ -55054,8 +57414,8 @@
       ]
     },
     {
-      "id": "openrouter:deepseek/deepseek-v4.1-flash:batch",
-      "name": "DeepSeek: DeepSeek V4.1 Flash (batch)",
+      "id": "openrouter:deepseek/deepseek-v4.1-flash-1017:tee",
+      "name": "DeepSeek: DeepSeek V4.1 Flash 1017 (TEE)",
       "tariff": "token",
       "state": "active",
       "meters": [
@@ -55065,13 +57425,14 @@
       ]
     },
     {
-      "id": "openrouter:dots-studio/dots-3-note-preview:free",
-      "name": "Dots Studio: Dots3-Note Preview (free)",
+      "id": "openrouter:deepseek/deepseek-v4.1-flash:batch",
+      "name": "DeepSeek: DeepSeek V4.1 Flash (batch)",
       "tariff": "token",
       "state": "active",
       "meters": [
         "input",
-        "output"
+        "output",
+        "cache_read"
       ]
     },
     {
@@ -55097,22 +57458,6 @@
       ]
     },
     {
-      "id": "openrouter:google/gemini-2.5-flash",
-      "name": "Google: Gemini 2.5 Flash",
-      "tariff": "token",
-      "state": "active",
-      "meters": [
-        "input",
-        "output",
-        "image_in",
-        "audio_in",
-        "web_search",
-        "reasoning",
-        "cache_read",
-        "cache_write"
-      ]
-    },
-    {
       "id": "openrouter:google/gemini-2.5-flash-image",
       "name": "Google: Nano Banana (Gemini 2.5 Flash Image)",
       "tariff": "token",
@@ -55132,22 +57477,6 @@
     {
       "id": "openrouter:google/gemini-2.5-flash-lite",
       "name": "Google: Gemini 2.5 Flash Lite",
-      "tariff": "token",
-      "state": "active",
-      "meters": [
-        "input",
-        "output",
-        "image_in",
-        "audio_in",
-        "web_search",
-        "reasoning",
-        "cache_read",
-        "cache_write"
-      ]
-    },
-    {
-      "id": "openrouter:google/gemini-2.5-pro",
-      "name": "Google: Gemini 2.5 Pro",
       "tariff": "token",
       "state": "active",
       "meters": [
@@ -55717,7 +58046,8 @@
       "state": "active",
       "meters": [
         "input",
-        "output"
+        "output",
+        "cache_read"
       ]
     },
     {
@@ -55835,17 +58165,6 @@
       ]
     },
     {
-      "id": "openrouter:inclusionai/ling-3.0-tiny",
-      "name": "inclusionAI: Ling 3.0 Tiny",
-      "tariff": "token",
-      "state": "active",
-      "meters": [
-        "input",
-        "output",
-        "cache_read"
-      ]
-    },
-    {
       "id": "openrouter:inclusionai/ling-3.1-flash",
       "name": "inclusionAI: Ling 3.1 Flash",
       "tariff": "token",
@@ -55857,13 +58176,25 @@
       ]
     },
     {
-      "id": "openrouter:inclusionai/ling-3.2-flash:free",
-      "name": "inclusionAI: Ling 3.2 Flash (free)",
+      "id": "openrouter:inclusionai/ling-3.2-air",
+      "name": "inclusionAI: Ling 3.2 Air",
       "tariff": "token",
       "state": "active",
       "meters": [
         "input",
-        "output"
+        "output",
+        "cache_read"
+      ]
+    },
+    {
+      "id": "openrouter:inclusionai/lingsante-3.1-air-vl",
+      "name": "inclusionAI: LingSante 3.1 Air VL",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "input",
+        "output",
+        "cache_read"
       ]
     },
     {
@@ -55935,18 +58266,7 @@
       "id": "openrouter:mancer/weaver",
       "name": "Mancer: Weaver (alpha)",
       "tariff": "token",
-      "state": "active",
-      "meters": [
-        "input",
-        "output",
-        "cache_read"
-      ]
-    },
-    {
-      "id": "openrouter:meituan/longcat-2.0",
-      "name": "Meituan: LongCat 2.0",
-      "tariff": "token",
-      "state": "active",
+      "state": "suspect_missing",
       "meters": [
         "input",
         "output",
@@ -55960,17 +58280,8 @@
       "state": "active",
       "meters": [
         "input",
-        "output"
-      ]
-    },
-    {
-      "id": "openrouter:meta-llama/llama-3.2-1b-instruct",
-      "name": "Meta: Llama 3.2 1B Instruct",
-      "tariff": "token",
-      "state": "suspect_missing",
-      "meters": [
-        "input",
-        "output"
+        "output",
+        "cache_read"
       ]
     },
     {
@@ -56033,9 +58344,7 @@
       "meters": [
         "input",
         "output",
-        "web_search",
-        "cache_read",
-        "cache_write"
+        "cache_read"
       ]
     },
     {
@@ -56093,7 +58402,6 @@
       "meters": [
         "input",
         "output",
-        "web_search",
         "cache_read"
       ]
     },
@@ -56167,6 +58475,17 @@
     {
       "id": "openrouter:minimax/minimax-m3.1-flash",
       "name": "MiniMax: MiniMax M3.1 Flash",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "input",
+        "output",
+        "cache_read"
+      ]
+    },
+    {
+      "id": "openrouter:minimax/minimax-m4",
+      "name": "MiniMax: MiniMax M4",
       "tariff": "token",
       "state": "active",
       "meters": [
@@ -56264,17 +58583,6 @@
       ]
     },
     {
-      "id": "openrouter:mistralai/mistral-medium-3",
-      "name": "Mistral: Mistral Medium 3",
-      "tariff": "token",
-      "state": "active",
-      "meters": [
-        "input",
-        "output",
-        "cache_read"
-      ]
-    },
-    {
       "id": "openrouter:mistralai/mistral-medium-3-5",
       "name": "Mistral: Mistral Medium 3.5",
       "tariff": "token",
@@ -56292,17 +58600,6 @@
       "meters": [
         "input",
         "output"
-      ]
-    },
-    {
-      "id": "openrouter:mistralai/mistral-medium-3.1",
-      "name": "Mistral: Mistral Medium 3.1",
-      "tariff": "token",
-      "state": "active",
-      "meters": [
-        "input",
-        "output",
-        "cache_read"
       ]
     },
     {
@@ -56397,57 +58694,6 @@
         "input",
         "output",
         "audio_in",
-        "cache_read"
-      ]
-    },
-    {
-      "id": "openrouter:moondream/moondream3-preview",
-      "name": "Moondream: Moondream 3 Preview",
-      "tariff": "token",
-      "state": "active",
-      "meters": [
-        "input",
-        "output"
-      ]
-    },
-    {
-      "id": "openrouter:moondream/moondream3.1-9b-a2b",
-      "name": "Moondream: Moondream 3.1",
-      "tariff": "token",
-      "state": "active",
-      "meters": [
-        "input",
-        "output"
-      ]
-    },
-    {
-      "id": "openrouter:moonshotai/kimi-k2",
-      "name": "MoonshotAI: Kimi K2 0711",
-      "tariff": "token",
-      "state": "active",
-      "meters": [
-        "input",
-        "output"
-      ]
-    },
-    {
-      "id": "openrouter:moonshotai/kimi-k2-0905",
-      "name": "MoonshotAI: Kimi K2 0905",
-      "tariff": "token",
-      "state": "active",
-      "meters": [
-        "input",
-        "output"
-      ]
-    },
-    {
-      "id": "openrouter:moonshotai/kimi-k2-thinking",
-      "name": "MoonshotAI: Kimi K2 Thinking",
-      "tariff": "token",
-      "state": "active",
-      "meters": [
-        "input",
-        "output",
         "cache_read"
       ]
     },
@@ -56580,17 +58826,6 @@
       ]
     },
     {
-      "id": "openrouter:nex-agi/nex-n2.6",
-      "name": "Nex AGI: Nex-N2.6",
-      "tariff": "token",
-      "state": "active",
-      "meters": [
-        "input",
-        "output",
-        "cache_read"
-      ]
-    },
-    {
       "id": "openrouter:nousresearch/hermes-4-405b",
       "name": "Nous: Hermes 4 405B",
       "tariff": "token",
@@ -56646,16 +58881,6 @@
     {
       "id": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
       "name": "NVIDIA: Nemotron 3 Ultra (free)",
-      "tariff": "token",
-      "state": "active",
-      "meters": [
-        "input",
-        "output"
-      ]
-    },
-    {
-      "id": "openrouter:nvidia/nemotron-3.5-content-safety",
-      "name": "NVIDIA: Nemotron 3.5 Content Safety",
       "tariff": "token",
       "state": "active",
       "meters": [
@@ -56746,17 +58971,6 @@
       ]
     },
     {
-      "id": "openrouter:openai/gpt-4-turbo:batch",
-      "name": "OpenAI: GPT-4 Turbo (batch)",
-      "tariff": "token",
-      "state": "active",
-      "meters": [
-        "input",
-        "output",
-        "web_search"
-      ]
-    },
-    {
       "id": "openrouter:openai/gpt-4.1",
       "name": "OpenAI: GPT-4.1",
       "tariff": "token",
@@ -56800,19 +59014,6 @@
       "meters": [
         "input",
         "output",
-        "web_search",
-        "cache_read"
-      ]
-    },
-    {
-      "id": "openrouter:openai/gpt-4.1-nano:batch",
-      "name": "OpenAI: GPT-4.1 Nano (batch)",
-      "tariff": "token",
-      "state": "active",
-      "meters": [
-        "input",
-        "output",
-        "web_search",
         "cache_read"
       ]
     },
@@ -56901,7 +59102,6 @@
       "meters": [
         "input",
         "output",
-        "web_search",
         "cache_read"
       ]
     },
@@ -56913,7 +59113,6 @@
       "meters": [
         "input",
         "output",
-        "web_search",
         "cache_read"
       ]
     },
@@ -56932,19 +59131,6 @@
     {
       "id": "openrouter:openai/gpt-5-image",
       "name": "OpenAI: GPT-5 Image",
-      "tariff": "token",
-      "state": "active",
-      "meters": [
-        "input",
-        "output",
-        "image_out",
-        "web_search",
-        "cache_read"
-      ]
-    },
-    {
-      "id": "openrouter:openai/gpt-5-image-mini",
-      "name": "OpenAI: GPT-5 Image Mini",
       "tariff": "token",
       "state": "active",
       "meters": [
@@ -57045,7 +59231,6 @@
       "meters": [
         "input",
         "output",
-        "web_search",
         "cache_read"
       ]
     },
@@ -57057,7 +59242,6 @@
       "meters": [
         "input",
         "output",
-        "web_search",
         "cache_read"
       ]
     },
@@ -57069,7 +59253,6 @@
       "meters": [
         "input",
         "output",
-        "web_search",
         "cache_read"
       ]
     },
@@ -57105,7 +59288,6 @@
       "meters": [
         "input",
         "output",
-        "web_search",
         "cache_read"
       ]
     },
@@ -57117,7 +59299,6 @@
       "meters": [
         "input",
         "output",
-        "web_search",
         "cache_read"
       ]
     },
@@ -57318,6 +59499,19 @@
         "output",
         "web_search",
         "cache_read"
+      ]
+    },
+    {
+      "id": "openrouter:openai/gpt-5.6-cyber",
+      "name": "OpenAI: GPT-5.6 Cyber",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "input",
+        "output",
+        "web_search",
+        "cache_read",
+        "cache_write"
       ]
     },
     {
@@ -57913,18 +60107,6 @@
       ]
     },
     {
-      "id": "openrouter:openai/o3-mini:batch",
-      "name": "OpenAI: o3 Mini (batch)",
-      "tariff": "token",
-      "state": "active",
-      "meters": [
-        "input",
-        "output",
-        "web_search",
-        "cache_read"
-      ]
-    },
-    {
       "id": "openrouter:openai/o3-pro",
       "name": "OpenAI: o3 Pro",
       "tariff": "token",
@@ -57938,18 +60120,6 @@
     {
       "id": "openrouter:openai/o3:batch",
       "name": "OpenAI: o3 (batch)",
-      "tariff": "token",
-      "state": "active",
-      "meters": [
-        "input",
-        "output",
-        "web_search",
-        "cache_read"
-      ]
-    },
-    {
-      "id": "openrouter:openai/o4-mini:batch",
-      "name": "OpenAI: o4 Mini (batch)",
       "tariff": "token",
       "state": "active",
       "meters": [
@@ -58357,7 +60527,8 @@
       "state": "active",
       "meters": [
         "input",
-        "output"
+        "output",
+        "cache_read"
       ]
     },
     {
@@ -58398,7 +60569,8 @@
       "state": "active",
       "meters": [
         "input",
-        "output"
+        "output",
+        "cache_read"
       ]
     },
     {
@@ -58568,6 +60740,17 @@
       ]
     },
     {
+      "id": "openrouter:qwen/qwen4-35b-a3b",
+      "name": "Qwen: Qwen4 35B A3B",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "input",
+        "output",
+        "cache_read"
+      ]
+    },
+    {
       "id": "openrouter:qwen/qwen4-max",
       "name": "Qwen: Qwen4 Max",
       "tariff": "token",
@@ -58580,8 +60763,19 @@
       ]
     },
     {
-      "id": "openrouter:recursive/flint-v1.0:free",
-      "name": "Recursive: Flint (free)",
+      "id": "openrouter:radixark/daisyrose-27b",
+      "name": "RadixArk: DaisyRose 27B",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "input",
+        "output",
+        "cache_read"
+      ]
+    },
+    {
+      "id": "openrouter:recursive/flint-v1.1:free",
+      "name": "Recursive: Flint 1.1 (free)",
       "tariff": "token",
       "state": "active",
       "meters": [
@@ -58700,26 +60894,6 @@
       ]
     },
     {
-      "id": "openrouter:sao10k/l3-lunaris-8b",
-      "name": "Sao10K: Llama 3 8B Lunaris",
-      "tariff": "token",
-      "state": "active",
-      "meters": [
-        "input",
-        "output"
-      ]
-    },
-    {
-      "id": "openrouter:sao10k/l3.1-euryale-70b",
-      "name": "Sao10K: Llama 3.1 Euryale 70B v2.2",
-      "tariff": "token",
-      "state": "active",
-      "meters": [
-        "input",
-        "output"
-      ]
-    },
-    {
       "id": "openrouter:scaledown/extract",
       "name": "ScaleDown: Extract",
       "tariff": "token",
@@ -58740,6 +60914,26 @@
       ]
     },
     {
+      "id": "openrouter:scaledown/toolcall:free",
+      "name": "ScaleDown: Toolcall (free)",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "openrouter:stealth/tinsel-alpha",
+      "name": "Tinsel Alpha",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "input",
+        "output"
+      ]
+    },
+    {
       "id": "openrouter:stepfun/step-3.7-flash",
       "name": "StepFun: Step 3.7 Flash",
       "tariff": "token",
@@ -58751,8 +60945,8 @@
       ]
     },
     {
-      "id": "openrouter:stepfun/step-5-preview",
-      "name": "StepFun: Step 5 Preview",
+      "id": "openrouter:stepfun/step-5",
+      "name": "StepFun: Step 5",
       "tariff": "token",
       "state": "active",
       "meters": [
@@ -58794,17 +60988,6 @@
     {
       "id": "openrouter:tencent/hy3",
       "name": "Tencent: Hy3",
-      "tariff": "token",
-      "state": "active",
-      "meters": [
-        "input",
-        "output",
-        "cache_read"
-      ]
-    },
-    {
-      "id": "openrouter:tencent/hy3-preview",
-      "name": "Tencent: Hy3 preview",
       "tariff": "token",
       "state": "active",
       "meters": [
@@ -58890,6 +61073,17 @@
       ]
     },
     {
+      "id": "openrouter:thinkingmachines/inkling-2-mini",
+      "name": "Thinking Machines: Inkling 2 Mini",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "input",
+        "output",
+        "cache_read"
+      ]
+    },
+    {
       "id": "openrouter:thinkingmachines/inkling-2-small",
       "name": "Thinking Machines: Inkling 2 Small",
       "tariff": "token",
@@ -58912,6 +61106,17 @@
       ]
     },
     {
+      "id": "openrouter:tngtech/deepseek-r1t2-chimera",
+      "name": "TNG: DeepSeek R1T2 Chimera",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "input",
+        "output",
+        "cache_read"
+      ]
+    },
+    {
       "id": "openrouter:typesafe/jev-router",
       "name": "TypeSafe: Jev Router",
       "tariff": "token",
@@ -58922,31 +61127,20 @@
       ]
     },
     {
-      "id": "openrouter:unbiased/pareto-26.10",
-      "name": "Pareto 26.10",
-      "tariff": "token",
-      "state": "active",
-      "meters": [
-        "input",
-        "output",
-        "cache_read"
-      ]
-    },
-    {
-      "id": "openrouter:unbiased/pareto-26.9",
-      "name": "Pareto 26.9",
-      "tariff": "token",
-      "state": "active",
-      "meters": [
-        "input",
-        "output",
-        "cache_read"
-      ]
-    },
-    {
       "id": "openrouter:undi95/remm-slerp-l2-13b",
       "name": "ReMM SLERP 13B",
       "tariff": "token",
+      "state": "suspect_missing",
+      "meters": [
+        "input",
+        "output",
+        "cache_read"
+      ]
+    },
+    {
+      "id": "openrouter:upstage/solar-mini-4-5",
+      "name": "Upstage: Solar Mini 4.5",
+      "tariff": "token",
       "state": "active",
       "meters": [
         "input",
@@ -58955,8 +61149,8 @@
       ]
     },
     {
-      "id": "openrouter:upstage/solar-mini4",
-      "name": "Upstage: Solar Mini 4",
+      "id": "openrouter:upstage/solar-pro-4-contributor",
+      "name": "Upstage: Solar Pro 4 Contributor",
       "tariff": "token",
       "state": "active",
       "meters": [
@@ -59095,42 +61289,19 @@
       ]
     },
     {
-      "id": "openrouter:x-ai/grok-build-0.1",
-      "name": "SpaceXAI: Grok Build 0.1",
-      "tariff": "token",
-      "state": "suspect_missing",
-      "meters": [
-        "input",
-        "output",
-        "web_search",
-        "cache_read"
-      ]
-    },
-    {
-      "id": "openrouter:xiaomi/mimo-v2.5",
-      "name": "Xiaomi: MiMo-V2.5",
-      "tariff": "token",
-      "state": "active",
-      "meters": [
-        "input",
-        "output",
-        "cache_read"
-      ]
-    },
-    {
-      "id": "openrouter:xiaomi/mimo-v2.5-pro",
-      "name": "Xiaomi: MiMo-V2.5-Pro",
-      "tariff": "token",
-      "state": "active",
-      "meters": [
-        "input",
-        "output",
-        "cache_read"
-      ]
-    },
-    {
       "id": "openrouter:xiaomi/mimo-v2.6-flash",
       "name": "Xiaomi: MiMo-V2.6-Flash",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "input",
+        "output",
+        "cache_read"
+      ]
+    },
+    {
+      "id": "openrouter:xiaomi/mimo-v2.6-flash-mopd",
+      "name": "Xiaomi: MiMo-V2.6-Flash-MOPD",
       "tariff": "token",
       "state": "active",
       "meters": [
@@ -59315,6 +61486,17 @@
       ]
     },
     {
+      "id": "openrouter:z-ai/glm-5.3-flash:tee",
+      "name": "Z.ai: GLM 5.3 Flash (TEE)",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "input",
+        "output",
+        "cache_read"
+      ]
+    },
+    {
       "id": "openrouter:z-ai/glm-5.3-flashx",
       "name": "Z.ai: GLM 5.3 FlashX",
       "tariff": "token",
@@ -59359,6 +61541,17 @@
       ]
     },
     {
+      "id": "openrouter:z-ai/glm-5.4",
+      "name": "Z.ai: GLM 5.4",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "input",
+        "output",
+        "cache_read"
+      ]
+    },
+    {
       "id": "openrouter:z-ai/glm-5v-turbo",
       "name": "Z.ai: GLM 5V Turbo",
       "tariff": "token",
@@ -59373,6 +61566,31 @@
   "provenance": {
     "logs": [
       {
+        "offer": "openrouter:~recursive/flint-latest:free",
+        "rule": "alias_skipped",
+        "target": "recursive/flint-v1.1"
+      },
+      {
+        "offer": "openrouter:~google/gemini-hydrogen-latest",
+        "rule": "alias_skipped",
+        "target": "google/gemini-4-hydrogen"
+      },
+      {
+        "offer": "openrouter:~google/gemini-carbon-latest",
+        "rule": "alias_skipped",
+        "target": "google/gemini-4-carbon"
+      },
+      {
+        "offer": "openrouter:~google/gemini-neon-latest",
+        "rule": "alias_skipped",
+        "target": "google/gemini-4-neon"
+      },
+      {
+        "offer": "openrouter:~moonshotai/kimi-pro-latest",
+        "rule": "alias_skipped",
+        "target": "moonshotai/kimi-k3.1-pro"
+      },
+      {
         "offer": "openrouter:~unbiased/pareto-latest",
         "rule": "alias_skipped",
         "target": "unbiased/pareto-26.10"
@@ -59384,6 +61602,11 @@
       },
       {
         "offer": "openrouter:~deepseek/deepseek-flash-latest",
+        "rule": "alias_skipped",
+        "target": "deepseek/deepseek-v4.1-flash-1017"
+      },
+      {
+        "offer": "openrouter:~deepseek/deepseek-flash-latest:tee",
         "rule": "alias_skipped",
         "target": "deepseek/deepseek-v4.1-flash-1017"
       },
@@ -59413,9 +61636,14 @@
         "target": "z-ai/glm-5.3-flash"
       },
       {
+        "offer": "openrouter:~z-ai/glm-flash-latest:tee",
+        "rule": "alias_skipped",
+        "target": "z-ai/glm-5.3-flash"
+      },
+      {
         "offer": "openrouter:~z-ai/glm-latest",
         "rule": "alias_skipped",
-        "target": "z-ai/glm-5.3"
+        "target": "z-ai/glm-5.4"
       },
       {
         "offer": "openrouter:~deepseek/deepseek-v4-flash-latest",
@@ -59487,18 +61715,6 @@
       },
       {
         "offer": "openrouter:google/gemini-3.1-pro-preview",
-        "rule": "override_entry_skipped",
-        "index": 0,
-        "reason": "unrecognized_condition_field"
-      },
-      {
-        "offer": "openrouter:google/gemini-2.5-pro",
-        "rule": "override_entry_skipped",
-        "index": 0,
-        "reason": "unrecognized_field:input_audio_cache"
-      },
-      {
-        "offer": "openrouter:google/gemini-2.5-pro",
         "rule": "override_entry_skipped",
         "index": 0,
         "reason": "unrecognized_condition_field"
@@ -59741,12 +61957,42 @@
         "mode": null
       },
       {
+        "offer": "litellm:assemblyai/assemblyai-stt-3-7",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "audio_transcription"
+      },
+      {
+        "offer": "litellm:assemblyai/assemblyai-stt-3-7-realtime",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "audio_transcription"
+      },
+      {
+        "offer": "litellm:assemblyai/assemblyai-stt-3-7-realtime-agent",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "audio_transcription"
+      },
+      {
         "offer": "litellm:assemblyai/best",
         "rule": "skipped_out_of_scope_mode",
         "mode": "audio_transcription"
       },
       {
         "offer": "litellm:assemblyai/nano",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "audio_transcription"
+      },
+      {
+        "offer": "litellm:assemblyai/universal-2",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "audio_transcription"
+      },
+      {
+        "offer": "litellm:assemblyai/universal-3-5-pro",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "audio_transcription"
+      },
+      {
+        "offer": "litellm:assemblyai/universal-3-6-pro",
         "rule": "skipped_out_of_scope_mode",
         "mode": "audio_transcription"
       },
@@ -59804,6 +62050,16 @@
         "offer": "litellm:azure_ai/whisper",
         "rule": "skipped_out_of_scope_mode",
         "mode": "audio_transcription"
+      },
+      {
+        "offer": "litellm:azure_ai/gpt-image-2.5-flare",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:azure_ai/gpt-image-2.5-sunburst",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
       },
       {
         "offer": "litellm:azure_ai/gpt-5.4-pro",
@@ -61279,6 +63535,21 @@
         "mode": "search"
       },
       {
+        "offer": "litellm:seltz/search",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "search"
+      },
+      {
+        "offer": "litellm:seltz/search-pro",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "search"
+      },
+      {
+        "offer": "litellm:seltz/search-base",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "search"
+      },
+      {
         "offer": "litellm:perplexity/search",
         "rule": "skipped_out_of_scope_mode",
         "mode": "search"
@@ -61327,6 +63598,26 @@
         "offer": "litellm:nimble/search",
         "rule": "skipped_out_of_scope_mode",
         "mode": "search"
+      },
+      {
+        "offer": "litellm:gnani/prisma-v2.5",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "audio_transcription"
+      },
+      {
+        "offer": "litellm:gnani/prisma-v3.0",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "audio_transcription"
+      },
+      {
+        "offer": "litellm:gnani/timbre-v2.5",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "audio_speech"
+      },
+      {
+        "offer": "litellm:gnani/timbre-v3.0",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "audio_speech"
       },
       {
         "offer": "litellm:elevenlabs/scribe_v1",
@@ -62479,6 +64770,261 @@
         "mode": "image_generation"
       },
       {
+        "offer": "litellm:fal_ai/fal-ai/hunyuan3d-v3/text-to-3d",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:fal_ai/fal-ai/hunyuan3d-v3/image-to-3d",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:fal_ai/meshy/v7.1/text-to-3d",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:fal_ai/meshy/v7.1/image-to-3d",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:fal_ai/meshy/v7.1/multi-image-to-3d",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:fal_ai/tripo3d/h3.1/text-to-3d",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:fal_ai/tripo3d/h3.1/image-to-3d",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:fal_ai/tripo3d/h3.1/multiview-to-3d",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:fal_ai/fal-ai/hunyuan-3d/v3.1/pro/image-to-3d",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:fal_ai/fal-ai/hunyuan-3d/v3.1/pro/text-to-3d",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:fal_ai/fal-ai/hunyuan-3d/v3.1/rapid/image-to-3d",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:fal_ai/fal-ai/hunyuan-3d/v3.1/rapid/text-to-3d",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:fal_ai/fal-ai/meshy/rigging",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:fal_ai/fal-ai/meshy/rigging/multi-animation",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:fal_ai/fal-ai/meshy/v6-preview/image-to-3d",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:fal_ai/fal-ai/meshy/v6-preview/text-to-3d",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:fal_ai/fal-ai/meshy/v6/image-to-3d",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:fal_ai/fal-ai/meshy/v6/text-to-3d",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:fal_ai/hitem3d/hi3d/image-to-3d",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:fal_ai/hitem3d/hi3d/multi-view-to-3d",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:fal_ai/hitem3d/hi3d/multicolor",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:fal_ai/hitem3d/hi3d/split",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:fal_ai/hitem3d/hi3d/texture",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:fal_ai/hitem3d/hi3d/v3.0/image-to-3d",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:fal_ai/hitem3d/hi3d/v3.0/multi-view-to-3d",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:fal_ai/hunyuan-3d/v3.6/image-to-3d",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:fal_ai/hunyuan-3d/v3.6/text-to-3d",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:fal_ai/hyper3d/lowpoly/image-to-3d",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:fal_ai/hyper3d/lowpoly/mesh-to-3d",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:fal_ai/hyper3d/lowpoly/text-to-3d",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:fal_ai/hyper3d/rigging",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:fal_ai/meshy/n1/retexture",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:fal_ai/meshy/relief",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:fal_ai/meshy/rigging",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:fal_ai/meshy/rigging/multi-animation",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:fal_ai/meshy/t2.5/image-to-3d",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:fal_ai/meshy/t2.5/text-to-3d",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:fal_ai/meshy/t2/image-to-3d",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:fal_ai/meshy/t2/text-to-3d",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:fal_ai/meshy/v6-lite/retexture",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:fal_ai/meshy/v6/retexture",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:fal_ai/microsoft/moge-2",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:fal_ai/microsoft/moge-3",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:fal_ai/tripo3d/p1/image-to-3d",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:fal_ai/tripo3d/p1/text-to-3d",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:fal_ai/tripo3d/p2/image-to-3d",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:fal_ai/tripo3d/p2/text-to-3d",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:fal_ai/tripo3d/tripo/remesh",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:fal_ai/tripo3d/tripo/segment",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:fal_ai/tripo3d/tripo/v2.5/image-to-3d",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:fal_ai/tripo3d/tripo/v2.5/multiview-to-3d",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
         "offer": "litellm:fal_ai/fal-ai/flux-lora-depth",
         "rule": "skipped_out_of_scope_mode",
         "mode": "image_generation"
@@ -62687,16 +65233,6 @@
         "offer": "litellm:gemini/gemini-2.5-flash-preview-tts",
         "rule": "skipped_out_of_scope_mode",
         "mode": "audio_speech"
-      },
-      {
-        "offer": "litellm:gemini/imagen-3.0-fast-generate-001",
-        "rule": "skipped_out_of_scope_mode",
-        "mode": "image_generation"
-      },
-      {
-        "offer": "litellm:gemini/imagen-3.0-generate-001",
-        "rule": "skipped_out_of_scope_mode",
-        "mode": "image_generation"
       },
       {
         "offer": "litellm:gemini/veo-3.1-fast-generate-preview",
@@ -62970,6 +65506,11 @@
       },
       {
         "offer": "litellm:gpt-4o-transcribe",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "audio_transcription"
+      },
+      {
+        "offer": "litellm:openai/Qwen/Qwen3-ASR-1.7B",
         "rule": "skipped_out_of_scope_mode",
         "mode": "audio_transcription"
       },
@@ -63304,6 +65845,21 @@
         "mode": "realtime"
       },
       {
+        "offer": "litellm:gradium/default",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "audio_speech"
+      },
+      {
+        "offer": "litellm:gradium/gradium-tts-202602",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "audio_speech"
+      },
+      {
+        "offer": "litellm:gradium/gradium-tts-beta",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "audio_speech"
+      },
+      {
         "offer": "litellm:groq/canopylabs/orpheus-v1-english",
         "rule": "skipped_out_of_scope_mode",
         "mode": "audio_speech"
@@ -63347,6 +65903,11 @@
         "offer": "litellm:hostinger_router/text-embedding-3-small",
         "rule": "skipped_out_of_scope_mode",
         "mode": "embedding"
+      },
+      {
+        "offer": "litellm:jina-reranker-v3",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "rerank"
       },
       {
         "offer": "litellm:jina-reranker-v3.5",
@@ -63472,6 +66033,16 @@
         "offer": "litellm:minimax/MiniMax-H3-Max",
         "rule": "skipped_out_of_scope_mode",
         "mode": "video_generation"
+      },
+      {
+        "offer": "litellm:minimax/MiniMax-H3-Image",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:minimax/MiniMax-H3-Image-Highspeed",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
       },
       {
         "offer": "litellm:mistral/mistral-embed-2312",
@@ -63756,7 +66327,7 @@
       {
         "offer": "litellm:perplexity/pplx-decider-latest",
         "rule": "skipped_out_of_scope_mode",
-        "mode": "evaluation"
+        "mode": null
       },
       {
         "offer": "litellm:perplexity/pplx-decider-flash-v1.2",
@@ -63766,7 +66337,7 @@
       {
         "offer": "litellm:perplexity/pplx-decider-flash-latest",
         "rule": "skipped_out_of_scope_mode",
-        "mode": "evaluation"
+        "mode": null
       },
       {
         "offer": "litellm:perplexity/preset/fast-search",
@@ -63884,6 +66455,16 @@
         "mode": "responses"
       },
       {
+        "offer": "litellm:perplexity/pplx-embed-v2-context-0.6b",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "embedding"
+      },
+      {
+        "offer": "litellm:perplexity/pplx-embed-v2-context-9b",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "embedding"
+      },
+      {
         "offer": "litellm:perplexity/pplx-embed-v1-0.6b",
         "rule": "skipped_out_of_scope_mode",
         "mode": "embedding"
@@ -63912,6 +66493,11 @@
         "offer": "litellm:recraft/recraftv3",
         "rule": "skipped_out_of_scope_mode",
         "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:resetdata/openai/whisper-large-v3-turbo",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "audio_transcription"
       },
       {
         "offer": "litellm:rerank-english-v3.0",
@@ -64519,6 +67105,116 @@
         "mode": "embedding"
       },
       {
+        "offer": "litellm:together_ai/black-forest-labs/FLUX.2-dev",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:together_ai/openai/gpt-image-1.5",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:together_ai/ByteDance-Seed/Seedream-3.0",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:together_ai/ByteDance-Seed/Seedream-4.0",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:together_ai/Rundiffusion/Juggernaut-Lightning-Flux",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:together_ai/ideogram/ideogram-3.0",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:together_ai/google/gemini-3-pro-image",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:together_ai/stabilityai/stable-diffusion-xl-base-1.0",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:together_ai/google/flash-image-2.5",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:together_ai/RunDiffusion/Juggernaut-pro-flux",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:together_ai/Qwen/Qwen-Image",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:together_ai/google/flash-image-3.1",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:together_ai/ideogram/ideogram-4.0",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:together_ai/openai/gpt-image-2",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:together_ai/prunaai/p-image-ideogram",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:together_ai/hexgrad/Kokoro-82M",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "audio_speech"
+      },
+      {
+        "offer": "litellm:together_ai/canopylabs/orpheus-3b-0.1-ft",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "audio_speech"
+      },
+      {
+        "offer": "litellm:together_ai/cartesia/sonic",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "audio_speech"
+      },
+      {
+        "offer": "litellm:together_ai/cartesia/sonic-3",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "audio_speech"
+      },
+      {
+        "offer": "litellm:together_ai/Qwen/Qwen3-TTS-12Hz-1.7B",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "audio_speech"
+      },
+      {
+        "offer": "litellm:together_ai/nvidia/nemotron-3.5-asr-streaming-0.6b",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "audio_transcription"
+      },
+      {
+        "offer": "litellm:together_ai/nvidia/nemotron-3-asr-streaming-0.6b",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "audio_transcription"
+      },
+      {
         "offer": "litellm:together_ai/ByteDance/Seedream-5.0-lite",
         "rule": "skipped_out_of_scope_mode",
         "mode": "image_generation"
@@ -64762,6 +67458,21 @@
         "offer": "litellm:vertex_ai/lyria-3-pro-preview",
         "rule": "skipped_out_of_scope_mode",
         "mode": "audio_speech"
+      },
+      {
+        "offer": "litellm:vertex_ai/meta/muse-wonder-1.0",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "responses"
+      },
+      {
+        "offer": "litellm:vertex_ai/meta/muse-ember-1.0",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "responses"
+      },
+      {
+        "offer": "litellm:vertex_ai/meta/muse-spark-1.3",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "responses"
       },
       {
         "offer": "litellm:vertex_ai/mistral-ocr-2505",
@@ -65394,6 +68105,16 @@
         "mode": "responses"
       },
       {
+        "offer": "litellm:bedrock_mantle/openai.gpt-daybreak-blue-6-sol",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "responses"
+      },
+      {
+        "offer": "litellm:bedrock_mantle/openai.gpt-daybreak-blue-6-luna",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "responses"
+      },
+      {
         "offer": "litellm:bedrock_mantle/openai.gpt-6-astra",
         "rule": "skipped_out_of_scope_mode",
         "mode": "responses"
@@ -65469,6 +68190,61 @@
         "mode": "video_generation"
       },
       {
+        "offer": "litellm:volcengine/doubao-seedream-4-0-260415",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:volcengine/doubao-seedream-4-0-20260415",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:volcengine/doubao-seedream-5-0-flash-260915",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:volcengine/doubao-seedream-5-0-pro-260628",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:volcengine/dola-seedream-5-5-261028",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:volcengine/dola-seedream-5-0-pro-260628",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:volcengine/dola-seedream-5-0-flash-260915",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:volcengine/seedream-5-0-lite-260128",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:volcengine/seedream-4-5-251128",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:volcengine/seedream-4-0-250828",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:volcengine/doubao-seedream-5-5-261028",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
         "offer": "litellm:snowflake/snowflake-arctic-embed-l-v2.0",
         "rule": "skipped_out_of_scope_mode",
         "mode": "embedding"
@@ -65525,6 +68301,91 @@
       },
       {
         "offer": "litellm:soniox/stt-rt-v4",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "audio_transcription"
+      },
+      {
+        "offer": "litellm:zoom_ai/add-on/diarization",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "audio_transcription"
+      },
+      {
+        "offer": "litellm:zoom_ai/add-on/language_detection",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "audio_transcription"
+      },
+      {
+        "offer": "litellm:zoom_ai/add-on/text_polishing",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "audio_transcription"
+      },
+      {
+        "offer": "litellm:zoom_ai/auto",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "audio_transcription"
+      },
+      {
+        "offer": "litellm:zoom_ai/whisper",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "audio_transcription"
+      },
+      {
+        "offer": "litellm:zoom_ai/zoom-scribe-ar",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "audio_transcription"
+      },
+      {
+        "offer": "litellm:zoom_ai/zoom-scribe-de",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "audio_transcription"
+      },
+      {
+        "offer": "litellm:zoom_ai/zoom-scribe-en",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "audio_transcription"
+      },
+      {
+        "offer": "litellm:zoom_ai/zoom-scribe-en-pro",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "audio_transcription"
+      },
+      {
+        "offer": "litellm:zoom_ai/zoom-scribe-es",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "audio_transcription"
+      },
+      {
+        "offer": "litellm:zoom_ai/zoom-scribe-fr",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "audio_transcription"
+      },
+      {
+        "offer": "litellm:zoom_ai/zoom-scribe-it",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "audio_transcription"
+      },
+      {
+        "offer": "litellm:zoom_ai/zoom-scribe-ja",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "audio_transcription"
+      },
+      {
+        "offer": "litellm:zoom_ai/zoom-scribe-ko",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "audio_transcription"
+      },
+      {
+        "offer": "litellm:zoom_ai/zoom-scribe-multilingual",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "audio_transcription"
+      },
+      {
+        "offer": "litellm:zoom_ai/zoom-scribe-pt",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "audio_transcription"
+      },
+      {
+        "offer": "litellm:zoom_ai/zoom-scribe-zh",
         "rule": "skipped_out_of_scope_mode",
         "mode": "audio_transcription"
       },
@@ -65805,6 +68666,26 @@
       },
       {
         "offer": "litellm:elevenlabs/scribe_v2",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "audio_transcription"
+      },
+      {
+        "offer": "litellm:elevenlabs/scribe_v2_realtime",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "audio_transcription"
+      },
+      {
+        "offer": "litellm:elevenlabs/scribe_v2_realtime/keyterms",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "audio_transcription"
+      },
+      {
+        "offer": "litellm:elevenlabs/scribe_v3_live",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "audio_transcription"
+      },
+      {
+        "offer": "litellm:elevenlabs/scribe_v3_live/keyterms",
         "rule": "skipped_out_of_scope_mode",
         "mode": "audio_transcription"
       },
@@ -66304,6 +69185,21 @@
         "mode": "evaluation"
       },
       {
+        "offer": "litellm:nace/parse-high",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "ocr"
+      },
+      {
+        "offer": "litellm:nace/parse-low",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "ocr"
+      },
+      {
+        "offer": "litellm:nace/parse-medium",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "ocr"
+      },
+      {
         "offer": "litellm:typesafe/jev-1.13.0",
         "rule": "skipped_out_of_scope_mode",
         "mode": "evaluation"
@@ -66449,6 +69345,21 @@
         "mode": "responses"
       },
       {
+        "offer": "litellm:perplexity/openai/gpt-6.1-terra",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "responses"
+      },
+      {
+        "offer": "litellm:perplexity/openai/gpt-6.2-astra",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "responses"
+      },
+      {
+        "offer": "litellm:perplexity/openai/gpt-6.2-sol",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "responses"
+      },
+      {
         "offer": "litellm:perplexity/openai/gpt-6.1-sol",
         "rule": "skipped_out_of_scope_mode",
         "mode": "responses"
@@ -66470,6 +69381,11 @@
       },
       {
         "offer": "litellm:perplexity/google/gemini-3.8-flash",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "responses"
+      },
+      {
+        "offer": "litellm:perplexity/google/gemini-4-neon",
         "rule": "skipped_out_of_scope_mode",
         "mode": "responses"
       },
@@ -72099,6 +75015,31 @@
         "mode": "decisions"
       },
       {
+        "offer": "litellm:azure_ai/apac/Microsoft-Decision-1.1",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "decisions"
+      },
+      {
+        "offer": "litellm:azure_ai/eu/Microsoft-Decision-1.1",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "decisions"
+      },
+      {
+        "offer": "litellm:azure_ai/us/Microsoft-Decision-1.1",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "decisions"
+      },
+      {
+        "offer": "litellm:azure_ai/MAI-Image-2.7",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:azure_ai/MAI-Image-2.7-Flash",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
         "offer": "litellm:fal_ai/kling/v4/text-to-image",
         "rule": "skipped_out_of_scope_mode",
         "mode": "image_generation"
@@ -72389,6 +75330,16 @@
         "mode": "responses"
       },
       {
+        "offer": "litellm:jina-embeddings-v3",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "embedding"
+      },
+      {
+        "offer": "litellm:jina-clip-v2",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "embedding"
+      },
+      {
         "offer": "litellm:jina-embeddings-v5-text-small",
         "rule": "skipped_out_of_scope_mode",
         "mode": "embedding"
@@ -72430,6 +75381,116 @@
       },
       {
         "offer": "litellm:fal_ai/ideogram/v4.6/edit",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:baseten/decision-models/baseten-bison-latest",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "decisions"
+      },
+      {
+        "offer": "litellm:baseten/decision-models/baseten-groundhog-latest",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "decisions"
+      },
+      {
+        "offer": "litellm:runwayml/seedance2_5_flash",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "video_generation"
+      },
+      {
+        "offer": "litellm:fal_ai/recraft/vectorize/pro",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:gpt-6.2-astra-healthcare",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "responses"
+      },
+      {
+        "offer": "litellm:gpt-6.2-sol-healthcare",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "responses"
+      },
+      {
+        "offer": "litellm:gpt-6-astra-healthcare",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "responses"
+      },
+      {
+        "offer": "litellm:gpt-6.1-sol-healthcare",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "responses"
+      },
+      {
+        "offer": "litellm:lyceum/qwen/qwen3-embedding-8b",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "embedding"
+      },
+      {
+        "offer": "litellm:fal_ai/krea/v3/text-to-image/lora",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:fal_ai/krea/v3/edit/lora",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:fal_ai/bytedance/seed-audio-1.5/video-translation",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "video_generation"
+      },
+      {
+        "offer": "litellm:replicate/prunaai/p-video-2-pro-lipsync",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "video_generation"
+      },
+      {
+        "offer": "litellm:fal_ai/bria/upscale/image/exact",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:bedrock_mantle/openai.gpt-6-cyber",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "responses"
+      },
+      {
+        "offer": "litellm:gemini/gemini-4-live",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "realtime"
+      },
+      {
+        "offer": "litellm:gemini/gemini-4-live-translate",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "realtime"
+      },
+      {
+        "offer": "litellm:runwayml/eleven_v4_turbo",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "audio_speech"
+      },
+      {
+        "offer": "litellm:fal_ai/blackforestlabs/flux-3.1/text-to-image",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:fal_ai/blackforestlabs/flux-3.1/edit-image",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:fal_ai/blackforestlabs/flux-3.1/fast/text-to-image",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:fal_ai/blackforestlabs/flux-3.1/fast/edit-image",
         "rule": "skipped_out_of_scope_mode",
         "mode": "image_generation"
       }

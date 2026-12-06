@@ -768,6 +768,26 @@
               "mark": "Your team holds the customer relationship, and we take responsibility for the technical execution."
             }
           ]
+        },
+        {
+          "id": "governance",
+          "kind": "resources",
+          "title": "AI execution governance.",
+          "body": "The interactive revision-bound approval simulation now lives on the Light Ops platform page alongside the runtime topology.",
+          "items": [],
+          "secondary": {
+            "lead": "Inspect the live gate and architecture directly:",
+            "links": [
+              {
+                "label": "Open approval-gate demo",
+                "href": "/{locale}/platform/#approval-gate"
+              },
+              {
+                "label": "Read runtime topology",
+                "href": "/{locale}/platform/#topology"
+              }
+            ]
+          }
         }
       ]
     },

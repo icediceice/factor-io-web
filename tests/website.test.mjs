@@ -197,19 +197,20 @@ test('flowchart stages never claim an approval or a human wait that did not happ
   assert.deepEqual(flowStates(d), ['pass', 'pass', 'deny', 'wait', 'idle']);
 });
 
-// The approval illustration moved from the retired /governance/ route onto the services
-// page, where AI governance is one of the four services rather than a product of its own.
-test('governance flowchart renders one node per declared stage, in both locales', () => {
+// The approval-gate flowchart lives on both home and the dedicated platform route,
+// proving the deterministic human-approval boundary in both locales.
+test('governance flowchart renders one node per declared stage on home and platform, in both locales', () => {
   for (const locale of ['en', 'th']) {
-    const html = output.get(outputPath(locale, 'services')), d = content[locale].demo;
+    const d = content[locale].demo;
     assert.equal(d.stages.length, 5);
-    assert.equal((html.match(/class="flow-node"/g) || []).length, d.stages.length);
-    for (const label of d.stages) assert.ok(html.includes(esc(label)), `${locale}: missing stage ${label}`);
-    // The halt notice ships hidden; only the script may reveal it.
-    assert.match(html, /<p class="flow-halt" data-halt hidden/);
-    assert.ok(html.includes(esc(d.halt)));
-    // The no-JS argument must survive with the exact revision still named.
-    assert.ok(html.includes(esc(d.static)) && d.static.includes('182'));
+    for (const page of ['home', 'platform']) {
+      const html = output.get(outputPath(locale, page));
+      assert.equal((html.match(/class="flow-node"/g) || []).length, d.stages.length, `${locale}/${page}`);
+      for (const label of d.stages) assert.ok(html.includes(esc(label)), `${locale}/${page}: missing stage ${label}`);
+      assert.match(html, /<p class="flow-halt" data-halt hidden/);
+      assert.ok(html.includes(esc(d.halt)));
+      assert.ok(html.includes(esc(d.static)) && d.static.includes('182'));
+    }
   }
 });
 

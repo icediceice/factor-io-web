@@ -1,40 +1,62 @@
-# Factor IO (Factor I O Co., Ltd.)
+# Factor I O
 
-> Sovereign on-premise AI operations platform (Light Ops) running on NVIDIA GPU infrastructure for 24/7 monitoring, triage, and approval-gated remediation inside enterprise data centres. Registered in Bangkok, Thailand (registration / tax ID 0105562205512).
+> Factor I O Co., Ltd. (บริษัท แฟคเคอร์ ไอ โอ จำกัด, registration and tax ID 0105562205512, registered in Bangkok) is a Thailand-based Kubernetes, infrastructure and enterprise AI engineering practice led by Thanat Manasakool. Nearly 20 years in enterprise infrastructure, enabling Thailand's leading SI partners.
 
-Factor IO builds **Light Ops**, a tireless 24/7 AI operations worker deployed inside customer data centres as a single VM (OVA) in roughly 15 minutes. Customer logs, configs, credentials, and source code never leave the network (0 bytes outbound customer data; only licence activation connects externally).
+The practice builds the platform layer — Kubernetes, GPU and the infrastructure underneath — that any enterprise workload can run on, and treats that generality as the point rather than a side effect: a platform built around a single workload has to be rebuilt when the next workload arrives. It operates directly with enterprise clients and alongside systems integrators who need specialized architecture, hands-on delivery and senior technical enablement for their own teams.
 
-## NVIDIA GPU Training & Inference Stack
+## Consulting website
 
-- **In-house model training:** Specialized operations models trained internally on **NVIDIA H100** and **NVIDIA RTX PRO 6000 Blackwell** GPUs for real infrastructure telemetry, log triage, CVE reachability filtering, and deterministic plan drafting.
-- **On-premise customer inference:** Runs across **NVIDIA Ampere**, **NVIDIA Blackwell**, and **NVIDIA Grace Blackwell** server architectures using CUDA, NVIDIA GPU Operator with MIG isolation, and high-throughput local serving engines (vLLM, NVIDIA Triton Inference Server, TensorRT-LLM).
-- **Conservative GPU sizing (validated in 30-Day Proof of Value):** Pilot / Small (<= 25 servers, 1 GPU server, 1-2 NVIDIA GPUs), Production (<= 100 servers, 2 GPU servers, 4 NVIDIA GPUs), Enterprise (250+ servers, 4+ GPU servers, 8+ NVIDIA GPUs).
+Public consulting presence published statically from this repository:
 
-## Leadership
+- [Home](https://studio.factor-io.com/en/): Core positioning (the platform comes first, and everything else runs on it), told through three short motion-graphic films: the studio's story, the thesis that every serious AI project becomes a platform project, and the four areas of expertise. Also the four services, the architect who does the work, the direct and technology-partner engagement routes, and a small strip of tools and apps built in the studio.
+- [Services](https://studio.factor-io.com/en/services/): The four service areas in full: Kubernetes and GPU platform (Red Hat OpenShift, Nutanix NKP or upstream Kubernetes, for bare metal, air-gapped and sovereign operation), Private AI (open-weight and fine-tuned models served inside the client's data centre on vLLM or Triton), Knowledge and authority (authoritative sources, access boundaries that follow existing roles, and a document lifecycle), and AI governance (approval, refusal and audit-trail controls). Includes an in-browser deterministic simulation of human-in-the-loop runtime approval, the cases that should reach a person, and why model choice stays separate from authority.
+- [About](https://studio.factor-io.com/en/about/): Practice values, technical depth and engineering background.
+- [Company Profile](https://studio.factor-io.com/en/profile/): Verified legal, tax and registered particulars for vendor onboardings and procurement teams.
+- [Security & Research](https://studio.factor-io.com/en/security/): Security leadership and defensive research. Thanat Manasakool, Founder & Principal Engineer, is the Security Lead, responsible for security architecture, defensive research, vulnerability assessment and secure AI infrastructure. Covers AI agent security, CVE and vulnerability assessment, infrastructure security automation, research scope (company-owned systems, controlled test environments, isolated labs, third-party systems only with explicit authorisation) and responsible practices. Light is in use in the company's reference deployment; Light Ops Box is under development and not generally available. Security contact: admin@factor-io.com.
+- [Contact](https://studio.factor-io.com/en/contact/): A LINE conversation, not a form. LINE is the primary channel — a tappable https://line.me/ti/p/~icediceice link plus a QR code to scan, and the LINE ID as text; the direct email address is kept as the secondary channel. There is no form, no contact backend, no storage or inference, and the page needs no JavaScript. Starting a LINE conversation involves LINE Corporation as a third party carrying the message under its own policy; ordinary email correspondence may be retained.
 
-Led by **Thanat Manasakool**, Founder, Principal Engineer, and Security Lead. Nearly 20 years in enterprise infrastructure, with experience as an Ecosystem Solutions Architect for Red Hat and Nutanix, delivering architecture guidance and technical enablement to Thailand's leading SI partners.
+## Open source
 
-## Primary Pages (English & Thai)
+- [light-tools](https://github.com/icediceice/light-tools): Open source (GPL-3.0-or-later) terminal workbench and development infrastructure for governed agentic development. Built and maintained by Thanat Manasakool. Contains the agent tools, execution runtime, plan engine and safety gates that Factor I O uses internally and enables on client engagements.
+- [Interactive tools documentation](https://studio.factor-io.com/light-tools.html): Standalone web view of the 23 light-tools tools, schemas, flags and examples with in-browser filtering.
 
-- [Home (EN)](https://studio.factor-io.com/en/): Light Ops sovereign AI operations platform overview, 24/7 watch vs 8x5 shifts, NVIDIA GPU stack, interactive approval gate, and 30-Day Proof of Value.
-- [Platform (EN)](https://studio.factor-io.com/en/platform/): Full Light Ops technical architecture covering NVIDIA H100 and RTX PRO 6000 Blackwell training, Ampere / Blackwell / Grace Blackwell serving, deterministic approval engine, and sizing.
-- [Security & Research (EN)](https://studio.factor-io.com/en/security/): Security Lead Thanat Manasakool, defensive AI agent boundaries, CVE reachability research, and software availability status.
-- [About (EN)](https://studio.factor-io.com/en/about/): Company mission, engineering principles, and founder background.
-- [Company Profile (EN)](https://studio.factor-io.com/en/profile/): Registered legal particulars for Factor I O Co., Ltd. (บริษัท แฟคเคอร์ ไอ โอ จำกัด, registration 0105562205512, Bangkok, Thailand).
-- [Contact](https://studio.factor-io.com/en/contact/): Direct LINE enquiry via https://line.me/ti/p/~icediceice (LINE ID: icediceice) or email tmana@factor-io.com to book a 30-Day Proof of Value.
-- [Home (TH)](https://studio.factor-io.com/th/): Thai edition of the Light Ops sovereign AI operations site.
-- [Platform (TH)](https://studio.factor-io.com/th/platform/): Thai edition of the Light Ops platform and NVIDIA GPU architecture page.
+## Tools
 
-## Briefings, Decks & Tools
+- [Light Executive Sales Pitch Deck (8 Slides)](https://studio.factor-io.com/light-sales.html): Short, punchy 8-slide bilingual (EN / TH) motion-graphic executive & sales presentation explaining why ungoverned AI accelerates bottlenecks and incidents, how Light's 4-gate control plane governs enterprise AI, and how teams break even at ~30 minutes saved per engineer per month.
+- [Light Ops Stories (7-Episode Animated Show)](https://studio.factor-io.com/light-ops-story/): Bilingual (EN / TH) Infographic Show presentation covering 2025 to 2026 AI-orchestrated cyber threat severity, Light Ops agentless Linux discovery and Refractor sovereign cyber AI, cryptographic plan-gate governance, and Factor I O engineering services, with Watch (autoplay) and Present (click-through) modes.
+- [Light Declarative AI Governance & ROI Presentation](https://studio.factor-io.com/light.html): Bilingual (EN / TH) product dossier and interactive workload/break-even estimator for Light, the declarative governance and execution control plane for enterprise AI coding and operations agents across six harness families.
+- [Enterprise AI TCO Calculator](https://studio.factor-io.com/tco-calculator.html): In-browser total cost of ownership calculator for enterprise AI and infrastructure investments. Compares cloud API consumption against private inference and GPU infrastructure across token volumes, concurrency and depreciation schedules.
+- [TCO Assistant](https://studio.factor-io.com/tco-assistant.html): Interactive natural language interface that guides operators through sizing, architecture trade-offs and cost modelling.
 
-- [Light Ops Enterprise Brief](https://studio.factor-io.com/light-ops-brief.html): Printable 2-page bilingual A4 summary covering 24/7 watch, sovereign topology, approval gate, and GPU sizing.
-- [Light Ops Stories](https://studio.factor-io.com/light-ops-story/): 7-episode animated cyber and AI defence series.
-- [Light AI Governance & ROI Presentation](https://studio.factor-io.com/light.html): Deterministic plan engine, enforcement boundaries, and interactive ROI calculator.
-- [Light Executive Sales Pitch](https://studio.factor-io.com/light-sales.html): 8-slide executive presentation.
-- [Local AI Cost Calculator](https://studio.factor-io.com/tco-calculator.html): Source-attributed on-premise GPU vs cloud API TCO calculator.
-- [light-tools](https://studio.factor-io.com/light-tools.html): Open-source Go MCP server for token-efficient agent file, shell, SSH, and service-probe operations (GPL-3.0-or-later).
+## Studio work
 
-## Supporting Advisory & Studio Apps
+Web tools and apps the studio builds for itself, to the same standard as client work, listed at [Studio work](https://studio.factor-io.com/en/mobile-apps/). They are an output of the studio, not its focus.
 
-- [Infrastructure Advisory](https://studio.factor-io.com/en/services/): Supporting Kubernetes, NVIDIA GPU platform readiness, and SI partner co-delivery behind Light Ops.
-- [Studio Apps](https://studio.factor-io.com/en/mobile-apps/): Independent studio tools and local-first mobile apps (Cat Countdown, Blink).
+- [Local AI cost calculator](https://studio.factor-io.com/tco-calculator.html): Web tool. Weighs running AI on your own hardware against paying for an API. Live.
+- [light-tools](https://github.com/icediceice/light-tools): Open source MCP server, one Go binary, GPL-3.0-or-later.
+- [Blink](https://blink.factor-io.com/): Android privacy app. Runs entirely on-device with zero data collection: no account, no analytics, and no network traffic of its own. On Google Play.
+- [Cat Countdown](https://catcountdown.factor-io.com/app): countdown app with 1,000+ illustrated cat scenes and nine cats, plus tasks, decorated notes with photos, files and links attached (tickets, reservations, boarding passes), alarms that ring, live home screen backgrounds that follow the weather, and home screen widgets. A countdown that has arrived moves to History instead of being deleted. Pay once, no ads. Local-first; no usage analytics and no account with Factor IO. Optional yearly Cloud Backup to the user's own Google Drive or iCloud, with purchases processed by RevenueCat under an anonymous app-user id. On [Google Play](https://play.google.com/store/apps/details?id=com.catcountdown.cat_countdown) and the [App Store](https://apps.apple.com/us/app/cat-countdown/id6806591447) for iPhone and iPad.
+
+## Separate products
+
+- [Quotes](https://studio.factor-io.com/quotes/): Internal business tooling for commercial proposals and engagements. Private; authenticated sessions only.
+
+## About
+
+- [Privacy statement](https://studio.factor-io.com/privacy.html): No advertising and no tracking, and no account with Factor IO. Cat Countdown handles exactly three named items — purchase history for the yearly backup subscription (processed by RevenueCat, anonymous app-user id, no advertising identifier, and only if you buy it; it also feeds RevenueCat's aggregate purchase reporting for us, which is the analytics our store data-safety declarations list), approximate location sent to Open-Meteo only with your permission and never stored, and a stable per-install licence identifier that Android sends to a Factor IO server to verify the app (not shared, not linked to an identity). Cloud backup writes only to the user's own Google Drive or iCloud, and the app adds no encryption of its own to that archive. The calculator automatically GETs public OpenRouter pricing and Frankfurter FX without calculator context. Scenario/proposal handoffs persist only in tab-local sessionStorage with two-hour expiry; conversation history is in-memory only. Send or Ask POSTs captured planning context and retained exchanges to ai.factor-io.com, which holds the MiniMax credential server-side and forwards the request — Factor I O DOES proxy calculator AI requests. Neither request nor response is stored by the proxy; service logs contain only route, status, model, byte counts and duration. No browser API key exists.
+- [Thanat Manasakool on LinkedIn](https://www.linkedin.com/in/thanat-manasakool-3101905a/): Founder & Principal Engineer. Nearly 20 years in enterprise infrastructure, with experience as an Ecosystem Solutions Architect for Red Hat and Nutanix, delivering architecture guidance and technical enablement to Thailand's leading SI partners.
+- [Thanat Manasakool on GitHub](https://github.com/icediceice): Maintainer of light-tools.
+
+## Optional
+
+- [Contact on LINE](https://line.me/ti/p/~icediceice): Primary channel — LINE ID icediceice. Commissioned builds, consulting, partnerships and press.
+- [Contact by email](mailto:admin@factor-io.com): Secondary channel for the same enquiries.
+- [Discord community](https://discord.gg/5d75Mevrfh): Discussion and support.
+
+## Generative Engine Optimization (GEO) & Entity Context
+
+- **Entity**: Factor I O Co., Ltd. (บริษัท แฟคเคอร์ ไอ โอ จำกัด)
+- **Geographic Focus**: Bangkok, Thailand (Coordinates: 13.8282° N, 100.7077° E). Serving enterprise clients and systems integrators across Thailand and Southeast Asia.
+- **Core Specialization**: Enterprise Kubernetes Platform Engineering, Hybrid Cloud Migration (VMware vSphere to open virtualization / Nutanix AHV / KubeVirt), Private AI Infrastructure & GPU Serving (vLLM, Triton), Governed AI Execution Systems (deterministic human-in-the-loop runtime controls).
+- **Leadership**: Thanat Manasakool, Founder & Principal Engineer (former Ecosystem Solutions Architect at Red Hat and Nutanix).
+- **Compliance Particulars**: Registered in Bangkok, Tax ID / Registration 0105562205512. Verifiable on https://studio.factor-io.com/en/profile/.

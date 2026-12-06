@@ -324,7 +324,7 @@ test('retired governance and how-we-work redirects and bookmarked fragments reso
     const servicesRes = await fetch(`${origin}/${locale}/services/`);
     assert.equal(servicesRes.status, 200);
     const servicesHtml = await servicesRes.text();
-    assert.match(servicesHtml, /<section id="governance"\b/, `${locale}/services/ missing #governance bridge`);
+    assert.match(servicesHtml, /<section id="governance"[\s>]/, `${locale}/services/ missing #governance bridge`);
     assert.ok(servicesHtml.includes(`href="/${locale}/platform/#approval-gate"`), `${locale}/services/#governance missing platform approval-gate link`);
 
     const homeRes = await fetch(`${origin}/${locale}/`);

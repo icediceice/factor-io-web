@@ -8,13 +8,13 @@ import { once } from 'node:events';
 import { resolve } from 'node:path';
 import vm from 'node:vm';
 import { config, routes, routePath, outputPath } from '../site/config.mjs';
-import { esc, renderPage } from '../site/templates.mjs';
+import { esc, renderPage, safeHref } from '../site/templates.mjs';
 import { lightContent, DEFAULT_WORKLOAD, WORKLOAD_PRESETS, calculateEconomics, bindPresentation, renderLight } from '../site/light-presentation.mjs';
 import { lightSalesContent, bindSalesDeck, renderLightSales } from '../site/light-sales-deck.mjs';
 import { ROOT, generate, loadContent, assertParity, samePreviewBytes, checkPreview, publishedMedia, publishedStoryBundle } from '../scripts/build-site.mjs';
-import { createDemo, flowStates, bindFilm } from '../assets/site.js';
+import { createDemo, flowStates, bindFilm, bindArchTabs } from '../assets/site.js';
 import { chapterTag } from '../scripts/films/kit.js';
-import { films, filmFile, filmPoster, work, workFile } from '../site/media.mjs';
+import { films, filmFile, filmPoster, platformMedia, platformFile, work, workFile } from '../site/media.mjs';
 
 const read = path => readFile(resolve(ROOT, path), 'utf8');
 const content = await loadContent(), output = await generate();
@@ -69,7 +69,7 @@ test('published comparison allows only removal of exact opt-out comments, not ob
 });
 
 test('all committed output matches deterministic generation with no wall-clock dependency', async () => {
-  assert.equal(output.size, 18);
+  assert.equal(output.size, 20);
   for (const [path, bytes] of output) assert.equal(await read(path), bytes, path);
   const OldDate = globalThis.Date;
   try {
@@ -197,19 +197,20 @@ test('flowchart stages never claim an approval or a human wait that did not happ
   assert.deepEqual(flowStates(d), ['pass', 'pass', 'deny', 'wait', 'idle']);
 });
 
-// The approval illustration moved from the retired /governance/ route onto the services
-// page, where AI governance is one of the four services rather than a product of its own.
-test('governance flowchart renders one node per declared stage, in both locales', () => {
+// The approval-gate flowchart lives on both home and the dedicated platform route,
+// proving the deterministic human-approval boundary in both locales.
+test('governance flowchart renders one node per declared stage on home and platform, in both locales', () => {
   for (const locale of ['en', 'th']) {
-    const html = output.get(outputPath(locale, 'services')), d = content[locale].demo;
+    const d = content[locale].demo;
     assert.equal(d.stages.length, 5);
-    assert.equal((html.match(/class="flow-node"/g) || []).length, d.stages.length);
-    for (const label of d.stages) assert.ok(html.includes(esc(label)), `${locale}: missing stage ${label}`);
-    // The halt notice ships hidden; only the script may reveal it.
-    assert.match(html, /<p class="flow-halt" data-halt hidden/);
-    assert.ok(html.includes(esc(d.halt)));
-    // The no-JS argument must survive with the exact revision still named.
-    assert.ok(html.includes(esc(d.static)) && d.static.includes('182'));
+    for (const page of ['home', 'platform']) {
+      const html = output.get(outputPath(locale, page));
+      assert.equal((html.match(/class="flow-node"/g) || []).length, d.stages.length, `${locale}/${page}`);
+      for (const label of d.stages) assert.ok(html.includes(esc(label)), `${locale}/${page}: missing stage ${label}`);
+      assert.match(html, /<p class="flow-halt" data-halt hidden/);
+      assert.ok(html.includes(esc(d.halt)));
+      assert.ok(html.includes(esc(d.static)) && d.static.includes('182'));
+    }
   }
 });
 
@@ -230,31 +231,126 @@ test('published output omits vendor product framing and preserves founder employ
   assert.doesNotMatch(text, /Nutanix inference|optional Nutanix/);
 });
 
-// The site had drifted off its own research spec: docs/service-offer-spec.md:102 argues the
-// platform LEADS ("every AI conversation in an enterprise eventually becomes a Kubernetes
-// conversation") while every page led with Enterprise AI. The ordering is the argument, so
-// pin it — the ledger numerals come from array position in templates.mjs, which means a
-// reordered items array silently renumbers the page with nothing else to notice.
-test('the platform leads: Kubernetes heads both ledgers, the focus statement ships, and no hero names AI first', () => {
-  for (const locale of ['en', 'th']) {
-    const c = content[locale];
-    for (const [page, id] of [['home', 'services'], ['services', 'offer']]) {
-      const ledger = c.pages[page].sections.find(s => s.id === id);
-      assert.ok(ledger, `${locale}/${page}: no ${id} ledger`);
-      assert.equal(ledger.items.length, 4, `${locale}/${page}: ${id} is no longer four services`);
-      assert.match(ledger.items[0].title, /Kubernetes/, `${locale}/${page}: ${id} does not lead with Kubernetes`);
+const mainVisibleText = html => decode(
+  html
+    .match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1]
+    .replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ')
+);
+
+// Light Ops sovereign AI operations and real NVIDIA GPU training/inference hardware
+// must appear in buyer-visible <main> copy (not solely in JSON-LD, <head>, alt, or data-* attrs).
+test('Light Ops and NVIDIA GPU training/inference hardware appear in visible main copy on root, home, and platform', () => {
+  const required = ['Light Ops', 'NVIDIA H100', 'NVIDIA RTX PRO 6000 Blackwell', 'NVIDIA Ampere', 'NVIDIA Blackwell', 'NVIDIA Grace Blackwell'];
+  const pages = [
+    ['root', output.get('index.html')],
+    ...['en', 'th'].flatMap(locale => ['home', 'platform'].map(page => [`${locale}/${page}`, output.get(outputPath(locale, page))])),
+  ];
+  for (const [label, html] of pages) {
+    const visible = mainVisibleText(html);
+    for (const term of required) {
+      assert.ok(visible.includes(term), `${label}: missing visible main term ${term}`);
     }
-    const focus = c.pages.home.sections[0];
-    assert.equal(focus.id, 'focus', `${locale}: the focus statement is not the first home section`);
-    assert.equal(focus.kind, 'statement', `${locale}: focus must stay a statement — it carries no item list`);
-    assert.equal(focus.items.length, 0);
-    const html = output.get(outputPath(locale, 'home'));
-    assert.ok(html.includes('id="focus"'), `${locale}: focus section missing from the rendered home page`);
-    assert.ok(html.includes(esc(focus.title)), `${locale}: focus title missing from the rendered home page`);
-    // Kubernetes must be named before AI in the hero, in both locales.
-    const hero = `${c.pages.home.headline} ${c.pages.home.lede}`;
-    assert.ok(hero.includes('Kubernetes'), `${locale}: the hero never names Kubernetes`);
-    assert.ok(hero.indexOf('Kubernetes') < hero.indexOf('AI'), `${locale}: the hero names AI before Kubernetes`);
+    // Never claim NVIDIA Inception membership prematurely.
+    assert.doesNotMatch(html, /NVIDIA Inception (member|partner|certified)/i, `${label}: premature Inception claim`);
+  }
+  // Prove metadata alone cannot satisfy the visible-copy check.
+  const strippedMain = output.get('en/index.html').replace(/<main\b[^>]*>[\s\S]*?<\/main>/, '<main><p>Light Ops only</p></main>');
+  assert.ok(strippedMain.includes('NVIDIA H100'), 'JSON-LD still carries NVIDIA H100');
+  assert.ok(!mainVisibleText(strippedMain).includes('NVIDIA H100'), 'mainVisibleText must not match JSON-LD');
+});
+
+// Primary navigation spotlights Platform, Security, About, Profile, and Contact;
+// advisory (/services/) and studio apps (/mobile-apps/) stay in the footer.
+test('primary navigation spotlights Platform while advisory and mobile apps move to the footer', () => {
+  for (const locale of ['en', 'th']) {
+    for (const page of ['home', 'platform']) {
+      const html = output.get(outputPath(locale, page));
+      const navHtml = html.match(/<div class="header-nav"[\s\S]*?<\/div>/)[0];
+      assert.ok(navHtml.includes(`href="${routePath(locale, 'platform')}"`), `${locale}/${page}: nav missing platform`);
+      assert.ok(!navHtml.includes(`href="${routePath(locale, 'services')}"`), `${locale}/${page}: services should not be in top nav`);
+      assert.ok(!navHtml.includes(`href="${routePath(locale, 'mobile-apps')}"`), `${locale}/${page}: mobile-apps should not be in top nav`);
+    }
+  }
+});
+
+// assertParity must reject array/object mismatches symmetrically in either locale direction.
+test('assertParity rejects asymmetric array vs object containers in both directions', () => {
+  assert.throws(() => assertParity({}, []), /Translation array mismatch/);
+  assert.throws(() => assertParity([], {}), /Translation array mismatch/);
+  assert.throws(() => assertParity({ a: 'x' }, ['x']), /Translation array mismatch/);
+  assert.throws(() => assertParity(['x'], { a: 'x' }), /Translation array mismatch/);
+  const en = structuredClone(content.en), th = structuredClone(content.th);
+  en.pages.platform.sections.find(s => s.id === 'topology').items = {};
+  assert.throws(() => assertParity(en, th), /Translation array mismatch: content\.pages\.platform\.sections\[\d+\]\.items/);
+  const en2 = structuredClone(content.en), th2 = structuredClone(content.th);
+  th2.pages.platform.sections.find(s => s.id === 'topology').items = {};
+  assert.throws(() => assertParity(en2, th2), /Translation array mismatch: content\.pages\.platform\.sections\[\d+\]\.items/);
+});
+
+// Resource destinations must admit only safe relative, HTTPS, and mailto URLs, and preserve
+// Cloudflare email_off opt-out markers for both mailto links and bare email addresses.
+test('resources section enforces URL scheme policy and email_off opt-out on cards and secondary links', () => {
+  for (const ok of ['/en/platform/#approval-gate', '#approval-gate', 'https://studio.factor-io.com/', 'mailto:tmana@factor-io.com']) {
+    assert.equal(safeHref(ok), ok);
+  }
+  const cloneWithResource = (cardHref, secondaryHref = '/{locale}/platform/', body = 'Contact tmana@factor-io.com for sizing.') => {
+    const c = structuredClone(content.en);
+    c.pages.home.sections = [{
+      id: 'res-test',
+      kind: 'resources',
+      title: 'Resources test',
+      body: 'Body text.',
+      items: [{ kindLabel: 'DOC', title: 'Direct email tmana@factor-io.com', href: cardHref, body }],
+      secondary: { lead: 'Email tmana@factor-io.com directly.', links: [{ label: 'Secondary', href: secondaryHref }] },
+    }];
+    return renderPage(c, 'home');
+  };
+  const rendered = cloneWithResource('mailto:tmana@factor-io.com', 'https://studio.factor-io.com/');
+  assert.ok(rendered.includes('<!--email_off--><a href="mailto:tmana@factor-io.com">Direct email tmana@factor-io.com</a><!--/email_off-->'));
+  assert.ok(rendered.includes('<p><!--email_off-->Contact tmana@factor-io.com for sizing.<!--/email_off--></p>'));
+  assert.ok(rendered.includes('<p class="backseat-note"><!--email_off-->Email tmana@factor-io.com directly.<!--/email_off--></p>'));
+  for (const bad of ['javascript:alert(1)', 'data:text/html,<script>alert(1)</script>', '//evil.example/x', 'http://insecure.example/', 'vbscript:msgbox(1)']) {
+    assert.throws(() => cloneWithResource(bad), /Unsafe href|Invalid href/, `card href ${bad} must be rejected`);
+    assert.throws(() => cloneWithResource('/en/platform/', bad), /Unsafe href|Invalid href/, `secondary href ${bad} must be rejected`);
+  }
+});
+
+// Retired redirect stubs and bookmarked section fragments must resolve to real elements
+// over the served HTTP surface in both locales.
+test('retired governance and how-we-work redirects and bookmarked fragments resolve over HTTP', async t => {
+  const origin = await staticOrigin(t);
+  for (const locale of ['en', 'th']) {
+    const servicesRes = await fetch(`${origin}/${locale}/services/`);
+    assert.equal(servicesRes.status, 200);
+    const servicesHtml = await servicesRes.text();
+    assert.match(servicesHtml, /<section id="governance"[\s>]/, `${locale}/services/ missing #governance bridge`);
+    assert.ok(servicesHtml.includes(`href="/${locale}/platform/#approval-gate"`), `${locale}/services/#governance missing platform approval-gate link`);
+
+    const homeRes = await fetch(`${origin}/${locale}/`);
+    assert.equal(homeRes.status, 200);
+    const homeHtml = await homeRes.text();
+    assert.match(homeHtml, /id="sizing"/, `${locale}/ missing #sizing`);
+    assert.match(homeHtml, /id="process"/, `${locale}/ missing #process compatibility anchor`);
+
+    const stubs = [
+      { stub: `/${locale}/governance/`, expected: `/${locale}/platform/#approval-gate` },
+      { stub: `/${locale}/how-we-work/`, expected: `/${locale}/#process` },
+    ];
+    for (const { stub, expected } of stubs) {
+      const res = await fetch(`${origin}${stub}`);
+      assert.equal(res.status, 200, `${stub}: expected 200`);
+      const html = await res.text();
+      const refresh = html.match(/<meta http-equiv="refresh" content="0;\s*url=([^"]+)">/i)?.[1];
+      const fallback = html.match(/<a class="button" href="([^"]+)">/)?.[1];
+      assert.equal(refresh, expected, `${stub}: refresh url mismatch`);
+      assert.equal(fallback, expected, `${stub}: fallback href mismatch`);
+      const [targetPath, fragment] = expected.split('#');
+      const targetRes = await fetch(`${origin}${targetPath}`);
+      assert.equal(targetRes.status, 200, `${stub} -> ${targetPath}: expected 200`);
+      const targetHtml = await targetRes.text();
+      assert.ok(targetHtml.includes(`id="${fragment}"`), `${stub} -> ${expected}: target missing id="${fragment}"`);
+    }
   }
 });
 
@@ -305,7 +401,7 @@ test('security page states its lead, contact and product status as visible text,
     const html = output.get(outputPath(locale, 'security'));
     const text = decode(html.replace(/<head>[\s\S]*?<\/head>/, '').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ');
     for (const fact of [config.founder, 'Security Lead', config.email, config.registration]) assert.ok(text.includes(fact), `${locale}: page text omits ${fact}`);
-    assert.match(text, /Light Ops Box · (under development|อยู่ระหว่างพัฒนา)/, `${locale}: Light Ops Box is not marked as under development`);
+    assert.match(text, /Light Ops · (available for 30-day Proof of Value|พร้อมสำหรับ Proof of Value 30 วัน)/, `${locale}: Light Ops status is missing`);
     assert.match(text, /Light · (in use|ใช้งานอยู่)/, `${locale}: Light is not marked as in use`);
     assert.doesNotMatch(html, /Anthropic|Claude|\bCVP\b|ISO\/?IEC|27001|SOC ?2|bug bounty/i, `${locale}: unsupported or programme-specific wording`);
   }
@@ -388,51 +484,72 @@ test('the served llms.txt contact route describes LINE, not the deleted email dr
   assert.doesNotMatch(bullet, /draft/i);
 });
 
-// The films carry the argument the old deck carried in text, so a missing render or a
-// chapter bar that drifted from site/media.mjs would leave the story half told.
-test('the three films ship in both locales with their poster, media-timed chapters and a transcript', async () => {
+// Bespoke sovereign infrastructure visuals ship on disk and render on home and platform,
+// while the interactive NVIDIA architecture switcher toggles panels cleanly.
+test('platform visuals ship on disk and NVIDIA architecture tabs switch visible profiles', async () => {
+  for (const [key, spec] of Object.entries(platformMedia)) {
+    const info = await stat(resolve(ROOT, platformFile(spec.file).slice(1)));
+    assert.ok(info.size > 50000, `${key}: ${spec.file} missing or unexpectedly small`);
+  }
   for (const locale of ['en', 'th']) {
-    const home = output.get(outputPath(locale, 'home'));
-    for (const id of Object.keys(films)) {
-      assert.ok((await stat(resolve(ROOT, filmFile(id, locale).slice(1)))).size > 100000, `${id}-${locale}.mp4 is missing or empty`);
-      assert.ok((await stat(resolve(ROOT, filmPoster(id, locale).slice(1)))).isFile(), `${id}-${locale}.jpg is missing`);
-      assert.ok(home.includes(`data-film="${id}"`), `${locale}: home does not carry the ${id} film`);
-      for (const start of films[id].chapters) assert.ok(home.includes(`data-start="${start}"`), `${locale}: ${id} has no chapter at ${start}s`);
-      assert.ok(home.includes(`id="film-${id}-transcript"`), `${locale}: ${id} has no transcript`);
+    for (const page of ['home', 'platform']) {
+      const html = output.get(outputPath(locale, page));
+      assert.ok(html.includes(platformFile(platformMedia.hero.file)), `${locale}/${page}: missing hero visual`);
+      assert.ok(html.includes(platformFile(platformMedia.nvidiaStack.file)), `${locale}/${page}: missing stack visual`);
+      assert.ok(html.includes('data-arch-tabs'), `${locale}/${page}: missing NVIDIA architecture switcher`);
     }
   }
+  const makeTab = () => {
+    const el = new EventTarget();
+    el.attrs = new Map();
+    el.setAttribute = (k, v) => el.attrs.set(k, String(v));
+    el.getAttribute = k => el.attrs.get(k) ?? null;
+    el.focus = () => { el.focused = true; };
+    return el;
+  };
+  const tabs = [makeTab(), makeTab(), makeTab()];
+  const panels = [{ hidden: false }, { hidden: true }, { hidden: true }];
+  const root = { querySelectorAll: sel => sel === '[data-arch-tab]' ? tabs : panels };
+  bindArchTabs(root);
+  assert.equal(tabs[0].getAttribute('aria-selected'), 'true');
+  assert.equal(panels[0].hidden, false);
+  assert.equal(panels[1].hidden, true);
+  tabs[1].dispatchEvent(new Event('click'));
+  assert.equal(tabs[0].getAttribute('aria-selected'), 'false');
+  assert.equal(tabs[1].getAttribute('aria-selected'), 'true');
+  assert.equal(panels[0].hidden, true);
+  assert.equal(panels[1].hidden, false);
+  const keyRight = new Event('keydown');
+  keyRight.key = 'ArrowRight';
+  keyRight.preventDefault = () => {};
+  tabs[1].dispatchEvent(keyRight);
+  assert.equal(tabs[2].getAttribute('aria-selected'), 'true');
+  assert.equal(panels[2].hidden, false);
+  assert.equal(tabs[2].focused, true);
 });
 
-// Apps and tools are output of the studio, not its pitch: the home strip is the last
-// section, leads with the web tools, plays no video, and every tile has a full entry.
-test('studio work stays secondary on home and every tile resolves to a full entry with real media', async () => {
+// Apps and tools take a back seat behind Light Ops: home links quietly to /mobile-apps/
+// without embedding consumer app promos, while /mobile-apps/ keeps every full entry and real media.
+test('studio work stays in the back seat behind Light Ops and every entry resolves with real media', async () => {
   for (const locale of ['en', 'th']) {
-    const strip = content[locale].pages.home.sections.at(-1);
-    assert.equal(strip.kind, 'work'); assert.equal(strip.variant, 'strip');
-    const frames = strip.items.map(item => work[item.id].frame);
-    assert.equal(frames[0], 'browser', `${locale}: the web tools no longer lead the strip`);
-    assert.ok(frames.includes('phone') && frames.includes('icon'), `${locale}: the strip lost its Android output`);
     const home = output.get(outputPath(locale, 'home')), full = output.get(outputPath(locale, 'mobile-apps'));
     assert.ok(!home.includes('frame-promo') && !home.includes('cat-countdown-promo'), `${locale}: the app promo belongs on the studio-work page`);
-    for (const item of strip.items) {
-      assert.ok(home.includes(`href="${routePath(locale, 'mobile-apps')}#${item.id}"`), `${locale}: ${item.id} tile does not link to its entry`);
-      assert.ok(full.includes(`id="${item.id}"`), `${locale}: studio work has no ${item.id} entry`);
-      for (const shot of work[item.id].shots) assert.ok((await stat(resolve(ROOT, 'assets/work', shot.file))).isFile(), shot.file);
+    assert.ok(home.includes(`href="${routePath(locale, 'mobile-apps')}"`), `${locale}: home does not link to studio apps`);
+    for (const id of Object.keys(work)) {
+      assert.ok(full.includes(`id="${id}"`), `${locale}: studio work has no ${id} entry`);
+      for (const shot of work[id].shots) assert.ok((await stat(resolve(ROOT, 'assets/work', shot.file))).isFile(), shot.file);
     }
   }
   // Blink is shown by its icon only, by decision: no interface capture ships.
   assert.equal(work.blink.frame, 'icon'); assert.equal(work.blink.shots.length, 1);
 });
 
-// Cat Countdown has its own selling page; the studio sends readers there with a filled
-// button, to /app, which never bounces a phone to the store.
-test('home and studio work send readers to the Cat Countdown page with a filled button', async () => {
+// Cat Countdown keeps its selling-page CTA on /mobile-apps/ (back seat), sending readers to /app.
+test('studio work sends readers to the Cat Countdown page with a filled button', async () => {
   for (const locale of ['en', 'th']) {
-    for (const page of ['home', 'mobile-apps']) {
-      const html = output.get(outputPath(locale, page));
-      assert.match(html, /<a class="button" href="https:\/\/catcountdown\.factor-io\.com\/app">[^<]+<\/a>/, `${locale} ${page}`);
-    }
-    assert.doesNotMatch(output.get(outputPath(locale, 'mobile-apps')), /Not yet released|ยังไม่เปิดตัว/, locale);
+    const html = output.get(outputPath(locale, 'mobile-apps'));
+    assert.match(html, /<a class="button" href="https:\/\/catcountdown\.factor-io\.com\/app">[^<]+<\/a>/, `${locale} mobile-apps`);
+    assert.doesNotMatch(html, /Not yet released|ยังไม่เปิดตัว/, locale);
   }
 });
 
@@ -993,7 +1110,7 @@ test('real static server handles locale directories, redirects, HEAD, missing pa
   const catLanding = await fetch(`${base}/cat-countdown.html`); assert.equal(catLanding.status, 200); assert.equal(await catLanding.text(), await read('cat-countdown.html'));
   const catDirRedirect = await fetch(`${base}/catcountdown`, { redirect: 'manual' }); assert.equal(catDirRedirect.status, 301); assert.equal(catDirRedirect.headers.get('location'), '/catcountdown/');
   // Retired routes and /catcountdown/ are hand-written stubs, not generated output: they must still resolve rather than 404.
-  for (const path of ['/en/platform/', '/en/governance/', '/en/how-we-work/', '/th/platform/', '/th/governance/', '/th/how-we-work/', '/catcountdown/']) {
+  for (const path of ['/en/governance/', '/en/how-we-work/', '/th/governance/', '/th/how-we-work/', '/catcountdown/']) {
     const stub = await fetch(base + path); assert.equal(stub.status, 200, path);
     const body = await stub.text();
     assert.match(body, /<meta http-equiv="refresh"/, path);
@@ -1103,8 +1220,9 @@ test('each film names a chapter at most 0.2s before the page marks it, and never
   }
 }));
 
-test('the live check fetches every film, poster, studio visual and font, and fails when one is missing', async () => {
+test('the live check fetches every platform visual, film, poster, studio visual and font, and fails when one is missing', async () => {
   const media = await publishedMedia(), css = await read('assets/site.css');
+  for (const [id, spec] of Object.entries(platformMedia)) assert.ok(media.includes(platformFile(spec.file)), `platform:${id}`);
   for (const id of Object.keys(films)) for (const locale of Object.keys(config.locales)) assert.ok(media.includes(filmFile(id, locale)) && media.includes(filmPoster(id, locale)), `${id}-${locale}`);
   for (const [id, m] of Object.entries(work)) for (const file of [...m.shots.map(shot => shot.file), ...(m.promo ? [m.promo.file, m.promo.poster] : [])]) assert.ok(media.includes(workFile(file)), `${id}: ${file}`);
   assert.equal(media.filter(path => path.startsWith('/assets/fonts/')).length, css.match(/@font-face/g).length);
@@ -1115,6 +1233,7 @@ test('the live check fetches every film, poster, studio visual and font, and fai
   };
   await withGlobals({ fetch: served(null) }, () => checkPreview('https://verification.invalid/', output));
   await withGlobals({ fetch: served(filmFile('expertise', 'th')) }, () => assert.rejects(checkPreview('https://verification.invalid/', output), /\/assets\/films\/expertise-th\.mp4: HTTP 404/));
+  await withGlobals({ fetch: served(platformFile(platformMedia.hero.file)) }, () => assert.rejects(checkPreview('https://verification.invalid/', output), /\/assets\/platform\/hero-ops-rack\.png: HTTP 404/));
 });
 
 test('Light presentation maintains EN/TH parity, claim-register qualifiers, schema identity, and cross-site navigation', async () => {
@@ -1656,7 +1775,7 @@ test('bindSalesDeck and emitted light-sales.html inline script: slide navigation
 });
 
 test('Light Ops Stories bundle exports cleanly, wires fragment-free bilingual links, and serves range-enabled media', async t => {
-  assert.equal(output.size, 18);
+  assert.equal(output.size, 20);
   assert.equal(output.has('light-ops-story/index.html'), false);
 
   const bundle = new Map(await publishedStoryBundle());

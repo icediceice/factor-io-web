@@ -300,7 +300,7 @@ test('security page states its lead, contact and product status as visible text,
     const html = output.get(outputPath(locale, 'security'));
     const text = decode(html.replace(/<head>[\s\S]*?<\/head>/, '').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ');
     for (const fact of [config.founder, 'Security Lead', config.email, config.registration]) assert.ok(text.includes(fact), `${locale}: page text omits ${fact}`);
-    assert.match(text, /Light Ops Box · (under development|อยู่ระหว่างพัฒนา)/, `${locale}: Light Ops Box is not marked as under development`);
+    assert.match(text, /Light Ops · (available for 30-day Proof of Value|พร้อมสำหรับ Proof of Value 30 วัน)/, `${locale}: Light Ops status is missing`);
     assert.match(text, /Light · (in use|ใช้งานอยู่)/, `${locale}: Light is not marked as in use`);
     assert.doesNotMatch(html, /Anthropic|Claude|\bCVP\b|ISO\/?IEC|27001|SOC ?2|bug bounty/i, `${locale}: unsupported or programme-specific wording`);
   }

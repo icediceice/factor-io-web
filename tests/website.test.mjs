@@ -1220,8 +1220,9 @@ test('each film names a chapter at most 0.2s before the page marks it, and never
   }
 }));
 
-test('the live check fetches every film, poster, studio visual and font, and fails when one is missing', async () => {
+test('the live check fetches every platform visual, film, poster, studio visual and font, and fails when one is missing', async () => {
   const media = await publishedMedia(), css = await read('assets/site.css');
+  for (const [id, spec] of Object.entries(platformMedia)) assert.ok(media.includes(platformFile(spec.file)), `platform:${id}`);
   for (const id of Object.keys(films)) for (const locale of Object.keys(config.locales)) assert.ok(media.includes(filmFile(id, locale)) && media.includes(filmPoster(id, locale)), `${id}-${locale}`);
   for (const [id, m] of Object.entries(work)) for (const file of [...m.shots.map(shot => shot.file), ...(m.promo ? [m.promo.file, m.promo.poster] : [])]) assert.ok(media.includes(workFile(file)), `${id}: ${file}`);
   assert.equal(media.filter(path => path.startsWith('/assets/fonts/')).length, css.match(/@font-face/g).length);
@@ -1232,6 +1233,7 @@ test('the live check fetches every film, poster, studio visual and font, and fai
   };
   await withGlobals({ fetch: served(null) }, () => checkPreview('https://verification.invalid/', output));
   await withGlobals({ fetch: served(filmFile('expertise', 'th')) }, () => assert.rejects(checkPreview('https://verification.invalid/', output), /\/assets\/films\/expertise-th\.mp4: HTTP 404/));
+  await withGlobals({ fetch: served(platformFile(platformMedia.hero.file)) }, () => assert.rejects(checkPreview('https://verification.invalid/', output), /\/assets\/platform\/hero-ops-rack\.png: HTTP 404/));
 });
 
 test('Light presentation maintains EN/TH parity, claim-register qualifiers, schema identity, and cross-site navigation', async () => {

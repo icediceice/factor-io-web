@@ -19,8 +19,8 @@ const VALID_KINDS = [
 ];
 
 export function assertParity(a, b, path = 'content') {
-  if (Array.isArray(a)) {
-    if (!Array.isArray(b) || a.length !== b.length) throw new Error(`Translation array mismatch: ${path}`);
+  if (Array.isArray(a) || Array.isArray(b)) {
+    if (!Array.isArray(a) || !Array.isArray(b) || a.length !== b.length) throw new Error(`Translation array mismatch: ${path}`);
     a.forEach((v, i) => assertParity(v, b[i], `${path}[${i}]`));
   } else if (a && typeof a === 'object') {
     if (!b || typeof b !== 'object' || JSON.stringify(Object.keys(a).sort()) !== JSON.stringify(Object.keys(b).sort())) throw new Error(`Translation keys mismatch: ${path}`);

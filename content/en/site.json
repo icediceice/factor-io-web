@@ -381,7 +381,7 @@
             {
               "label": "In-House Model Training",
               "title": "Trained on NVIDIA H100 and NVIDIA RTX PRO 6000 Blackwell",
-              "body": "We train our own operations models internally on NVIDIA H100 and NVIDIA RTX PRO 6000 Blackwell GPUs using real infrastructure logs, runbooks, CVE reachability patterns, and strict tool-call constraints.",
+              "body": "Our operations weights are trained internally on real infrastructure logs, runbooks, CVE reachability patterns, and strict tool-call constraints.",
               "tags": [
                 "NVIDIA H100",
                 "NVIDIA RTX PRO 6000 Blackwell",

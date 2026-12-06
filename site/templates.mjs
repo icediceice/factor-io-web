@@ -239,17 +239,21 @@ function nvidiaStack(s) {
   return `<div class="stack-layout"><div class="stack-visual-col">${img}${profiles}</div>${specs}</div>`;
 }
 
-function sizing(s) {
+function sizing(s, page) {
   const tiers = `<div class="sizing-grid">${s.tiers.map(t => `<article class="sizing-tier${t.style ? ` sizing-${esc(t.style)}` : ''}"><p class="sizing-label">${esc(t.tier)}</p><h3>${esc(t.scale)}</h3><p class="sizing-hw">${esc(t.hardware)}</p><p class="sizing-detail">${esc(t.detail)}</p></article>`).join('')}</div>`;
-  const pov = s.milestones?.length ? `<div class="pov-rail"><div class="pov-head"><h3>${esc(s.povTitle)}</h3><p>${esc(s.povBody)}</p></div><ol class="pov-steps">${s.milestones.map(ms => `<li><span class="pov-time">${esc(ms.time)}</span><h4>${esc(ms.title)}</h4><p>${esc(ms.detail)}</p></li>`).join('')}</ol></div>` : '';
+  const povId = page === 'home' ? ' id="process"' : '';
+  const pov = s.milestones?.length ? `<div class="pov-rail"${povId}><div class="pov-head"><h3>${esc(s.povTitle)}</h3><p>${esc(s.povBody)}</p></div><ol class="pov-steps">${s.milestones.map(ms => `<li><span class="pov-time">${esc(ms.time)}</span><h4>${esc(ms.title)}</h4><p>${esc(ms.detail)}</p></li>`).join('')}</ol></div>` : '';
   const foot = s.footnote ? `<p class="section-footnote">${esc(s.footnote)}</p>` : '';
   return `${tiers}${pov}${foot}`;
 }
 
 function resources(c, s) {
-  const resolveHref = href => href.replace(/\{locale\}/g, c.locale);
-  const cards = `<ul class="resource-grid">${s.items.map(item => `<li class="resource-card"><p class="resource-kind">${esc(item.kindLabel)}</p><h3><a href="${esc(resolveHref(item.href))}">${esc(item.title)}</a></h3><p>${esc(item.body)}</p></li>`).join('')}</ul>`;
-  const secondary = s.secondary ? `<div class="backseat-strip"><p class="backseat-note">${esc(s.secondary.lead)}</p><div class="backseat-links">${s.secondary.links.map(item => link(resolveHref(item.href), item.label, 'text-link')).join('')}</div></div>` : '';
+  const resolveHref = href => safeHref(href.replace(/\{locale\}/g, c.locale));
+  const textWithMail = value => hasAddress(value) ? optOut(esc(value)) : esc(value);
+  const cards = s.items?.length
+    ? `<ul class="resource-grid">${s.items.map(item => `<li class="resource-card"><p class="resource-kind">${esc(item.kindLabel)}</p><h3>${link(resolveHref(item.href), item.title, '')}</h3><p>${textWithMail(item.body)}</p></li>`).join('')}</ul>`
+    : '';
+  const secondary = s.secondary ? `<div class="backseat-strip"><p class="backseat-note">${textWithMail(s.secondary.lead)}</p><div class="backseat-links">${s.secondary.links.map(item => link(resolveHref(item.href), item.label, 'text-link')).join('')}</div></div>` : '';
   return `${cards}${secondary}`;
 }
 

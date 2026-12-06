@@ -231,31 +231,25 @@ test('published output omits vendor product framing and preserves founder employ
   assert.doesNotMatch(text, /Nutanix inference|optional Nutanix/);
 });
 
-// The site had drifted off its own research spec: docs/service-offer-spec.md:102 argues the
-// platform LEADS ("every AI conversation in an enterprise eventually becomes a Kubernetes
-// conversation") while every page led with Enterprise AI. The ordering is the argument, so
-// pin it — the ledger numerals come from array position in templates.mjs, which means a
-// reordered items array silently renumbers the page with nothing else to notice.
-test('the platform leads: Kubernetes heads both ledgers, the focus statement ships, and no hero names AI first', () => {
+// Light Ops sovereign AI operations leads the company site on both home and /platform/,
+// documenting real NVIDIA GPU training and inference hardware while moving advisory and
+// mobile apps out of primary navigation.
+test('Light Ops sovereign AI operations and NVIDIA GPU inference stack lead home and platform, in both locales', () => {
   for (const locale of ['en', 'th']) {
-    const c = content[locale];
-    for (const [page, id] of [['home', 'services'], ['services', 'offer']]) {
-      const ledger = c.pages[page].sections.find(s => s.id === id);
-      assert.ok(ledger, `${locale}/${page}: no ${id} ledger`);
-      assert.equal(ledger.items.length, 4, `${locale}/${page}: ${id} is no longer four services`);
-      assert.match(ledger.items[0].title, /Kubernetes/, `${locale}/${page}: ${id} does not lead with Kubernetes`);
+    for (const page of ['home', 'platform']) {
+      const html = output.get(outputPath(locale, page));
+      for (const term of ['Light Ops', 'NVIDIA H100', 'NVIDIA RTX PRO 6000 Blackwell', 'NVIDIA Ampere', 'NVIDIA Blackwell', 'NVIDIA Grace Blackwell']) {
+        assert.ok(html.includes(term), `${locale}/${page}: missing ${term}`);
+      }
+      // Primary navigation spotlights Platform, Security, About, Profile, and Contact;
+      // advisory (/services/) and studio apps (/mobile-apps/) stay in the footer.
+      const navHtml = html.match(/<div class="header-nav"[\s\S]*?<\/div>/)[0];
+      assert.ok(navHtml.includes(`href="${routePath(locale, 'platform')}"`), `${locale}/${page}: nav missing platform`);
+      assert.ok(!navHtml.includes(`href="${routePath(locale, 'services')}"`), `${locale}/${page}: services should not be in top nav`);
+      assert.ok(!navHtml.includes(`href="${routePath(locale, 'mobile-apps')}"`), `${locale}/${page}: mobile-apps should not be in top nav`);
+      // Never claim NVIDIA Inception membership prematurely.
+      assert.doesNotMatch(html, /NVIDIA Inception (member|partner|certified)/i, `${locale}/${page}: premature Inception claim`);
     }
-    const focus = c.pages.home.sections[0];
-    assert.equal(focus.id, 'focus', `${locale}: the focus statement is not the first home section`);
-    assert.equal(focus.kind, 'statement', `${locale}: focus must stay a statement — it carries no item list`);
-    assert.equal(focus.items.length, 0);
-    const html = output.get(outputPath(locale, 'home'));
-    assert.ok(html.includes('id="focus"'), `${locale}: focus section missing from the rendered home page`);
-    assert.ok(html.includes(esc(focus.title)), `${locale}: focus title missing from the rendered home page`);
-    // Kubernetes must be named before AI in the hero, in both locales.
-    const hero = `${c.pages.home.headline} ${c.pages.home.lede}`;
-    assert.ok(hero.includes('Kubernetes'), `${locale}: the hero never names Kubernetes`);
-    assert.ok(hero.indexOf('Kubernetes') < hero.indexOf('AI'), `${locale}: the hero names AI before Kubernetes`);
   }
 });
 

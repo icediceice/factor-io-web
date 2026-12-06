@@ -263,8 +263,8 @@ code { font: 500 .88em var(--mono); }
   letter-spacing: -.032em;
   max-width: 16ch;
 }
-:lang(th) .hero h1 { max-width: 24ch; line-height: 1.2; }
-.hero:not(.hero-split) h1 { max-width: 22ch; }
+:lang(th) .hero h1 { max-width: 26ch; font-size: clamp(30px, 3.4vw, 46px); line-height: 1.22; }
+.hero:not(.hero-split) h1 { max-width: 26ch; }
 .hero .lede {
   font-size: clamp(16px, 1.35vw, 18px);
   line-height: 1.55;

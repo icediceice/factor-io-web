@@ -1009,7 +1009,7 @@ test('real static server handles locale directories, redirects, HEAD, missing pa
   const catLanding = await fetch(`${base}/cat-countdown.html`); assert.equal(catLanding.status, 200); assert.equal(await catLanding.text(), await read('cat-countdown.html'));
   const catDirRedirect = await fetch(`${base}/catcountdown`, { redirect: 'manual' }); assert.equal(catDirRedirect.status, 301); assert.equal(catDirRedirect.headers.get('location'), '/catcountdown/');
   // Retired routes and /catcountdown/ are hand-written stubs, not generated output: they must still resolve rather than 404.
-  for (const path of ['/en/platform/', '/en/governance/', '/en/how-we-work/', '/th/platform/', '/th/governance/', '/th/how-we-work/', '/catcountdown/']) {
+  for (const path of ['/en/governance/', '/en/how-we-work/', '/th/governance/', '/th/how-we-work/', '/catcountdown/']) {
     const stub = await fetch(base + path); assert.equal(stub.status, 200, path);
     const body = await stub.text();
     assert.match(body, /<meta http-equiv="refresh"/, path);

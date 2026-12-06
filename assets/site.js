@@ -43,15 +43,10 @@ export function bindDemo(root) {
   const paint = states => {
     for (const timer of timers) clearTimeout(timer);
     timers = [];
-    const step = reducedMotion() ? 0 : 260, waiting = states.includes('wait');
+    const step = reducedMotion() ? 0 : 220, waiting = states.includes('wait');
     states.forEach((state, i) => {
       if (!nodes[i]) return;
-      if (step) timers.push(setTimeout(() => {
-        nodes[i].dataset.state = state;
-        nodes[i].classList.remove('pulse-trigger');
-        void nodes[i].offsetWidth;
-        nodes[i].classList.add('pulse-trigger');
-      }, i * step));
+      if (step) timers.push(setTimeout(() => { nodes[i].dataset.state = state; }, i * step));
       else nodes[i].dataset.state = state;
     });
     if (!halt) return;
@@ -70,6 +65,30 @@ export function bindDemo(root) {
   return model;
 }
 
+export function bindArchTabs(root) {
+  const tabs = [...root.querySelectorAll('[data-arch-tab]')];
+  const panels = [...root.querySelectorAll('[data-arch-panel]')];
+  if (!tabs.length || tabs.length !== panels.length) return;
+  const select = idx => {
+    tabs.forEach((tab, i) => {
+      const active = i === idx;
+      tab.setAttribute('aria-selected', String(active));
+      tab.tabIndex = active ? 0 : -1;
+      panels[i].hidden = !active;
+    });
+  };
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => select(i));
+    tab.addEventListener('keydown', event => {
+      if (event.key === 'ArrowRight') { event.preventDefault(); const n = (i + 1) % tabs.length; select(n); tabs[n].focus(); }
+      else if (event.key === 'ArrowLeft') { event.preventDefault(); const n = (i - 1 + tabs.length) % tabs.length; select(n); tabs[n].focus(); }
+      else if (event.key === 'Home') { event.preventDefault(); select(0); tabs[0].focus(); }
+      else if (event.key === 'End') { event.preventDefault(); select(tabs.length - 1); tabs[tabs.length - 1].focus(); }
+    });
+  });
+  select(0);
+}
+
 export function bindNavigation(doc) {
   const toggle = doc.querySelector('.menu-toggle'), nav = doc.querySelector('#main-nav');
   if (!toggle || !nav) return;
@@ -83,9 +102,6 @@ export function bindNavigation(doc) {
 
 const saveData = () => !!globalThis.navigator?.connection?.saveData;
 
-// A film plays muted while at least half of it is on screen, unless the visitor asked for
-// reduced motion, is saving data, or paused it. Chapters (and ledger rows in the same
-// [data-film-group]) seek; the chapter meters and the active row follow the playhead.
 export function bindFilm(figure) {
   const video = figure.querySelector('video'), toggle = figure.querySelector('[data-film-toggle]');
   const chapters = [...figure.querySelectorAll('[data-chapter]')], starts = chapters.map(b => Number(b.dataset.start));
@@ -121,8 +137,6 @@ export function bindFilm(figure) {
   chapters.forEach((button, i) => button.addEventListener('click', () => seek(i)));
   if (group) group.querySelectorAll('[data-seek]').forEach(button => button.addEventListener('click', () => seek(Number(button.dataset.seek))));
   if (typeof IntersectionObserver === 'function') {
-    // The observer also reports on first observe and on every crossing, and isIntersecting
-    // is true for any sliver; only the ratio says "at least half".
     new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting && entry.intersectionRatio >= 0.5;
       if (visible && !held && video.paused) play();
@@ -132,19 +146,18 @@ export function bindFilm(figure) {
   label(); paint();
 }
 
-// Sections below the fold fade up once as they arrive. Nothing already on screen moves.
 export function bindReveal(doc) {
   if (reducedMotion() || typeof IntersectionObserver !== 'function') return;
-  const nodes = [...doc.querySelectorAll('.section-head, .section .film, .ledger > li, .cards > li, .routes > li, .process > li, .tile, .work-item, .demo, .cta')];
+  const nodes = [...doc.querySelectorAll('.section-head, .metric-band, .compare-col, .bento-cell, .stack-specs > li, .sizing-tier, .pov-rail, .resource-card, .ledger > li, .cards > li, .routes > li, .process > li, .work-item, .demo, .cta')];
   const io = new IntersectionObserver(entries => entries.forEach(({ isIntersecting, target }) => {
     if (!isIntersecting) return;
     target.classList.replace('reveal-pending', 'reveal-in');
     io.unobserve(target);
-  }), { rootMargin: '0px 0px -8% 0px' });
+  }), { rootMargin: '0px 0px -6% 0px' });
   for (const node of nodes) {
     if (node.getBoundingClientRect().top < globalThis.innerHeight) continue;
     const siblings = node.parentElement ? [...node.parentElement.children] : [];
-    node.style.transitionDelay = `${(Math.max(0, siblings.indexOf(node)) % 4) * 70}ms`;
+    node.style.transitionDelay = `${(Math.max(0, siblings.indexOf(node)) % 4) * 60}ms`;
     node.classList.add('reveal-pending');
     io.observe(node);
   }
@@ -153,6 +166,7 @@ export function bindReveal(doc) {
 if (typeof document !== 'undefined') {
   bindNavigation(document);
   document.querySelectorAll('[data-demo]').forEach(bindDemo);
+  document.querySelectorAll('[data-arch-tabs]').forEach(bindArchTabs);
   document.querySelectorAll('.film').forEach(bindFilm);
   bindReveal(document);
 }

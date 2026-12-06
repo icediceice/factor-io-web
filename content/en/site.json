@@ -1,66 +1,60 @@
 {
   "locale": "en",
-  "updated": "2026-10-27",
+  "updated": "2026-12-06",
   "ui": {
     "skip": "Skip to content",
     "menu": "Menu",
     "nav": "Main navigation",
     "language": "Language",
     "home": "Factor IO home",
-    "primary": "Talk about your project",
-    "secondary": "Work with us as a partner",
-    "learn": "See the services in detail",
+    "primary": "Book 30-Day PoV",
+    "secondary": "Explore Platform",
+    "tryGate": "Try Approval Gate",
     "privacy": "Privacy",
     "terms": "Terms of Use",
-    "resources": "Engineering resources",
-    "lightSales": "Light · 8-slide executive sales pitch",
-    "lightSalesCta": "Open the 8-slide Light executive sales pitch",
-    "lightOpsStory": "Light Ops Stories · 7-episode cyber & AI defence show",
-    "lightOpsStoryCta": "Watch Light Ops Stories (7-episode animated show)",
-    "lightPresentation": "Light · AI governance & ROI presentation",
-    "lightPresentationCta": "Read the Light AI governance & ROI presentation",
-    "offerings": "What we sell · commercial catalog",
-    "offeringsCta": "See full commercial catalog and how to buy",
-    "lightops": "Private AI workbench · live demo",
-    "lightopsCta": "Try the live Private AI workbench",
+    "resources": "Light Ops & Resources",
+    "lightBrief": "Light Ops · 2-page enterprise brief",
+    "lightSales": "Light · 8-slide executive pitch",
+    "lightOpsStory": "Light Ops Stories · 7-episode defence show",
+    "lightPresentation": "Light · AI governance & ROI deck",
     "calculator": "Local AI cost calculator",
     "tools": "light-tools · open source",
-    "footer": "Kubernetes, infrastructure and enterprise AI. Bangkok, Thailand.",
-    "routeMark": "Who holds the customer relationship",
-    "ctaTitle": "Talk to the architect who will build it.",
-    "ctaBody": "Tell us what you want to achieve and what you run today. We scope the work and send an itemised quotation within 48 hours.",
-    "ctaLink": "Request a quotation",
+    "footer": "Sovereign on-premise AI operations on NVIDIA GPUs. Bangkok, Thailand.",
+    "routeMark": "Commercial ownership",
+    "ctaTitle": "Run a 30-Day Proof of Value on your own hardware.",
+    "ctaBody": "Install one OVA VM in 15 minutes, see 24/7 observability on Day 1, and measure exact NVIDIA GPU sizing from live traffic.",
+    "ctaLink": "Book 30-Day PoV",
     "backTop": "Back to top",
-    "workLink": "See the studio work",
+    "workLink": "See studio apps and tools",
     "company": "Company"
   },
   "topology": {
-    "title": "Your environment. Clear boundaries.",
-    "caption": "An illustrative architecture, adapted to your infrastructure and the way your organisation works.",
+    "title": "Inside your data centre. Clear execution boundaries.",
+    "caption": "All monitoring, local NVIDIA GPU inference, and approval checks run inside your network. Only licence activation connects outbound.",
     "models": [
-      "Local / private AI",
-      "Enterprise AI",
-      "Frontier APIs"
+      "In-house trained ops model",
+      "NVIDIA GPU serving (vLLM / Triton / TensorRT-LLM)",
+      "Zero external API calls"
     ],
-    "agent": "Agents · reasoning and preparation",
-    "boundary": "Governed execution",
+    "agent": "Light Ops worker · continuous triage and plan preparation",
+    "boundary": "Approval-gated execution engine",
     "fields": [
       "Identity",
-      "Authorization",
       "Scope",
-      "Approval",
-      "State",
-      "Audit",
-      "Policy",
-      "Tool control",
-      "Reconcile"
+      "Exact plan lock",
+      "Human approval",
+      "Rollback step",
+      "Retest",
+      "Signed receipt",
+      "Audit trail",
+      "Zero off-plan"
     ],
-    "systems": "Your systems, data and workflows",
-    "note": "Reasoning can be flexible. Actions need permission."
+    "systems": "Your bare metal, VMs, Kubernetes clusters, and existing tools",
+    "note": "Read-only watch runs 24/7. Production changes wait for your engineer."
   },
   "demo": {
     "title": "Asking is not the same as being allowed.",
-    "intro": "An illustration that runs in your browser and is connected to nothing. Start the request and watch where it stops. It will not go any further until you approve that exact revision yourself.",
+    "intro": "A browser simulation connected to nothing. Run the production restart request and watch the scope gate stop it until you approve that exact revision.",
     "identity": "Trusted identity",
     "scope": "Authorized scope",
     "target": "Requested target",
@@ -69,7 +63,7 @@
     "request": "Run the request",
     "approve": "Approve this revision",
     "reset": "Reset the example",
-    "approvalLabel": "Your approval covers only the target, operation and revision shown above.",
+    "approvalLabel": "Your approval covers only the target, operation, and revision shown above.",
     "stages": [
       "Request",
       "Identity",
@@ -77,19 +71,19 @@
       "Human approval",
       "Execution"
     ],
-    "halt": "Stopped here. The flow is waiting for a human decision and will not continue on its own.",
+    "halt": "Stopped here. Waiting for a human decision before any production change runs.",
     "legend": "Refused · Waiting for a person · Passed",
     "initial": "DENIED · production/payment-api sits outside staging/*, and nobody has approved it.",
-    "denied": "DENIED · This action is outside the standing scope, or it no longer matches the approval on file. It stops here for a person to look at.",
-    "approved": "APPROVED · Your approval is bound to the target, operation and revision shown, so the request clears the gate and the flow runs to the end. Nothing real was touched.",
-    "allowed": "ALLOWED · This exact request now has authority, so the flow runs to the end. Nothing real was touched.",
-    "invalidated": "APPROVAL REVOKED · The request changed, so the previous approval is void, even if you set the values back to what they were.",
-    "evidence": "Illustrative evidence: identity workflow-agent-17, the target and revision, the policy decision, and what the approval actually covered. After a real action you still compare what happened against what was approved, and reconcile any difference.",
-    "static": "A restart of production/payment-api by workflow-agent-17, which is authorized only for staging/*, is refused. A human approval naming that target, the restart operation and revision 182 permits that one request and nothing else. Identity and permissions come from the execution layer, never from what the model claims about itself."
+    "denied": "DENIED · This action sits outside standing scope, or it no longer matches the approval on file. It stops for review.",
+    "approved": "APPROVED · Approval binds to this exact target, operation, and revision, so the request clears the gate. Nothing real was touched.",
+    "allowed": "ALLOWED · This exact request has standing authority, so the flow completes. Nothing real was touched.",
+    "invalidated": "APPROVAL REVOKED · The request changed, voiding prior approval immediately even if values return to what they were.",
+    "evidence": "Every real action records the worker identity, target, revision, policy verdict, approver, and post-change retest receipt.",
+    "static": "A restart of production/payment-api by workflow-agent-17, which is authorized only for staging/*, is refused. A human approval naming that target, the restart operation, and revision 182 permits that one request and nothing else. Identity and permissions come from the execution layer, never from what a model claims."
   },
   "contact": {
-    "title": "Talk to us on LINE.",
-    "intro": "LINE is the quickest way to reach us. Send a short note about what you are working on and what you already run, and we will reply there.",
+    "title": "Talk directly to the principal engineer on LINE.",
+    "intro": "Tell us your server count, current hypervisor or Kubernetes setup, and available NVIDIA GPUs. We reply directly to schedule your 30-Day Proof of Value.",
     "lineAction": "Add Factor IO on LINE",
     "qrAlt": "LINE QR code for Factor IO. Scan it in the LINE app to start a conversation.",
     "qrCaption": "Scan from another device, or tap the button above on your phone.",
@@ -104,7 +98,7 @@
     "transcript": "What the film shows",
     "story": {
       "title": "The studio",
-      "caption": "Where Factor IO comes from, and why it builds the running system rather than the slide.",
+      "caption": "Background on Factor IO engineering roots in enterprise infrastructure.",
       "chapters": [
         {
           "title": "Where we come from",
@@ -119,11 +113,11 @@
         {
           "title": "What we build",
           "line": "So we build\nthe running system,\n*from bare metal up.*",
-          "sub": "Hardware, Kubernetes, data and controls, delivered as one piece of work."
+          "sub": "Hardware, Kubernetes, data, and controls, delivered as one piece of work."
         },
         {
           "title": "The studio",
-          "line": "One principal-led\nstudio. *Platform first,*\n*AI on top.*",
+          "line": "One principal-led\nengineering team.\n*Sovereign AI ops.*",
           "sub": "Bangkok, Thailand"
         }
       ],
@@ -133,41 +127,41 @@
         "layers": [
           "Bare metal and GPUs",
           "Kubernetes platform",
-          "Data, identity and audit",
-          "AI and applications"
+          "Data, identity, and audit",
+          "AI operations"
         ]
       }
     },
     "thesis": {
       "title": "The platform thesis",
-      "caption": "Why every serious AI project turns into a platform project, and why that platform should carry more than AI.",
+      "caption": "Why sovereign AI operations requires real infrastructure discipline underneath.",
       "chapters": [
         {
           "title": "The model",
-          "line": "The model is\n*the easy part.*",
-          "sub": "A demo needs a model and a laptop. Production needs everything around it."
+          "line": "The model is\n*only one layer.*",
+          "sub": "Production operations requires telemetry, GPU scheduling, access boundaries, and recovery."
         },
         {
           "title": "What it needs",
-          "line": "Then it needs GPUs,\ndata, identity, audit\n*and recovery.*",
-          "sub": "Scheduling, data kept on premises, access control, an audit trail and a way back after failure."
+          "line": "GPUs, private data,\nidentity, audit\n*and recovery.*",
+          "sub": "Scheduling, data kept on premise, access control, an audit trail, and rollback."
         },
         {
           "title": "A platform",
-          "line": "That is a platform.\n*It carries more*\n*than AI.*",
-          "sub": "Applications, databases and pipelines run on the same foundation."
+          "line": "Built for\n*continuous watch.*",
+          "sub": "Servers, VMs, Kubernetes, and existing monitoring tools stay in place."
         },
         {
           "title": "Build once",
-          "line": "Build the platform\nonce. *Run whatever*\n*comes next.*",
-          "sub": "Kubernetes first. AI is the specialisation."
+          "line": "Sovereign control.\n*Measured sizing.*",
+          "sub": "Run on your own NVIDIA GPUs."
         }
       ],
       "labels": {
         "model": "Model",
         "needs": [
           "GPU scheduling",
-          "Data on premises",
+          "Data on premise",
           "Identity and access",
           "Audit trail",
           "Backup and recovery"
@@ -179,41 +173,41 @@
           "Audit",
           "Recovery"
         ],
-        "platform": "Kubernetes platform",
+        "platform": "Operations platform",
         "workloads": [
-          "Applications",
-          "Databases",
-          "Pipelines"
+          "Servers",
+          "VMs",
+          "Kubernetes"
         ],
         "next": "What comes next"
       }
     },
     "expertise": {
-      "title": "What we deliver",
-      "caption": "Four services on one platform, from the cluster to the decision a person still has to make.",
+      "title": "Enterprise infrastructure advisory",
+      "caption": "Supporting platform delivery behind Light Ops.",
       "chapters": [
         {
           "title": "Kubernetes and GPU platform",
           "line": "Clusters that\nschedule GPUs and\n*survive a failed node.*",
-          "sub": "OpenShift, Nutanix NKP or upstream Kubernetes, on bare metal or air-gapped."
+          "sub": "OpenShift, Nutanix NKP, or upstream Kubernetes, on bare metal or air-gapped."
         },
         {
           "title": "Private AI",
           "line": "Models served\ninside your network.\n*Nothing leaves.*",
-          "sub": "Open-weight models on vLLM or Triton, sized to the GPUs you own."
+          "sub": "Local inference on NVIDIA GPUs via vLLM, Triton, or TensorRT-LLM."
         },
         {
           "title": "Knowledge and authority",
           "line": "The right source,\n*for the right people.*",
-          "sub": "Which documents are authoritative, and who may read them, is settled before anything is indexed."
+          "sub": "Document authority and role-based access settled before indexing."
         },
         {
           "title": "AI governance",
           "line": "An agent can ask.\n*A person decides.*",
-          "sub": "Anything outside the agreed scope stops until someone accountable approves it."
+          "sub": "Anything outside agreed scope stops until someone accountable approves it."
         }
       ],
-      "closing": "Scoped, built\nand *handed over*\n*to your team.*",
+      "closing": "Scoped, built,\nand *handed over*\n*to your team.*",
       "labels": {
         "nodes": [
           "Node A",
@@ -247,275 +241,576 @@
   "pages": {
     "home": {
       "nav": "Home",
-      "title": "Kubernetes, Infrastructure and Enterprise AI Consulting in Thailand",
-      "description": "Kubernetes and infrastructure engineering in Thailand, with enterprise AI as the specialisation. Platform architecture and delivery for businesses, and technical support for technology partners.",
-      "eyebrow": "Factor IO · Bangkok engineering studio",
-      "headline": "The platform comes first. Everything else runs on it.",
-      "lede": "Kubernetes platforms, the infrastructure underneath them and the private AI on top, built by the architect who scopes the work.",
-      "film": "story",
+      "title": "Light Ops: Sovereign On-Premise AI Operations Platform",
+      "description": "Light Ops by Factor IO is a sovereign on-premise AI operations platform running on your NVIDIA GPUs for 24/7 monitoring, triage, and approval-gated remediation.",
+      "eyebrow": "Light Ops · Sovereign AI Operations",
+      "headline": "A tireless AI operations team, on your GPUs.",
+      "lede": "Light Ops watches servers and Kubernetes 24/7, triages real risks on premise, and runs only fixes you approve.",
+      "visual": "hero",
+      "visualAlt": "On-premise GPU server rack inside a sovereign enterprise data centre bay with clean architectural lighting and warm orange status lights.",
       "sections": [
         {
-          "id": "focus",
-          "kind": "statement",
-          "film": "thesis",
-          "title": "Every serious AI project becomes a platform project.",
-          "body": "A model is easy to demo. Running one for a business takes GPU scheduling, data kept on premises, identity, an audit trail and a way back after failure. That is a platform, and once it exists it carries your applications, databases and pipelines as well. We build it once, properly, and AI is the workload we know best.",
+          "id": "proof",
+          "kind": "metrics",
+          "ariaLabel": "Core operational guarantees",
+          "footnote": "*Worked-case benchmark from one production-style assessment (42,180 raw scanner alerts narrowed to 3 reachable code exposures and verified in under 15 minutes). Actual results vary by environment.",
+          "items": [
+            {
+              "value": "24/7",
+              "label": "Continuous watch",
+              "detail": "168 hrs/wk vs 40 hrs/wk 8x5 shifts",
+              "style": "accent"
+            },
+            {
+              "value": "0 bytes",
+              "label": "Customer data out",
+              "detail": "Code, logs, and configs stay on premise",
+              "style": "ok"
+            },
+            {
+              "value": "0",
+              "label": "Off-plan actions",
+              "detail": "Execution gate locks to approved steps",
+              "style": "accent"
+            },
+            {
+              "value": "< 15 min*",
+              "label": "Found to verified",
+              "detail": "Triage, fix plan, retest, signed receipt",
+              "style": "base"
+            }
+          ]
+        },
+        {
+          "id": "shift",
+          "kind": "comparison",
+          "title": "An active AI worker inside your network, instead of a passive chat box.",
+          "body": "Standard local LLMs wait for an engineer to paste logs during business hours. Light Ops stays awake across nights and weekends, reads live hosts directly, and prepares verified change plans for your approval.",
+          "columns": [
+            {
+              "style": "baseline",
+              "tag": "Passive Local AI & 8x5 Shifts",
+              "title": "128 blind hours every week",
+              "subtitle": "Waits for human prompts while incidents compound overnight.",
+              "points": [
+                {
+                  "label": "Idle overnight and weekends",
+                  "detail": "One 8x5 engineer covers 40 of 168 weekly hours; alerts queue until morning."
+                },
+                {
+                  "label": "Paste-only context",
+                  "detail": "A chat UI sees only snippets an engineer manually copies out of terminals."
+                },
+                {
+                  "label": "Unbounded advice or raw shell",
+                  "detail": "Either prints text instructions or runs shell commands with zero scope lock."
+                },
+                {
+                  "label": "Chat transcript without proof",
+                  "detail": "Leaves no pre-change rollback plan, no post-fix retest, and no signed receipt."
+                }
+              ]
+            },
+            {
+              "style": "lightops",
+              "tag": "Light Ops · 24/7 AI Operations Worker",
+              "title": "168 hours of live watch, human-locked execution",
+              "subtitle": "Runs 100% on your on-premise NVIDIA GPUs alongside existing tools.",
+              "points": [
+                {
+                  "label": "Continuous read-only watch",
+                  "detail": "Monitors CPU, disks, services, logs, leaks, drift, and CVE reachability around the clock."
+                },
+                {
+                  "label": "Live host and cluster awareness",
+                  "detail": "Inspects servers, VMs, and Kubernetes directly while keeping your current monitoring and scanners."
+                },
+                {
+                  "label": "Exact-plan approval gate",
+                  "detail": "Drafts numbered steps plus rollback. Off-plan commands fail closed, and any edit revokes approval."
+                },
+                {
+                  "label": "Retest and signed audit receipt",
+                  "detail": "Verifies the fix held after execution and records plan, approver, and proof in one receipt."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "capabilities",
+          "kind": "bento",
+          "title": "Four operations jobs handled from Day 1.",
+          "body": "Deploy one OVA virtual machine in roughly 15 minutes and point it at your existing estate. Light Ops handles telemetry, leak checks, vulnerability filtering, and gated remediation in one sovereign workflow.",
+          "items": [
+            {
+              "style": "wide",
+              "title": "Performance and service watch",
+              "body": "Tracks live host utilization, storage pressure, failed units, container restarts, and application log spikes across bare metal, VMs, and Kubernetes clusters without waiting for manual ticket triage.",
+              "spec": "Scope: Linux hosts · VMware / KVM / Nutanix VMs · OpenShift, NKP & CNCF Kubernetes"
+            },
+            {
+              "style": "base",
+              "title": "Anomaly, leak, and drift",
+              "body": "Flags memory or credential leaks, unexpected config drift, and daily OS hardening rule violations before they widen into outages.",
+              "spec": "Compliance profiles follow target server OS"
+            },
+            {
+              "style": "base",
+              "title": "Instant risk scanning",
+              "body": "Correlates signed offline vulnerability feeds against installed packages and live code paths so engineers patch real exposure instead of alert noise.",
+              "spec": "Worked case*: 42,180 raw alerts -> 412 packages -> 19 exploited -> 3 reachable"
+            },
+            {
+              "style": "accent",
+              "title": "Approval-gated auto-remediation",
+              "body": "Prepares the exact remediation sequence and rollback commands, pauses for your engineer to approve, runs only the approved steps, and retests to prove recovery.",
+              "spec": "Zero off-plan commands · Any post-approval edit halts execution immediately"
+            }
+          ]
+        },
+        {
+          "id": "nvidia-inference",
+          "kind": "nvidia-stack",
+          "title": "Trained and served on NVIDIA GPUs, inside your perimeter.",
+          "body": "Sovereign AI only works when model intelligence and inference speed live on hardware you control. Factor IO trains its operations models on NVIDIA flagship silicon and serves them locally across your NVIDIA data centre GPUs.",
+          "visual": "nvidiaStack",
+          "visualAlt": "Macro industrial photograph of an enterprise GPU inference server blade assembly with machined dark aluminum heatsinks and copper heatpipes.",
+          "profilesLabel": "Supported on-premise NVIDIA serving architectures",
+          "layers": [
+            {
+              "label": "In-House Model Training",
+              "title": "Trained on NVIDIA H100 and NVIDIA RTX PRO 6000 Blackwell",
+              "body": "Our operations weights are trained internally on real infrastructure logs, runbooks, CVE reachability patterns, and strict tool-call constraints.",
+              "tags": [
+                "NVIDIA H100",
+                "NVIDIA RTX PRO 6000 Blackwell",
+                "In-house ops weights"
+              ]
+            },
+            {
+              "label": "On-Premise Inference Layer",
+              "title": "Accelerated across NVIDIA Ampere, Blackwell, and Grace Blackwell",
+              "body": "Customer inference runs natively on NVIDIA Ampere, NVIDIA Blackwell, and NVIDIA Grace Blackwell architectures via CUDA, NVIDIA GPU Operator with MIG isolation, and high-throughput local engines.",
+              "tags": [
+                "NVIDIA Ampere",
+                "NVIDIA Blackwell",
+                "NVIDIA Grace Blackwell",
+                "CUDA",
+                "vLLM / NVIDIA Triton / TensorRT-LLM"
+              ]
+            },
+            {
+              "label": "Sovereign Data Boundary",
+              "title": "Zero customer data egress, existing tools kept",
+              "body": "Logs, configs, credentials, and source code never cross your firewall. Light Ops runs as a single 15-minute OVA VM alongside your current scanners, monitoring, and patch tools, using outbound traffic only for licence activation.",
+              "tags": [
+                "1 VM (OVA) · ~15 min",
+                "Air-gap ready feeds",
+                "0 bytes customer data out"
+              ]
+            }
+          ],
+          "profiles": [
+            {
+              "name": "NVIDIA Ampere",
+              "heading": "Drop-in inference on existing data centre GPUs",
+              "fit": "Pilot & brownfield fleets",
+              "detail": "Run quantized in-house Light Ops models on existing NVIDIA Ampere server GPUs with vLLM or NVIDIA Triton Inference Server, turning installed hardware into 24/7 operations capacity with zero cloud token bills."
+            },
+            {
+              "name": "NVIDIA Blackwell",
+              "heading": "High-concurrency multi-cluster operations",
+              "fit": "Production & regulated enterprises",
+              "detail": "Harness NVIDIA Blackwell FP4/FP8 throughput and MIG partitioning via NVIDIA GPU Operator to watch 100+ servers simultaneously with sub-second triage and deterministic policy evaluation."
+            },
+            {
+              "name": "NVIDIA Grace Blackwell",
+              "heading": "Rack-scale sovereign AI factory operations",
+              "fit": "250+ servers & sovereign clouds",
+              "detail": "Deploy across NVIDIA Grace Blackwell superchip systems for unified high-bandwidth memory, multi-tenant operations workers, and deep code-reachability analysis at national or telecom scale."
+            }
+          ]
+        },
+        {
+          "id": "approval-gate",
+          "kind": "demo",
+          "title": "Test the execution boundary right now.",
+          "body": "Every Light Ops remediation runs through this deterministic gate. Try approving a production change, then alter the revision number to watch approval revoke itself automatically.",
           "items": []
         },
         {
-          "id": "services",
-          "kind": "ledger",
-          "film": "expertise",
-          "title": "Four services, one platform underneath.",
-          "body": "Each can be an engagement of its own or one stage of the same delivery. The platform comes first because everything else sits on it.",
-          "items": [
+          "id": "sizing",
+          "kind": "sizing",
+          "title": "Conservative GPU sizing and a 30-Day Proof of Value.",
+          "body": "Start small on GPUs you already own or evaluate on a single server. Measure real token load and alert volume across 30 days before committing hardware budget.",
+          "povTitle": "30-Day Proof of Value timeline",
+          "povBody": "Immediate Day-1 observability inside your network, ending with measured NVIDIA GPU sizing based on your real traffic.",
+          "footnote": "Sizing figures are conservative baselines. Final NVIDIA GPU count is measured during the 30-Day Proof of Value. Built for Banking, Government, Healthcare, Telecom, Energy, and Manufacturing.",
+          "tiers": [
             {
-              "title": "Kubernetes and GPU platform",
-              "body": "OpenShift, Nutanix NKP or upstream Kubernetes, on bare metal or air-gapped. Capacity, recovery, upgrades and day-to-day ownership are designed in."
+              "tier": "Pilot / Small",
+              "scale": "<= 25 servers",
+              "hardware": "1 GPU server · 1-2 NVIDIA GPUs",
+              "detail": "Ideal for a 30-Day Proof of Value or single production cluster with 24/7 watch and gated remediation.",
+              "style": "base"
             },
             {
-              "title": "Private AI",
-              "body": "Open-weight models served inside your network on vLLM or Triton, sized to the GPUs you own. Your data stays put, and there is no per-token bill."
+              "tier": "Production",
+              "scale": "<= 100 servers",
+              "hardware": "2 GPU servers · 4 NVIDIA GPUs",
+              "detail": "High-availability inference for multi-cluster Kubernetes, VM estates, and daily compliance drift checks.",
+              "style": "featured"
             },
             {
-              "title": "Knowledge and authority",
-              "body": "Which documents are authoritative, who may read them and how they stay current, settled before anything is indexed."
+              "tier": "Enterprise",
+              "scale": "250+ servers",
+              "hardware": "4+ GPU servers · 8+ NVIDIA GPUs",
+              "detail": "Multi-tenant sovereign operations across regulated banking, telecom, energy, and government environments.",
+              "style": "base"
+            }
+          ],
+          "milestones": [
+            {
+              "time": "15 min",
+              "title": "Install 1 VM (OVA)",
+              "detail": "Boot Light Ops inside your network and connect read-only targets."
             },
             {
-              "title": "AI governance",
-              "body": "What an agent may do on its own, and what waits for a person. Enforced by the execution layer, not requested in a prompt."
+              "time": "Day 1",
+              "title": "Instant observability",
+              "detail": "Live performance, service health, leak, and reachability coverage starts."
+            },
+            {
+              "time": "Day 1",
+              "title": "Approval-gated fixes",
+              "detail": "Approve your first drafted fix plan; verify zero off-plan execution."
+            },
+            {
+              "time": "Day 30",
+              "title": "Measured GPU sizing",
+              "detail": "Receive an exact NVIDIA GPU sizing report derived from real estate load."
             }
           ]
         },
         {
-          "id": "lightops",
-          "kind": "cards",
-          "title": "What we have for sale: four commercial packages.",
-          "body": "Concrete systems and architectural deliverables you can buy standalone or as a full build, scoped directly with the principal engineer and quoted within 48 hours.",
+          "id": "briefings",
+          "kind": "resources",
+          "title": "Technical briefings, decks, and live calculators.",
+          "body": "Inspect the architecture, run hardware economics, or watch our 7-episode operations defence story before booking a call.",
           "items": [
             {
-              "title": "01 · Enterprise Kubernetes and GPU platform build",
-              "body": "Deliverable: production Red Hat OpenShift, Nutanix NKP or CNCF Kubernetes cluster on bare metal or air-gapped, with NVIDIA GPU scheduling, recovery drills and Day-2 runbooks. Typical timeline: 2 to 6 weeks."
+              "kindLabel": "2-Page Printable Brief",
+              "title": "Light Ops Enterprise Brief",
+              "href": "/light-ops-brief.html",
+              "body": "Graphic-first A4 bilingual executive summary covering 24/7 watch, sovereign topology, and GPU sizing."
             },
             {
-              "title": "02 · Turnkey Private AI and Thai operations system",
-              "body": "Deliverable: customer-data fine-tuned Thai LLM (OpenThaiGPT, SeaLLMs v3, Qwen2.5-Thai), LINE OA intake, ภ.พ.20 and PromptPay slip verification, operator console and SAP, Express or FlowAccount connectors. Timeline: 2 to 4 week pilot."
+              "kindLabel": "Animated Series",
+              "title": "Light Ops Stories (7 episodes)",
+              "href": "/light-ops-story/?lang={locale}&mode=watch",
+              "body": "Seven short episodes showing how Light Ops stops alert storms and closes real exploit windows."
             },
             {
-              "title": "03 · Enterprise knowledge and document authority system",
-              "body": "Deliverable: source-of-truth authority matrix, department RBAC permissions, PostgreSQL pgvector ingestion pipeline, PDPA deletion hygiene and citation-enforced internal Q&A. Typical timeline: 2 to 4 weeks."
+              "kindLabel": "Governance & ROI",
+              "title": "Light AI Governance Presentation",
+              "href": "/light.html?lang={locale}",
+              "body": "Deep dive into the deterministic plan engine, enforcement boundaries, and interactive workload ROI calculator."
             },
             {
-              "title": "04 · Principal architect assessment and SI deal support",
-              "body": "Deliverable: vendor-neutral hardware and GPU BOM sizing, 36-month TCO comparison, mechanical AI governance blueprint, or joint presales and PoC execution for SI partners. Timeline: 1 to 2 week fixed sprint."
+              "kindLabel": "Executive Deck",
+              "title": "Light 8-Slide Sales Pitch",
+              "href": "/light-sales.html?lang={locale}",
+              "body": "Concise board-level presentation covering operational velocity, safety controls, and deployment model."
+            },
+            {
+              "kindLabel": "Hardware Economics",
+              "title": "Local AI Cost Calculator",
+              "href": "/tco-calculator.html",
+              "body": "Source-attributed TCO comparison weighing on-premise NVIDIA GPU ownership against metered cloud AI APIs."
+            },
+            {
+              "kindLabel": "Open Source · Go",
+              "title": "light-tools MCP Server",
+              "href": "/light-tools.html",
+              "body": "Single Go binary providing token-efficient file, shell, SSH, and service-probe tools under GPL-3.0."
+            }
+          ],
+          "secondary": {
+            "lead": "Looking for Factor IO's supporting engineering practice or independent mobile products?",
+            "links": [
+              {
+                "label": "Infrastructure & AI Advisory ->",
+                "href": "/{locale}/services/"
+              },
+              {
+                "label": "Studio Apps (Cat Countdown & Blink) ->",
+                "href": "/{locale}/mobile-apps/"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "platform": {
+      "nav": "Platform",
+      "title": "Light Ops Platform & NVIDIA GPU Inference Architecture",
+      "description": "Inside Light Ops: sovereign AI operations models trained on NVIDIA H100 and RTX PRO 6000 Blackwell, served locally on NVIDIA Ampere, Blackwell, and Grace Blackwell.",
+      "eyebrow": "Light Ops Architecture",
+      "headline": "Sovereign AI operations built on NVIDIA GPUs.",
+      "lede": "In-house models trained on NVIDIA H100 and RTX PRO 6000 Blackwell, serving on Ampere, Blackwell, and Grace Blackwell.",
+      "visual": "nvidiaStack",
+      "visualAlt": "Enterprise GPU inference server blade assembly showing CNC-milled heatsinks, copper heatpipes, and clean engineering lab lighting.",
+      "sections": [
+        {
+          "id": "nvidia-stack",
+          "kind": "nvidia-stack",
+          "title": "Full-stack sovereign inference from silicon to signed receipt.",
+          "body": "Every layer is engineered for regulated data centres that require local model execution, deterministic guardrails, and zero external API dependence.",
+          "visual": "hero",
+          "visualAlt": "On-premise enterprise GPU server bay with dark aluminum racks and subtle warm orange telemetry lights.",
+          "profilesLabel": "NVIDIA serving architecture profiles",
+          "layers": [
+            {
+              "label": "Training Pipeline",
+              "title": "NVIDIA H100 + NVIDIA RTX PRO 6000 Blackwell",
+              "body": "Factor IO trains and evaluates specialized infrastructure-operations models in-house on NVIDIA H100 and NVIDIA RTX PRO 6000 Blackwell GPUs, optimizing for structured log diagnosis, CVE reachability verification, and exact plan generation.",
+              "tags": [
+                "NVIDIA H100",
+                "NVIDIA RTX PRO 6000 Blackwell",
+                "Deterministic tool schema"
+              ]
+            },
+            {
+              "label": "Inference Runtime",
+              "title": "NVIDIA Ampere, Blackwell, and Grace Blackwell",
+              "body": "Deploy on your chosen NVIDIA server tier using CUDA, NVIDIA GPU Operator, MIG multi-tenancy, and high-throughput serving stacks including vLLM, NVIDIA Triton Inference Server, and TensorRT-LLM.",
+              "tags": [
+                "NVIDIA Ampere",
+                "NVIDIA Blackwell",
+                "NVIDIA Grace Blackwell",
+                "NVIDIA GPU Operator / MIG",
+                "vLLM · Triton · TensorRT-LLM"
+              ]
+            },
+            {
+              "label": "Execution Control Plane",
+              "title": "Mechanical policy gate with rollback and proof",
+              "body": "The AI worker observes read-only and drafts candidate plans, while a separate Go control plane enforces identity, scope boundaries, exact-revision human approval, post-change retesting, and immutable receipts.",
+              "tags": [
+                "Read-only by default",
+                "Exact-revision approval",
+                "Retest + signed receipt"
+              ]
+            }
+          ],
+          "profiles": [
+            {
+              "name": "NVIDIA Ampere",
+              "heading": "Immediate sovereign deployment on installed GPU racks",
+              "fit": "1-4 GPUs · <= 100 servers",
+              "detail": "Maximize return on existing NVIDIA Ampere investments. Serves quantized Light Ops operations models locally on vLLM or Triton with predictable latency and zero outbound tokens."
+            },
+            {
+              "name": "NVIDIA Blackwell",
+              "heading": "Next-generation throughput and MIG isolation",
+              "fit": "2-8 GPUs · 100-250+ servers",
+              "detail": "Run multiple concurrent triage and security-reachability workers per node with NVIDIA Blackwell FP4/FP8 acceleration and hardware-isolated MIG slices for separate business units."
+            },
+            {
+              "name": "NVIDIA Grace Blackwell",
+              "heading": "Rack-scale sovereign operations for critical infrastructure",
+              "fit": "Multi-rack · National & telecom scale",
+              "detail": "Coherent CPU-GPU memory on NVIDIA Grace Blackwell accelerates large-context codebase analysis, fleet-wide anomaly correlation, and high-density enterprise AI operations."
             }
           ]
         },
         {
-          "id": "architect",
-          "kind": "founder",
-          "title": "Work directly with the architect doing the work.",
-          "body": "Thanat Manasakool, Founder and Principal Engineer. Nearly 20 years in enterprise infrastructure, including time as an Ecosystem Solutions Architect for Red Hat and Nutanix, advising Thailand's leading systems integrators. The person who scopes your project is the person who builds it.",
+          "id": "topology",
+          "kind": "architecture",
+          "title": "Keep reasoning separate from production authority.",
+          "body": "Models prepare evidence and candidate plans inside your perimeter. A deterministic execution engine verifies identity, scope, and exact human approval before a single command touches a host.",
           "items": []
         },
         {
-          "id": "engagement",
-          "kind": "routes",
-          "title": "Two ways in. A quotation within 48 hours.",
-          "body": "Every environment has its own hardware, security constraints and data policies, so there is no price list. We scope the work with you and send an itemised quotation within 48 hours.",
+          "id": "workflow",
+          "kind": "process",
+          "title": "Four-step remediation loop with zero silent changes.",
+          "body": "Every incident follows the same verifiable path from first alert to closed audit record.",
           "items": [
             {
-              "title": "For your business",
-              "body": "An architecture review, a private AI pilot or a full production delivery, scoped directly with the principal engineer.",
-              "mark": "You hold the direct relationship, and we are accountable for the agreed delivery."
+              "title": "01 · Watch read-only",
+              "body": "Collect live host metrics, service states, config drift, and offline CVE matches continuously without write access."
             },
             {
-              "title": "For technology partners",
-              "body": "Principal-level architecture for your client opportunities, from discovery and sizing to proof of concept and implementation. We work with vendors, distributors and systems integrators.",
-              "mark": "Your team holds the client relationship, and we take responsibility for the technical delivery."
+              "title": "02 · Draft plan with rollback",
+              "body": "Narrow noise to root cause and generate numbered remediation steps alongside explicit rollback commands."
+            },
+            {
+              "title": "03 · Engineer approves exact steps",
+              "body": "An accountable engineer reviews and locks the exact plan revision. Editing any step revokes approval at once."
+            },
+            {
+              "title": "04 · Run approved steps and prove",
+              "body": "Execute only the approved commands, retest the live target, and issue one signed receipt linking plan, approver, and proof."
             }
           ]
         },
         {
-          "id": "studio",
-          "kind": "work",
-          "variant": "strip",
-          "title": "Built in the studio",
-          "body": "Tools and apps we make for ourselves, to the same standard as client work.",
-          "items": [
+          "id": "approval-gate",
+          "kind": "demo",
+          "title": "Interactive approval-gate simulation.",
+          "body": "Verify how scope refusal and revision-bound approval behave in practice. Any mutation to target or revision invalidates prior approval immediately.",
+          "items": []
+        },
+        {
+          "id": "sizing",
+          "kind": "sizing",
+          "title": "Deploy in 15 minutes. Size from 30 days of real data.",
+          "body": "Keep your existing monitoring, vulnerability scanners, and patch tooling. Light Ops layers on top as a single OVA virtual machine.",
+          "povTitle": "30-Day Proof of Value",
+          "povBody": "Prove observability, risk-noise reduction, and approval-gated remediation on your own servers before sizing production GPUs.",
+          "footnote": "All sizing baselines are validated against live telemetry during the 30-Day Proof of Value.",
+          "tiers": [
             {
-              "id": "tco-calculator",
-              "title": "Local AI cost calculator",
-              "meta": "Web tool",
-              "body": "What stays local, what still goes to an API, and whether the hardware pays for itself.",
-              "shots": [
-                "The Local AI cost calculator open in a browser."
-              ]
+              "tier": "Pilot / Small",
+              "scale": "<= 25 servers",
+              "hardware": "1 GPU server · 1-2 NVIDIA GPUs",
+              "detail": "Fastest entry for 30-Day Proof of Value on existing Ampere or Blackwell hardware.",
+              "style": "base"
             },
             {
-              "id": "light-tools",
-              "title": "light-tools",
-              "meta": "Open source · Go",
-              "body": "An MCP server that replaces a coding agent's file and shell tools. One Go binary.",
-              "shots": [
-                "The light-tools page open in a browser."
-              ]
+              "tier": "Production",
+              "scale": "<= 100 servers",
+              "hardware": "2 GPU servers · 4 NVIDIA GPUs",
+              "detail": "Redundant inference nodes for 24/7 production infrastructure watch and compliance automation.",
+              "style": "featured"
             },
             {
-              "id": "cat-countdown",
-              "title": "Cat Countdown",
-              "meta": "Google Play · App Store",
-              "body": "A cosy life organiser with nine cats: countdowns, tasks, sticker notes and alarms.",
-              "action": "See the Cat Countdown page",
-              "shots": [
-                "Cat Countdown home screen: a birthday twelve days away, above a card for each countdown."
-              ]
+              "tier": "Enterprise",
+              "scale": "250+ servers",
+              "hardware": "4+ GPU servers · 8+ NVIDIA GPUs",
+              "detail": "Multi-tenant sovereign deployments across Blackwell and Grace Blackwell enterprise clusters.",
+              "style": "base"
+            }
+          ],
+          "milestones": [
+            {
+              "time": "15 min",
+              "title": "Boot 1 OVA VM",
+              "detail": "Import into VMware, KVM, or Nutanix with zero outbound data paths."
             },
             {
-              "id": "blink",
-              "title": "Blink",
-              "meta": "Android · Google Play",
-              "body": "A privacy app that runs entirely on the device. No data collection, no accounts, no analytics.",
-              "shots": [
-                "The Blink app icon."
-              ]
+              "time": "Day 1",
+              "title": "24/7 Live Watch",
+              "detail": "Immediate performance, leak, and code-reachability coverage."
+            },
+            {
+              "time": "Day 1",
+              "title": "Gated Remediation",
+              "detail": "Test approval locks, rollback steps, and signed receipts safely."
+            },
+            {
+              "time": "Day 30",
+              "title": "Verified Sizing",
+              "detail": "Lock exact NVIDIA GPU counts from 30 days of measured utilization."
             }
           ]
         }
       ]
     },
     "services": {
-      "nav": "Services",
-      "title": "Kubernetes, infrastructure and enterprise AI services",
-      "description": "Kubernetes and GPU platform design, private AI, knowledge systems and AI governance controls. Scoped, built and handed over to your team.",
-      "eyebrow": "Services",
-      "headline": "Kubernetes first, then the AI that runs on it.",
-      "lede": "Start from the infrastructure you have and the way it runs today. The platform is the foundation, and private AI is what we build on top. An engagement can be an architecture review, an on-premises pilot or a production cluster, with a clear quotation before work begins.",
+      "nav": "Advisory",
+      "title": "Enterprise Kubernetes & Sovereign AI Infrastructure Advisory",
+      "description": "Supporting infrastructure and Kubernetes advisory from Factor IO for enterprises preparing bare-metal, NVIDIA GPU, and air-gapped environments for Light Ops.",
+      "eyebrow": "Supporting Advisory",
+      "headline": "Infrastructure advisory behind our sovereign AI platform.",
+      "lede": "Light Ops is our core product. For teams preparing bare-metal Kubernetes, NVIDIA GPU clusters, or air-gapped networks, we also offer focused principal-led advisory.",
       "sections": [
         {
           "id": "offer",
           "kind": "ledger",
-          "film": "expertise",
-          "title": "Four services that make one on-premises platform.",
-          "body": "Each can be a standalone engagement or a phase of a full delivery. Platform work comes first because everything else sits on it. We agree the technical scope and send an itemised quotation before implementation begins.",
+          "title": "Four supporting engineering engagements.",
+          "body": "Scoped directly with the principal engineer and delivered alongside or ahead of a Light Ops rollout.",
           "items": [
             {
-              "title": "Kubernetes and GPU platform",
-              "body": "We design and deliver the container platform your workloads need: Red Hat OpenShift, Nutanix NKP or upstream Kubernetes, with GPU scheduling and virtualisation. Built for bare metal, air-gapped and sovereign operation."
+              "title": "Kubernetes and NVIDIA GPU platform readiness",
+              "body": "Red Hat OpenShift, Nutanix NKP, or CNCF Kubernetes on bare metal or air-gapped infrastructure, with NVIDIA GPU Operator, MIG scheduling, recovery drills, and Day-2 runbooks."
             },
             {
-              "title": "Private AI",
-              "body": "Open-weight and fine-tuned models served inside your data centre on high-throughput engines such as vLLM and Triton. No dependency on a cloud API, and no data leaving your network."
+              "title": "Sovereign AI inference setup",
+              "body": "On-premise model serving on NVIDIA Ampere, Blackwell, and Grace Blackwell hardware using vLLM, NVIDIA Triton Inference Server, and TensorRT-LLM with zero cloud API dependence."
             },
             {
-              "title": "Knowledge and authority",
-              "body": "Make your organisation's information safe and useful for AI: which sources are authoritative, access boundaries that follow your existing roles, and a lifecycle that keeps documents current."
+              "title": "Knowledge authority and access design",
+              "body": "Source-of-truth document matrices, role-based access boundaries, and PDPA-aligned lifecycle hygiene settled before internal data connects to AI."
             },
             {
-              "title": "AI governance",
-              "body": "Decide what AI may do on its own and when a person must approve the next step. We design the controls around those decisions, including access, review, refusal and an audit trail."
+              "title": "Principal architecture review and SI enablement",
+              "body": "Vendor-neutral GPU BOM sizing, 36-month TCO modelling, and joint proof-of-concept execution for hardware vendors, distributors, and systems integrators."
             }
           ]
         },
         {
-          "id": "lightops",
-          "kind": "cards",
-          "title": "How you get there: four buyable stages from assessment to handover.",
-          "body": "Every engagement is broken into four concrete stages. Each stage produces a tangible deliverable you own, and each can be purchased standalone so you never commit blind budget.",
+          "id": "engagement",
+          "kind": "routes",
+          "title": "Two commercial ways to engage.",
+          "body": "Every environment has distinct hardware and security boundaries, so work is scoped clearly with an itemised quotation within 48 hours.",
           "items": [
             {
-              "title": "Stage 01 · Assess (1 to 2 weeks, fixed scope)",
-              "body": "We audit your existing hardware, data readiness, security constraints and workflow bottlenecks before you buy GPUs or licenses. Deliverable: written current-state assessment, target architecture, risk map and cost envelope."
+              "title": "Direct enterprise delivery",
+              "body": "Light Ops 30-Day Proof of Value or focused GPU/Kubernetes readiness, scoped and executed directly with our principal engineer.",
+              "mark": "You hold the direct relationship, and we are accountable for the agreed technical delivery."
             },
             {
-              "title": "Stage 02 · Design (fixed scope)",
-              "body": "We specify the exact cluster topology, local model serving stack, document authority rules and human-approval thresholds. Deliverable: reference configuration, hardware BOM sizing, acceptance criteria and rollback plan."
-            },
-            {
-              "title": "Stage 03 · Pilot on your data (2 to 4 weeks)",
-              "body": "We deploy a bounded working system inside your environment running against your real Thai documents, LINE OA flow or GPU nodes. Deliverable: working on-premises pilot with measured accuracy and governance evidence."
-            },
-            {
-              "title": "Stage 04 · Run and handover (4 to 8 weeks)",
-              "body": "We cut over to production, connect SAP, Express or FlowAccount ERP rails, train your operators and engineers, and hand over the Day-2 runbooks so your team owns the system."
+              "title": "Hardware & SI partner co-delivery",
+              "body": "Principal-level GPU sizing, sovereign AI architecture, and PoC delivery alongside OEMs, distributors, and Thailand's systems integrators.",
+              "mark": "Your team holds the customer relationship, and we take responsibility for the technical execution."
             }
           ]
         },
         {
           "id": "governance",
-          "kind": "demo",
-          "title": "An instruction is a request. A permission is a fact.",
-          "body": "This is what the AI governance service produces: a decision made before the action runs, not a rule written into a prompt and hoped for. The illustration below is the shape of that control, not a product you buy.",
-          "items": []
-        },
-        {
-          "id": "escalation",
-          "kind": "exceptions",
-          "title": "Send people the cases that genuinely need a person.",
-          "body": "AI handles the volume; people handle the judgment. What gets escalated is written down as a rule during design, so nobody is asked to trust a confidence score without seeing the evidence behind it.",
-          "items": [
-            {
-              "title": "Normal result",
-              "body": "Runs under the policy already approved."
-            },
-            {
-              "title": "High-value transaction",
-              "body": "Always goes to a person."
-            },
-            {
-              "title": "Missing evidence or conflicting data",
-              "body": "Stops and asks someone accountable."
-            },
-            {
-              "title": "Low confidence",
-              "body": "Escalates instead of guessing."
-            },
-            {
-              "title": "Against policy",
-              "body": "Blocked, then routed to review."
-            },
-            {
-              "title": "Wide blast radius",
-              "body": "Needs explicit approval first."
-            }
-          ]
-        },
-        {
-          "id": "architecture",
-          "kind": "architecture",
-          "title": "Keep model choice separate from authority.",
-          "body": "Agents can run on local, enterprise-hosted or frontier models. Identity, authorization, scope, approval, tool access, state, audit and reconciliation are checked before any of them reach your systems. Choosing a different model does not change who is allowed to do what.",
-          "items": []
-        },
-        {
-          "id": "ongoing",
-          "kind": "statement",
-          "title": "AI workflows need maintenance, not just a launch.",
-          "body": "Review the corrections people made, the outputs they rejected, the escalations and exceptions, how long things take and what changed in the data and the business rules. AI can propose improvements, but every change is tested, reviewed and released as a controlled revision. Production policy never changes quietly. Ongoing support is agreed separately, per project.",
-          "items": []
+          "kind": "resources",
+          "title": "AI execution governance.",
+          "body": "The interactive revision-bound approval simulation now lives on the Light Ops platform page alongside the runtime topology.",
+          "items": [],
+          "secondary": {
+            "lead": "Inspect the live gate and architecture directly:",
+            "links": [
+              {
+                "label": "Open approval-gate demo",
+                "href": "/{locale}/platform/#approval-gate"
+              },
+              {
+                "label": "Read runtime topology",
+                "href": "/{locale}/platform/#topology"
+              }
+            ]
+          }
         }
       ]
     },
     "mobile-apps": {
-      "nav": "Studio work",
-      "title": "Studio work: web tools and apps built by Factor IO",
-      "description": "The web tools and mobile apps Factor IO builds for itself: a local AI cost calculator, the open-source light-tools, Cat Countdown and Blink.",
-      "eyebrow": "Studio work",
-      "headline": "What we build for ourselves.",
-      "lede": "Client work comes first. Between projects we build our own tools and apps: small, real, and shipped to the same standard as the work we deliver.",
+      "nav": "Studio Apps",
+      "title": "Studio Apps & Open-Source Tools | Factor IO",
+      "description": "Independent web tools, open-source Go utilities, and local-first mobile apps built in the Factor IO studio alongside our core Light Ops platform.",
+      "eyebrow": "Studio Output",
+      "headline": "Independent tools and mobile apps built in the studio.",
+      "lede": "Light Ops is our company focus. Alongside our sovereign AI platform, we maintain free engineering web tools, open-source utilities, and local-first mobile apps.",
       "sections": [
         {
           "id": "tools",
           "kind": "work",
           "variant": "full",
-          "title": "Web tools",
-          "body": "Free to use, and useful before anyone talks to us.",
+          "title": "Engineering web tools & open source",
+          "body": "Free to use before anyone talks to us.",
           "items": [
             {
               "id": "tco-calculator",
               "title": "Local AI cost calculator",
               "meta": "Web tool",
-              "body": "Weigh running AI on your own hardware against paying for an API. It shows what stays local, what still goes to the API, and whether the hardware pays for itself.",
+              "body": "Weigh running AI on your own NVIDIA GPUs against paying for metered APIs. Shows what stays local, what remains on APIs, and hardware payback.",
               "status": "Live",
               "action": "Open the calculator",
               "shots": [
@@ -539,14 +834,14 @@
           "id": "apps",
           "kind": "work",
           "variant": "full",
-          "title": "Apps",
-          "body": "Designed and built in the studio, from the first sketch to the store listing.",
+          "title": "Consumer mobile apps",
+          "body": "Local-first Android and iOS apps built in the studio, maintained independently from our enterprise AI platform.",
           "items": [
             {
               "id": "cat-countdown",
               "title": "Cat Countdown",
               "meta": "Android and iPhone",
-              "body": "A cosy life organiser with nine cats. Countdowns, tasks, sticker notes and alarms, with backup and restore.",
+              "body": "A cosy life organiser with nine cats. Countdowns, tasks, sticker notes, and alarms, with backup and restore.",
               "status": "On Google Play and the App Store",
               "action": "See the Cat Countdown page",
               "promo": "Launch film, made in the studio for the store release.",
@@ -554,14 +849,14 @@
                 "Cat Countdown home screen: a birthday twelve days away, above a card for each countdown.",
                 "A countdown in detail: final exams in 23 days, split into weeks and days, with checklist and journal tabs.",
                 "The notes screen, with sticker notes laid out on a notebook page.",
-                "The tasks screen, with today's progress, an overdue bill and today's reminders."
+                "The tasks screen, with today's progress, an overdue bill, and today's reminders."
               ]
             },
             {
               "id": "blink",
               "title": "Blink",
               "meta": "Android",
-              "body": "A privacy app that runs entirely on the device. No data collection, no accounts and no analytics.",
+              "body": "A privacy app that runs entirely on the device. Data stays on the phone with zero accounts or analytics.",
               "status": "On Google Play",
               "action": "Visit the Blink site",
               "shots": [
@@ -573,76 +868,73 @@
         {
           "id": "posture",
           "kind": "statement",
-          "title": "Local-first, and honest about the exceptions.",
-          "body": "Your countdowns, dates, attachments and settings stay on your device. Cloud backup, where a plan offers it, writes to an account you already own rather than to a server of ours. Where an app sells a subscription, it is a plain yearly plan handled by RevenueCat on the store's behalf, and it never creates an account with Factor IO. Each app states precisely what it sends, to whom and for how long in its own privacy statement, because a promise like this is only worth something if it is specific enough to be checked.",
+          "title": "Local-first by default, with explicit privacy boundaries.",
+          "body": "Countdowns, dates, attachments, and settings stay on your device. Where optional cloud backup is offered, it writes to an account you already own rather than a Factor IO server. Subscriptions run through RevenueCat on the store's behalf without creating a Factor IO account, and every app publishes its exact data handling statement.",
           "items": []
         }
       ]
     },
     "about": {
       "nav": "About",
-      "title": "Thanat Manasakool: solution architect, Thailand",
-      "description": "Factor IO is led by Thanat Manasakool: nearly 20 years in enterprise infrastructure, enterprise platforms, partner technical support and hands-on delivery.",
+      "title": "About Factor IO & Founder Thanat Manasakool",
+      "description": "Factor IO builds Light Ops, a sovereign on-premise AI operations platform led by Thanat Manasakool with nearly 20 years in enterprise infrastructure.",
       "eyebrow": "About Factor IO",
-      "headline": "Infrastructure is the foundation of the practice.",
-      "lede": "Factor I O Co., Ltd. is a Thailand-based engineering consultancy led by Thanat Manasakool, Founder and Principal Engineer.",
+      "headline": "Built by infrastructure engineers who lived 24/7 operations.",
+      "lede": "Factor I O Co., Ltd. is a Bangkok-based AI infrastructure company building Light Ops, led by Founder and Principal Engineer Thanat Manasakool.",
       "sections": [
         {
           "id": "experience",
           "kind": "founder",
-          "title": "Nearly 20 years close to the technical decisions.",
-          "body": "Thanat Manasakool brings nearly 20 years in enterprise infrastructure, with experience as an Ecosystem Solutions Architect for Red Hat and Nutanix, delivering architecture guidance and technical enablement to Thailand's leading SI partners. That background spans enterprise platforms, partner technical support and hands-on delivery, including Red Hat OpenShift and Nutanix NKP.",
+          "title": "Nearly 20 years close to enterprise production systems.",
+          "body": "Thanat Manasakool brings nearly 20 years in enterprise infrastructure, including experience as an Ecosystem Solutions Architect for Red Hat and Nutanix, delivering architecture guidance and technical enablement to Thailand's leading SI partners. Light Ops distils those two decades of bare-metal, Kubernetes, and security operations into a sovereign AI worker that runs on customer NVIDIA GPUs.",
           "items": []
         },
         {
-          "id": "approach",
+          "id": "principles",
           "kind": "cards",
-          "title": "Architecture, integration and a team that can carry it.",
-          "body": "The aim is a system your own team can understand, operate and improve after we hand it over.",
+          "title": "Engineering principles behind Light Ops.",
+          "body": "Every design decision favours verifiable control over black-box automation.",
           "items": [
             {
-              "title": "Work with the environment you have",
-              "body": "Start from your infrastructure, dependencies, policies and operating limits. We explain the trade-offs and agree what evidence will show it is ready."
+              "title": "Sovereign hardware, sovereign data",
+              "body": "Regulated enterprises cannot ship logs, credentials, and source code to public AI endpoints. Training in-house models and running inference on customer NVIDIA GPUs keeps 100% of data inside your boundary."
             },
             {
-              "title": "One person across the whole problem",
-              "body": "You discuss the business requirement and the implementation detail with the same person. Platform recommendations follow your requirements, not a product line."
+              "title": "Mechanical gates over prompt promises",
+              "body": "Asking an LLM nicely to stay safe fails under edge cases. Light Ops enforces identity, scope, exact-revision approval, and rollback inside a deterministic execution engine."
             },
             {
-              "title": "Make consequential work accountable",
-              "body": "The authority to accept risk stays with the people responsible for it. Controlled execution and verification make AI useful inside those limits."
+              "title": "Keep the tools teams already trust",
+              "body": "Ripping out monitoring, scanners, and patch pipelines stalls projects for years. Light Ops deploys as one 15-minute VM alongside your existing estate."
+            },
+            {
+              "title": "Measured proof before hardware spend",
+              "body": "Every engagement begins with a 30-Day Proof of Value on real hosts so NVIDIA GPU sizing reflects measured workload telemetry rather than guesswork."
             }
           ]
-        },
-        {
-          "id": "independence",
-          "kind": "statement",
-          "title": "We work for you, and we protect your interests.",
-          "body": "Thanat has worked with Red Hat and Nutanix, and some engagements do come through a vendor or an SI partner. We say so plainly so you can judge the technical background behind the advice and see where we have been. On your project, your interests are the ones we protect: recommendations follow your requirements and constraints, we say when a simpler or cheaper option would serve you better, and we disclose any relationship that could bear on our advice before it bears on a decision. We are not a reseller or a formally certified partner, and the scope and responsibilities of every engagement are agreed with you directly.",
-          "items": []
         }
       ]
     },
     "profile": {
       "nav": "Profile",
-      "title": "Company profile: Factor I O Co., Ltd., Thailand",
-      "description": "Company profile for Factor I O Co., Ltd., a Thailand-based Kubernetes, infrastructure and enterprise AI engineering practice. Registered particulars, leadership, services, engagement model and contact details.",
-      "eyebrow": "Company profile",
-      "headline": "Factor I O Co., Ltd.",
-      "lede": "A Thailand-based engineering consultancy building Kubernetes and the infrastructure underneath it, with enterprise AI as the declared specialisation. Registered in Bangkok, led by its principal engineer, and engaged either directly by a business or alongside a technology partner. This page holds the details a procurement or vendor registration process asks for.",
+      "title": "Company Profile: Factor I O Co., Ltd., Thailand",
+      "description": "Registered company particulars, leadership, platform focus, and vendor-onboarding details for Factor I O Co., Ltd. in Bangkok, Thailand.",
+      "eyebrow": "Company Profile",
+      "headline": "Factor I O Co., Ltd., Thailand",
+      "lede": "Bangkok-registered AI infrastructure company building Light Ops on NVIDIA GPUs. Registered particulars below answer procurement, vendor onboarding, and partner programme forms.",
       "sections": [
         {
           "id": "company",
           "kind": "statement",
-          "title": "Small by design, and accountable for the technical work.",
-          "body": "Factor I O Co., Ltd. is an independent engineering consultancy registered in Bangkok. It is deliberately small: the person who scopes the work is the person who builds it, so nothing is lost between the requirements conversation and the implementation. Every engagement is scoped around a decision, an integration or a result the business needs to show, with responsibilities and acceptance criteria agreed in writing before implementation begins. We are not a reseller and we hold no formal vendor certification, so the scope of each engagement is agreed with you directly rather than inherited from a partner programme.",
+          "title": "Product-focused, principal-led, and accountable in production.",
+          "body": "Factor I O Co., Ltd. builds sovereign on-premise AI operations software for regulated enterprises and critical infrastructure. Led directly by its founder and principal engineer, the company trains specialized operations models in-house on NVIDIA H100 and NVIDIA RTX PRO 6000 Blackwell GPUs and deploys them on customer NVIDIA Ampere, Blackwell, and Grace Blackwell infrastructure. We are not a hardware reseller; hardware stays with your preferred OEM or systems integrator while Factor IO owns the sovereign AI operations platform.",
           "items": []
         },
         {
           "id": "registration",
           "kind": "exceptions",
-          "title": "The particulars a vendor registration asks for.",
-          "body": "Registered details for contracting and supplier onboarding. Under Thai law the company registration number and the tax identification number are the same thirteen-digit number, so one value answers both fields on a registration form.",
+          "title": "Registered company particulars.",
+          "body": "Verified legal details for contracting and supplier onboarding. Under Thai law the company registration number and the tax identification number are the same thirteen-digit identifier.",
           "items": [
             {
               "title": "Registered name",
@@ -666,7 +958,7 @@
             },
             {
               "title": "Email",
-              "body": "admin@factor-io.com"
+              "body": "tmana@factor-io.com"
             },
             {
               "title": "LINE",
@@ -679,102 +971,27 @@
           ]
         },
         {
-          "id": "practice",
-          "kind": "ledger",
-          "title": "Four services, and the platform comes first.",
-          "body": "The platform layer is the same whatever the business ends up running on it, which is why it leads. AI is the workload at the front of the queue today and the specialisation we go deep on. Each service can stand on its own or be one stage of the same delivery.",
-          "items": [
-            {
-              "title": "Kubernetes and infrastructure",
-              "body": "The platform your applications need, including Kubernetes and GPU infrastructure, designed to carry whatever the business runs on it rather than one workload in particular. Capacity, recovery, upgrades and day-to-day ownership are part of the design."
-            },
-            {
-              "title": "Enterprise AI",
-              "body": "Scoping what AI should do for the business, choosing an approach and building it into the environment you already run. The work covers model selection, system integration, testing and deployment."
-            },
-            {
-              "title": "Knowledge systems",
-              "body": "Making an organisation's own information useful to AI: which sources to trust, who may access them, and how they are kept current."
-            },
-            {
-              "title": "AI governance",
-              "body": "Deciding what AI may do on its own and when a person must approve the next step, then designing the controls around those decisions and how they will be tested."
-            }
-          ]
-        },
-        {
           "id": "leadership",
           "kind": "founder",
-          "title": "Led by the engineer who does the work.",
-          "body": "Thanat Manasakool, Founder and Principal Engineer. Nearly 20 years in enterprise infrastructure, with experience as an Ecosystem Solutions Architect for Red Hat and Nutanix, delivering architecture guidance and technical enablement to Thailand's leading SI partners. That background spans enterprise platforms, partner technical support and hands-on delivery, including Red Hat OpenShift and Nutanix NKP. You discuss the business requirement and the implementation detail with the same person.",
-          "items": []
-        },
-        {
-          "id": "engagement-model",
-          "kind": "cards",
-          "title": "How an engagement is structured.",
-          "body": "The commercial shape is settled before any technical work starts.",
-          "items": [
-            {
-              "title": "Scoped before it starts",
-              "body": "We agree the scope, the responsibilities on each side and the acceptance criteria in writing, so you know what will be delivered and what evidence will show it is done."
-            },
-            {
-              "title": "Two ways to bring us in",
-              "body": "Directly, where we are accountable to you for the agreed technical scope. Or alongside a vendor, distributor or systems integrator, where your team holds the customer relationship and we take responsibility for the technical work."
-            },
-            {
-              "title": "Handover is part of the scope",
-              "body": "Operating procedures are written down and worked through with your team before we step back. Ongoing support, where you want it, is agreed separately rather than assumed."
-            }
-          ]
-        },
-        {
-          "id": "delivery",
-          "kind": "process",
-          "title": "Four stages, agreed with you before anything gets built.",
-          "body": "The same sequence on every engagement, whether it is a short assessment or a full delivery.",
-          "items": [
-            {
-              "title": "Understand the requirement",
-              "body": "Review your goals, existing systems and constraints. Identify what needs attention first."
-            },
-            {
-              "title": "Agree the design",
-              "body": "Set the scope, architecture and acceptance criteria so you know what will be delivered."
-            },
-            {
-              "title": "Build and test",
-              "body": "Implement the agreed solution. Use a focused pilot where an assumption needs testing before wider deployment."
-            },
-            {
-              "title": "Deploy and hand over",
-              "body": "Prepare the operating procedures and work through them with your team. Agree any ongoing support separately."
-            }
-          ]
-        },
-        {
-          "id": "standing",
-          "kind": "statement",
-          "title": "We work for you, and we protect your interests.",
-          "body": "Thanat has worked with Red Hat and Nutanix, and some engagements do come through a vendor or an SI partner. We say so plainly so you can judge the technical background behind the advice. On your project, your interests are the ones we protect: recommendations follow your requirements and constraints, we say when a simpler or cheaper option would serve you better, and we disclose any relationship that could bear on our advice before it bears on a decision. We are not a reseller or a formally certified partner.",
+          "title": "Technical leadership.",
+          "body": "Thanat Manasakool, Founder and Principal Engineer. Nearly 20 years in enterprise infrastructure, with experience as an Ecosystem Solutions Architect for Red Hat and Nutanix, delivering architecture guidance and technical enablement to Thailand's leading SI partners.",
           "items": []
         }
       ]
     },
     "security": {
       "nav": "Security",
-      "title": "Security & Research",
-      "description": "Security engineering and defensive research at Factor I O Co., Ltd., led by Thanat Manasakool: AI agent security, CVE and vulnerability assessment, and infrastructure security automation.",
+      "title": "Security & Research | Factor IO",
+      "description": "Security engineering, defensive AI agent governance, and vulnerability research at Factor I O Co., Ltd., led by Security Lead Thanat Manasakool.",
       "eyebrow": "Security & Research",
       "headline": "Security engineering and research, led by Thanat Manasakool.",
-      "lede": "Thanat Manasakool, Founder & Principal Engineer, is the Security Lead of Factor I O Co., Ltd., responsible for security architecture, defensive research, vulnerability assessment and the development of secure AI infrastructure systems across the company's work.",
+      "lede": "Thanat Manasakool, Founder & Principal Engineer, serves as Security Lead of Factor I O Co., Ltd., overseeing defensive security research, AI agent execution boundaries, and sovereign infrastructure hardening.",
       "sections": [
         {
           "id": "lead",
           "kind": "exceptions",
           "title": "Who is responsible for security.",
-          "body": "The person accountable for security architecture and research at Factor IO, stated plainly so it can be checked against the company profile.",
+          "body": "Accountable security contact and legal identity for external reviewers and enterprise security teams.",
           "items": [
             {
               "title": "Name",
@@ -790,110 +1007,62 @@
             },
             {
               "title": "Responsibilities",
-              "body": "Security architecture, defensive research, vulnerability assessment, and the development of secure AI infrastructure systems."
+              "body": "Security architecture, defensive research, CVE reachability analysis, and sovereign AI execution controls."
             },
             {
               "title": "Security contact",
-              "body": "admin@factor-io.com"
+              "body": "tmana@factor-io.com"
             }
           ]
         },
         {
           "id": "leadership",
           "kind": "founder",
-          "title": "Security leadership across governance and infrastructure.",
-          "body": "Factor IO's security leadership oversees the architecture and development of defensive security capabilities across the company's AI governance and infrastructure automation work. Responsibilities include security research, vulnerability assessment, agent authorization boundaries, credential protection, infrastructure hardening and the development of controlled security automation. Current engineering initiatives include Light, an AI agent governance platform, and Light Ops Box, an infrastructure security and operations solution under development. Thanat brings nearly 20 years in enterprise infrastructure, including time as an Ecosystem Solutions Architect for Red Hat and Nutanix.",
+          "title": "Defensive security across governance and operations.",
+          "body": "Factor IO's security leadership directs defensive engineering across Light (our deterministic AI agent governance engine) and Light Ops (our sovereign 24/7 AI operations platform). Work spans agent identity, least-privilege execution, prompt-injection containment, credential isolation, CVE exploitability triage, and reproducible remediation proofs. Thanat brings nearly 20 years in enterprise infrastructure, including time as an Ecosystem Solutions Architect for Red Hat and Nutanix.",
           "items": []
         },
         {
           "id": "disciplines",
           "kind": "cards",
-          "title": "Three areas of defensive security engineering.",
-          "body": "The disciplines the security work is organised around. All of it is defensive: finding weaknesses so they can be fixed, and proving that the fix holds.",
+          "title": "Four defensive security disciplines.",
+          "body": "All security work is strictly defensive: proving exposure accurately so teams patch what matters and verify the fix holds.",
           "items": [
             {
-              "title": "AI agent security",
-              "body": "Agent identity and authorization boundaries. Least-privilege tool execution and policy enforcement. Prevention of prompt injection and unauthorized actions. Credential isolation and secrets management. Governed execution with an audit trail."
+              "title": "AI agent execution boundaries",
+              "body": "Mechanical scope locks, least-privilege tool execution, prompt-injection defence, credential isolation, and exact-revision human approval with signed audit trails."
             },
             {
-              "title": "Vulnerability research and CVE assessment",
-              "body": "Analysis of publicly disclosed CVEs. Whether a vulnerability applies, and how exposed a system really is. Operating system, container, Kubernetes and infrastructure security. Exploitability analysis for defensive risk assessment. Patch prioritisation and validation that remediation worked."
+              "title": "CVE reachability and risk triage",
+              "body": "Filtering raw scanner alerts down to installed packages, active exploit status, and reachable live code paths across Linux, containers, and Kubernetes."
             },
             {
-              "title": "Infrastructure security automation",
-              "body": "Security configuration assessment. Compliance and hardening validation. Governed remediation workflows. Security operations automation. Repeatable verification that defensive controls still hold."
+              "title": "Sovereign infrastructure hardening",
+              "body": "Automated OS baseline drift detection, rollback-aware remediation workflows, and repeatable post-change verification inside air-gapped networks."
+            },
+            {
+              "title": "Responsible disclosure and scope",
+              "body": "Testing runs solely on company-owned labs or explicitly authorised customer estates, with confidential findings delivered first to system owners."
             }
           ]
         },
         {
           "id": "status",
           "kind": "exceptions",
-          "title": "What is in use today, and what is still being built.",
-          "body": "Implemented capabilities and work under development are listed separately, so nothing planned reads as available.",
+          "title": "Current software availability.",
+          "body": "Active software and pilot offerings are stated plainly with zero unsupported compliance or certification claims.",
           "items": [
             {
               "title": "Light · in use",
-              "body": "AI agent governance platform, used in the company's own reference deployment. An agent declares the files and commands it intends to touch before it acts, and anything outside that declaration is refused. An independent model reviews the plan, a person approves it, and releases run in one ordered queue with a receipt linking plan, reviewer and commit. Enforcement covers actions routed through Light; commands run outside a Light session are outside automatic coverage."
+              "body": "AI agent governance engine running in our own reference deployment. Agents declare target files and commands before acting; off-plan actions fail closed, an independent reviewer checks the plan, a human approves it, and every release carries a linked receipt."
+            },
+            {
+              "title": "Light Ops · available for 30-day Proof of Value",
+              "body": "Sovereign on-premise 24/7 AI operations platform running on customer NVIDIA GPUs (Ampere, Blackwell, Grace Blackwell) with in-house models trained on NVIDIA H100 and RTX PRO 6000 Blackwell."
             },
             {
               "title": "light-tools · open source",
-              "body": "The agent file and shell tools, plan engine and safety gates, published on GitHub under GPL-3.0-or-later."
-            },
-            {
-              "title": "Light Ops Box · under development",
-              "body": "An infrastructure security and operations solution. It is under development and is not generally available."
-            }
-          ]
-        },
-        {
-          "id": "scope",
-          "kind": "ledger",
-          "title": "Where the research is carried out.",
-          "body": "Factor IO conducts defensive security engineering and validation only on systems it has the right to test. The purpose is to identify vulnerabilities, validate defensive controls, improve security and see remediation through responsibly.",
-          "items": [
-            {
-              "title": "Company-owned software and infrastructure",
-              "body": "Systems Factor IO builds, owns and operates, including its own products and internal platforms."
-            },
-            {
-              "title": "Internally controlled development and testing environments",
-              "body": "Environments the company controls end to end, where testing cannot reach anyone else's systems."
-            },
-            {
-              "title": "Isolated security research laboratories",
-              "body": "Separated lab environments for examining vulnerabilities and exploitability without exposure to production systems or third parties."
-            },
-            {
-              "title": "Third-party systems, only with explicit authorisation",
-              "body": "Customer or partner systems are tested only when their owner has explicitly authorised it, and only within the agreed scope."
-            }
-          ]
-        },
-        {
-          "id": "practices",
-          "kind": "cards",
-          "title": "How security work is conducted.",
-          "body": "The same rules apply to the company's own systems and to every client engagement.",
-          "items": [
-            {
-              "title": "Authorisation and defined scope",
-              "body": "Testing begins only after the owner of the system has authorised it and the scope is defined. Anything outside that scope is out of bounds."
-            },
-            {
-              "title": "Least-privilege access",
-              "body": "People and agents get the narrowest access the task needs, for as long as it needs it."
-            },
-            {
-              "title": "Protecting credentials and customer information",
-              "body": "Credentials are kept out of source code and logs, and handed to tools only when needed. Customer information is used only for the purpose it was shared for."
-            },
-            {
-              "title": "Reproducible testing and verified remediation",
-              "body": "Findings are recorded with the steps to reproduce them, and a fix counts as done only when the same test shows it holds."
-            },
-            {
-              "title": "Responsible handling of findings",
-              "body": "Findings go first to the people responsible for the affected system, stay confidential while a fix is prepared, and are not published without their agreement."
+              "body": "Token-efficient agent file, shell, SSH, and service-probe MCP server published on GitHub under GPL-3.0-or-later."
             }
           ]
         }
@@ -901,17 +1070,17 @@
     },
     "contact": {
       "nav": "Contact",
-      "title": "Discuss an enterprise AI, Kubernetes or governance project",
-      "description": "Contact Factor IO about enterprise AI, Kubernetes and infrastructure, knowledge systems or AI governance. Reach us on LINE, or by email.",
+      "title": "Book a 30-Day Proof of Value | Contact Factor IO",
+      "description": "Reach Thanat Manasakool at Factor IO via LINE or email to schedule a Light Ops 30-Day Proof of Value on your on-premise NVIDIA GPUs.",
       "eyebrow": "Contact",
-      "headline": "What are you working on?",
-      "lede": "Tell us what you want to achieve and what you already have. You do not need to choose a model or a platform before we talk. We will scope your requirements and provide an itemised quotation.",
+      "headline": "Schedule a 30-Day Proof of Value.",
+      "lede": "Talk directly to the principal engineer building Light Ops. Share your server count and GPU setup on LINE or by email, and we will coordinate your 15-minute OVA deployment.",
       "sections": [
         {
           "id": "enquiry",
           "kind": "contact",
-          "title": "You do not need the architecture worked out.",
-          "body": "Bring the business problem, the data you have and the constraints you are under. We can work through the local AI models, platform and integration decisions together, and deliver a scoped technical quotation. If you have a customer opportunity that needs an architect, say so and we will pick up the partner route.",
+          "title": "Direct channels, zero sales handoffs.",
+          "body": "Reach us on LINE for the quickest response, or send technical details by email.",
           "items": []
         }
       ]

@@ -8,7 +8,7 @@ import { once } from 'node:events';
 import { resolve } from 'node:path';
 import vm from 'node:vm';
 import { config, routes, routePath, outputPath } from '../site/config.mjs';
-import { esc, renderPage } from '../site/templates.mjs';
+import { esc, renderPage, safeHref } from '../site/templates.mjs';
 import { lightContent, DEFAULT_WORKLOAD, WORKLOAD_PRESETS, calculateEconomics, bindPresentation, renderLight } from '../site/light-presentation.mjs';
 import { lightSalesContent, bindSalesDeck, renderLightSales } from '../site/light-sales-deck.mjs';
 import { ROOT, generate, loadContent, assertParity, samePreviewBytes, checkPreview, publishedMedia, publishedStoryBundle } from '../scripts/build-site.mjs';

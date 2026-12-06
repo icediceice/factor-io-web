@@ -300,7 +300,7 @@ function section(c, s, page, asset) {
   else if (s.kind === 'comparison') body = `${head}${comparison(s)}`;
   else if (s.kind === 'bento') body = `${head}${bento(s)}`;
   else if (s.kind === 'nvidia-stack') body = `${head}${nvidiaStack(s)}`;
-  else if (s.kind === 'sizing') body = `${head}${sizing(s)}`;
+  else if (s.kind === 'sizing') body = `${head}${sizing(s, page)}`;
   else if (s.kind === 'resources') body = `${head}${resources(c, s)}`;
   else if (s.kind === 'statement' && s.film) body = `<div class="split">${head}${film(c, s.film)}</div>`;
   else if (s.film) body = `${head}<div class="film-group" data-film-group>${film(c, s.film)}${list(c, s)}</div>`;

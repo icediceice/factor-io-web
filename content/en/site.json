@@ -635,7 +635,7 @@
         {
           "id": "workflow",
           "kind": "process",
-          "title": "Five-step remediation loop with zero silent changes.",
+          "title": "Four-step remediation loop with zero silent changes.",
           "body": "Every incident follows the same verifiable path from first alert to closed audit record.",
           "items": [
             {

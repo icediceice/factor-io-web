@@ -7,9 +7,23 @@ const json = value => JSON.stringify(value).replace(/</g, '\\u003c');
 // rewrites a mailto link or a bare address in text into a script-decoded "[email protected]".
 const optOut = html => `<!--email_off-->${html}<!--/email_off-->`;
 const hasAddress = text => /[\w.+-]+@[\w-]+\.[\w.-]+/.test(text);
+export function safeHref(href) {
+  if (typeof href !== 'string') throw new Error(`Invalid href: ${href}`);
+  const value = href.trim();
+  if (!value || /[\u0000-\u001f\u007f]/.test(value)) throw new Error(`Invalid href: ${href}`);
+  if (value.startsWith('/') && !value.startsWith('//')) return value;
+  if (value.startsWith('#')) return value;
+  if (/^mailto:[^\s<>]+$/i.test(value)) return value;
+  let parsed;
+  try { parsed = new URL(value); } catch { throw new Error(`Unsafe href: ${href}`); }
+  if (parsed.protocol === 'https:') return value;
+  throw new Error(`Unsafe href scheme: ${href}`);
+}
 const link = (href, label, cls = 'text-link') => {
-  const anchor = `<a class="${cls}" href="${esc(href)}">${esc(label)}</a>`;
-  return href.startsWith('mailto:') ? optOut(anchor) : anchor;
+  const safe = safeHref(href);
+  const clsAttr = cls ? ` class="${cls}"` : '';
+  const anchor = `<a${clsAttr} href="${esc(safe)}">${esc(label)}</a>`;
+  return /^mailto:/i.test(safe) || hasAddress(label) ? optOut(anchor) : anchor;
 };
 
 export function renderJsonLd(page = 'home', locale = 'en') {

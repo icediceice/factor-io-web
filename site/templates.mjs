@@ -1,5 +1,5 @@
-import { config, routes, routePath } from './config.mjs';
-import { films, filmFile, filmPoster, work, workFile } from './media.mjs';
+import { config, routePath } from './config.mjs';
+import { films, filmFile, filmPoster, platformMedia, platformFile, work, workFile } from './media.mjs';
 
 export const esc = value => String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
 const json = value => JSON.stringify(value).replace(/</g, '\\u003c');
@@ -44,18 +44,26 @@ export function renderJsonLd(page = 'home', locale = 'en') {
         { '@type': 'Place', name: 'Southeast Asia' },
       ],
       knowsAbout: [
+        'Sovereign On-Premise AI Operations',
+        'NVIDIA GPU Inference Infrastructure',
+        'NVIDIA H100 and RTX PRO 6000 Blackwell Model Training',
+        'NVIDIA Ampere, Blackwell, and Grace Blackwell Serving',
+        'Deterministic Human-in-the-Loop Remediation',
         'Kubernetes Platform Engineering',
         'Enterprise AI Governance',
-        'Private AI & GPU Infrastructure',
-        'Enterprise Infrastructure Architecture',
-        'vSphere to KVM / Nutanix / Kubevirt Migration',
-        'Red Hat OpenShift',
-        'Ceph Distributed Storage',
-        'Deterministic Human-in-the-Loop Controls',
       ],
-      priceRange: '$$$$',
-      currenciesAccepted: 'THB',
+      currenciesAccepted: 'THB, USD',
       sameAs: [config.linkedin, config.github],
+    },
+    {
+      '@type': 'SoftwareApplication',
+      '@id': `${config.origin}/#light-ops`,
+      name: 'Light Ops',
+      applicationCategory: 'SystemApplication',
+      operatingSystem: 'Linux, Kubernetes, Bare Metal, VM (OVA)',
+      url: `${config.origin}/en/platform/`,
+      provider: { '@id': `${config.origin}/#organization` },
+      description: 'Sovereign on-premise AI operations platform that monitors infrastructure 24/7, triages anomalies and reachable risks on customer NVIDIA GPUs, and executes only human-approved remediation plans with signed verification receipts.',
     },
     {
       '@type': 'Person',
@@ -66,12 +74,12 @@ export function renderJsonLd(page = 'home', locale = 'en') {
       worksFor: { '@id': `${config.origin}/#organization` },
       sameAs: [config.linkedin, config.github],
       knowsAbout: [
+        'Sovereign AI Infrastructure',
+        'NVIDIA GPU Cluster Operations',
         'Kubernetes Platform Engineering',
-        'Enterprise Infrastructure Architecture',
         'Red Hat OpenShift',
         'Nutanix Enterprise Cloud',
-        'Private AI & LLM Inference',
-        'Systems Integrator Technical Enablement',
+        'Enterprise Infrastructure Architecture',
       ],
       alumniOf: [
         { '@type': 'Organization', name: 'Red Hat' },
@@ -104,66 +112,30 @@ export function renderJsonLd(page = 'home', locale = 'en') {
       ],
     },
     {
-      '@type': 'Service',
-      '@id': `${config.origin}/#service-k8s`,
-      name: 'Kubernetes Platform Engineering',
-      provider: { '@id': `${config.origin}/#organization` },
-      areaServed: { '@type': 'Country', name: 'Thailand' },
-      description: 'Production container platforms, bare-metal clusters, GitOps pipelines and automated multi-tenant infrastructure operations.',
-      category: 'Cloud Infrastructure & Platform Engineering',
-    },
-    {
-      '@type': 'Service',
-      '@id': `${config.origin}/#service-migration`,
-      name: 'Enterprise Cloud Migration & Modernization',
-      provider: { '@id': `${config.origin}/#organization` },
-      areaServed: { '@type': 'Country', name: 'Thailand' },
-      description: 'Workload migration from legacy hypervisors (vSphere) to open cloud-native virtualization (Nutanix AHV, KubeVirt, KVM) and software-defined storage.',
-      category: 'Cloud Migration',
-    },
-    {
-      '@type': 'Service',
-      '@id': `${config.origin}/#service-ai`,
-      name: 'Private AI & Inference Infrastructure',
-      provider: { '@id': `${config.origin}/#organization` },
-      areaServed: { '@type': 'Country', name: 'Thailand' },
-      description: 'On-premises LLM inference clusters, vLLM / Triton model deployment, GPU hardware acceleration and private enterprise data pipelines.',
-      category: 'Artificial Intelligence Infrastructure',
-    },
-    {
-      '@type': 'Service',
-      '@id': `${config.origin}/#service-governance`,
-      name: 'Governed AI Execution & Runtime Control',
-      provider: { '@id': `${config.origin}/#organization` },
-      areaServed: { '@type': 'Country', name: 'Thailand' },
-      description: 'Deterministic human-in-the-loop gates, immutable audit trails, and strict policy engines governing autonomous AI agent actions in production.',
-      category: 'AI Governance',
-    },
-    {
       '@type': 'FAQPage',
       mainEntity: [
         {
           '@type': 'Question',
-          name: 'What services does Factor IO specialize in within Thailand?',
+          name: 'What is Light Ops by Factor IO?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'Factor IO delivers enterprise Kubernetes platform engineering, legacy virtualization migration (vSphere to KVM/Nutanix/KubeVirt), private GPU AI inference clusters, and runtime AI governance systems for Thai enterprises and systems integrators.',
+            text: 'Light Ops is a sovereign on-premise AI operations platform that acts as a 24/7 operations worker inside your data centre. It continuously monitors performance, services, leaks, drift, and reachable risks, drafts rollback-aware remediation plans, and executes only the exact steps your engineers approve.',
           },
         },
         {
           '@type': 'Question',
-          name: 'Why must enterprise AI run on governed Kubernetes infrastructure?',
+          name: 'What NVIDIA GPU hardware does Light Ops use for training and inference?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'Enterprise AI workloads demand elastic GPU scheduling, secure containerized isolation, deterministic human authorization gates, and strict access controls—all foundational capabilities of governed Kubernetes platforms.',
+            text: 'Factor IO trains its in-house operations models on NVIDIA H100 and NVIDIA RTX PRO 6000 Blackwell GPUs. Customer on-premise inference deploys on NVIDIA Ampere, NVIDIA Blackwell, and NVIDIA Grace Blackwell architectures using CUDA, NVIDIA GPU Operator, and high-throughput local serving stacks including vLLM, NVIDIA Triton Inference Server, and TensorRT-LLM.',
           },
         },
         {
           '@type': 'Question',
-          name: 'Who provides technical leadership at Factor IO?',
+          name: 'Does customer data leave the data centre during Light Ops operation?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'Factor IO is led by Thanat Manasakool, Principal Engineer with nearly 20 years in enterprise infrastructure and former Ecosystem Solutions Architect for Red Hat and Nutanix.',
+            text: 'No. All telemetry, logs, configs, source code, and model inference stay inside the customer network with zero bytes of customer data sent to external cloud APIs. Only licence activation connects outbound.',
           },
         },
       ],
@@ -172,12 +144,9 @@ export function renderJsonLd(page = 'home', locale = 'en') {
   return `<script type="application/ld+json">${json({ '@context': 'https://schema.org', '@graph': graph })}</script>`;
 }
 
-// Film copy marks the accent with '*word*' and a line break with '\n'; the transcript drops both.
 const plain = text => text.replace(/\*/g, '').replace(/\s*\n\s*/g, ' ');
 const index = i => `<span class="index" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>`;
 
-// A rendered film with its chapter bar and a transcript. Without JavaScript the video keeps
-// its native controls; site.js swaps them for the pause button and chapter seeking.
 function film(c, id) {
   const f = c.films[id], spec = films[id], u = c.films, tid = `film-${id}-transcript`;
   return `<figure class="film" data-film="${id}" data-duration="${spec.duration}">
@@ -235,9 +204,43 @@ function contact(c, asset = name => `/assets/${name}`) {
     ${link('/privacy.html#website-enquiries', d.privacy)}</div></div>`;
 }
 
-// Studio output. The home strip is deliberately small: one real visual per item and a link
-// to the studio-work page, where the full variant carries every screenshot and the promo.
+function metrics(s) {
+  const foot = s.footnote ? `<p class="section-footnote">${esc(s.footnote)}</p>` : '';
+  return `<dl class="metric-band">${s.items.map(item => `<div class="metric-cell${item.style ? ` metric-${esc(item.style)}` : ''}"><dt>${esc(item.label)}</dt><dd><span class="metric-value">${esc(item.value)}</span><span class="metric-note">${esc(item.detail)}</span></dd></div>`).join('')}</dl>${foot}`;
+}
+
+function comparison(s) {
+  return `<div class="compare-grid">${s.columns.map(col => `<article class="compare-col compare-${esc(col.style)}"><header class="compare-head"><p class="compare-tag">${esc(col.tag)}</p><h3>${esc(col.title)}</h3><p class="compare-sub">${esc(col.subtitle)}</p></header><ul class="compare-list">${col.points.map(pt => `<li><strong>${esc(pt.label)}</strong><span>${esc(pt.detail)}</span></li>`).join('')}</ul></article>`).join('')}</div>`;
+}
+
+function bento(s) {
+  return `<div class="bento-grid">${s.items.map((item, i) => `<article class="bento-cell${item.style ? ` bento-${esc(item.style)}` : ''}">${index(i)}<h3>${esc(item.title)}</h3><p>${esc(item.body)}</p>${item.spec ? `<p class="bento-spec">${esc(item.spec)}</p>` : ''}</article>`).join('')}</div>`;
+}
+
+function nvidiaStack(s) {
+  const m = platformMedia[s.visual];
+  const img = m ? `<figure class="stack-media"><img src="${platformFile(m.file)}" width="${m.width}" height="${m.height}" alt="${esc(s.visualAlt)}" loading="lazy" decoding="async"></figure>` : '';
+  const specs = `<ol class="stack-specs">${s.layers.map((layer, i) => `<li>${index(i)}<div class="stack-spec-body"><p class="stack-label">${esc(layer.label)}</p><h3>${esc(layer.title)}</h3><p>${esc(layer.body)}</p><ul class="spec-tags">${layer.tags.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div></li>`).join('')}</ol>`;
+  const profiles = s.profiles?.length ? `<div class="arch-switcher" data-arch-tabs><div class="arch-tablist" role="tablist" aria-label="${esc(s.profilesLabel)}">${s.profiles.map((p, i) => `<button type="button" role="tab" id="${esc(s.id)}-tab-${i}" aria-controls="${esc(s.id)}-panel-${i}" aria-selected="${i === 0 ? 'true' : 'false'}" data-arch-tab="${i}">${esc(p.name)}</button>`).join('')}</div><div class="arch-panels">${s.profiles.map((p, i) => `<div class="arch-panel" role="tabpanel" id="${esc(s.id)}-panel-${i}" aria-labelledby="${esc(s.id)}-tab-${i}" data-arch-panel="${i}"${i === 0 ? '' : ' hidden'}><div class="arch-panel-head"><h4>${esc(p.heading)}</h4><span class="arch-fit">${esc(p.fit)}</span></div><p>${esc(p.detail)}</p></div>`).join('')}</div></div>` : '';
+  return `<div class="stack-layout"><div class="stack-visual-col">${img}${profiles}</div>${specs}</div>`;
+}
+
+function sizing(s) {
+  const tiers = `<div class="sizing-grid">${s.tiers.map(t => `<article class="sizing-tier${t.style ? ` sizing-${esc(t.style)}` : ''}"><p class="sizing-label">${esc(t.tier)}</p><h3>${esc(t.scale)}</h3><p class="sizing-hw">${esc(t.hardware)}</p><p class="sizing-detail">${esc(t.detail)}</p></article>`).join('')}</div>`;
+  const pov = s.milestones?.length ? `<div class="pov-rail"><div class="pov-head"><h3>${esc(s.povTitle)}</h3><p>${esc(s.povBody)}</p></div><ol class="pov-steps">${s.milestones.map(ms => `<li><span class="pov-time">${esc(ms.time)}</span><h4>${esc(ms.title)}</h4><p>${esc(ms.detail)}</p></li>`).join('')}</ol></div>` : '';
+  const foot = s.footnote ? `<p class="section-footnote">${esc(s.footnote)}</p>` : '';
+  return `${tiers}${pov}${foot}`;
+}
+
+function resources(c, s) {
+  const resolveHref = href => href.replace(/\{locale\}/g, c.locale);
+  const cards = `<ul class="resource-grid">${s.items.map(item => `<li class="resource-card"><p class="resource-kind">${esc(item.kindLabel)}</p><h3><a href="${esc(resolveHref(item.href))}">${esc(item.title)}</a></h3><p>${esc(item.body)}</p></li>`).join('')}</ul>`;
+  const secondary = s.secondary ? `<div class="backseat-strip"><p class="backseat-note">${esc(s.secondary.lead)}</p><div class="backseat-links">${s.secondary.links.map(item => link(resolveHref(item.href), item.label, 'text-link')).join('')}</div></div>` : '';
+  return `${cards}${secondary}`;
+}
+
 const shot = (s, alt) => `<img src="${workFile(s.file)}" width="${s.width}" height="${s.height}" alt="${esc(alt)}" loading="lazy" decoding="async">`;
+
 function frames(item, count) {
   const m = work[item.id], shots = m.shots.slice(0, count);
   if (m.frame === 'browser') return `<div class="frame-browser"><span class="frame-bar" aria-hidden="true"><i></i><i></i><i></i></span>${shot(shots[0], item.shots[0])}</div>`;
@@ -272,10 +275,16 @@ function list(c, s) {
   return '';
 }
 
-function section(c, s, page, asset, extra = '') {
-  const head = `<div class="section-head"><h2 id="${s.id}-title">${esc(s.title)}</h2><p>${esc(s.body)}</p></div>`;
+function section(c, s, page, asset) {
+  const head = s.title ? `<div class="section-head"><h2 id="${s.id}-title">${esc(s.title)}</h2>${s.body ? `<p>${esc(s.body)}</p>` : ''}</div>` : '';
   let body;
-  if (s.kind === 'statement' && s.film) body = `<div class="split">${head}${film(c, s.film)}</div>`;
+  if (s.kind === 'metrics') body = `${head}${metrics(s)}`;
+  else if (s.kind === 'comparison') body = `${head}${comparison(s)}`;
+  else if (s.kind === 'bento') body = `${head}${bento(s)}`;
+  else if (s.kind === 'nvidia-stack') body = `${head}${nvidiaStack(s)}`;
+  else if (s.kind === 'sizing') body = `${head}${sizing(s)}`;
+  else if (s.kind === 'resources') body = `${head}${resources(c, s)}`;
+  else if (s.kind === 'statement' && s.film) body = `<div class="split">${head}${film(c, s.film)}</div>`;
   else if (s.film) body = `${head}<div class="film-group" data-film-group>${film(c, s.film)}${list(c, s)}</div>`;
   else if (s.kind === 'architecture') body = `<div class="split">${head}${topology(c)}</div>`;
   else if (s.kind === 'demo') body = `${head}${demo(c)}`;
@@ -284,21 +293,33 @@ function section(c, s, page, asset, extra = '') {
   else if (s.kind === 'founder') body = `<div class="split">${head}<div class="founder-links">${link(config.linkedin, 'LinkedIn ↗')}${link(config.github, 'GitHub ↗')}${page === 'about' ? '' : link(routePath(c.locale, 'about'), c.pages.about.nav)}${page === 'security' ? '' : link(routePath(c.locale, 'security'), c.pages.security.nav)}</div></div>`;
   else if (s.kind === 'exceptions' || s.kind === 'statement') body = `<div class="split">${head}${list(c, s)}</div>`;
   else body = `${head}${list(c, s)}`;
-  return `<section id="${s.id}" class="section section-${s.kind}${s.variant ? ` section-${s.variant}` : ''}" aria-labelledby="${s.id}-title">${body}${extra}</section>`;
+  const aria = s.title ? ` aria-labelledby="${s.id}-title"` : (s.ariaLabel ? ` aria-label="${esc(s.ariaLabel)}"` : '');
+  return `<section id="${s.id}" class="section section-${s.kind}${s.variant ? ` section-${s.variant}` : ''}"${aria}>${body}</section>`;
 }
 
 export function renderPage(c, page, assets = {}) {
   const p = c.pages[page], locale = c.locale, u = c.ui;
   const canonical = config.origin + routePath(locale, page);
   const asset = name => `/assets/${name}${assets[name] ? `?v=${assets[name]}` : ''}`;
-  // Contact is the header's button; the brand is the way home.
-  const nav = ['services', 'about', 'profile', 'mobile-apps'].map(r => `<a href="${routePath(locale, r)}"${r === page ? ' aria-current="page"' : ''}>${esc(c.pages[r].nav)}</a>`).join('');
+  // Primary navigation spotlights Light Ops Platform, Security, About, Profile, and Contact CTA.
+  // Advisory (/services/) and Studio Apps (/mobile-apps/) stay live in the footer and secondary links.
+  const nav = ['platform', 'security', 'about', 'profile'].map(r => `<a href="${routePath(locale, r)}"${r === page ? ' aria-current="page"' : ''}>${esc(c.pages[r].nav)}</a>`).join('');
   const language = Object.entries(config.locales).map(([lang, meta]) => `<a href="${routePath(lang, page)}" lang="${lang}" hreflang="${lang}"${lang === locale ? ' aria-current="true"' : ''}>${meta.label}</a>`).join('');
-  const actions = page === 'contact' ? '' : `<div class="actions">${link(routePath(locale, 'contact'), u.primary, 'button')}${page === 'home' ? link('#engagement', u.secondary, 'button button-quiet') : ''}</div>`;
+  const secondaryAction = page === 'home'
+    ? link(routePath(locale, 'platform'), u.secondary, 'button button-quiet')
+    : page === 'platform'
+      ? link('#approval-gate', u.tryGate, 'button button-quiet')
+      : '';
+  const actions = page === 'contact' ? '' : `<div class="actions">${link(routePath(locale, 'contact'), u.primary, 'button')}${secondaryAction}</div>`;
   const brand = `<a class="brand" href="${routePath(locale, 'home')}" aria-label="${esc(u.home)}">Factor <span>IO</span></a>`;
-  const hero = p.film
-    ? `<section class="hero hero-film" aria-labelledby="page-title"><div class="hero-copy"><p class="eyebrow">${esc(p.eyebrow)}</p><h1 id="page-title">${esc(p.headline)}</h1><div class="hero-side"><p class="lede">${esc(p.lede)}</p>${actions}</div></div>${film(c, p.film)}</section>`
-    : `<section class="hero" aria-labelledby="page-title"><p class="eyebrow">${esc(p.eyebrow)}</p><h1 id="page-title">${esc(p.headline)}</h1><p class="lede">${esc(p.lede)}</p>${actions}</section>`;
+
+  let hero;
+  if (p.visual && platformMedia[p.visual]) {
+    const m = platformMedia[p.visual];
+    hero = `<section class="hero hero-split" aria-labelledby="page-title"><div class="hero-copy"><p class="eyebrow">${esc(p.eyebrow)}</p><h1 id="page-title">${esc(p.headline)}</h1><p class="lede">${esc(p.lede)}</p>${actions}</div><figure class="hero-media"><img src="${platformFile(m.file)}" width="${m.width}" height="${m.height}" alt="${esc(p.visualAlt)}" fetchpriority="high" decoding="async"></figure></section>`;
+  } else {
+    hero = `<section class="hero" aria-labelledby="page-title"><p class="eyebrow">${esc(p.eyebrow)}</p><h1 id="page-title">${esc(p.headline)}</h1><p class="lede">${esc(p.lede)}</p>${actions}</section>`;
+  }
 
   return `<!DOCTYPE html>
 <!-- Generated by scripts/build-site.mjs; edit content and templates, not this file. -->
@@ -320,12 +341,12 @@ ${renderJsonLd(page, locale)}<script type="module" src="${asset('site.js')}"></s
 <div class="header-nav" id="main-nav"><nav aria-label="${esc(u.nav)}">${nav}</nav><a class="button button-small" href="${routePath(locale, 'contact')}"${page === 'contact' ? ' aria-current="page"' : ''}>${esc(c.pages.contact.nav)}</a></div>
 <nav class="language" aria-label="${esc(u.language)}">${language}</nav></div></header>
 <main id="main"><div class="wrap">${hero}
-${p.sections.map(s => section(c, s, page, asset, page === 'home' && s.id === 'services' ? `<p class="section-link">${link(routePath(locale, 'services'), u.learn)}</p>` : s.id === 'lightops' ? `<p class="section-link">${link(`/light-sales.html?lang=${locale}`, u.lightSalesCta, 'button')} ${link(`/light-ops-story/?lang=${locale}&mode=watch`, u.lightOpsStoryCta, 'button button-quiet')} ${link(`/light.html?lang=${locale}`, u.lightPresentationCta, 'button button-quiet')} ${link('/offerings.html', u.offeringsCta, 'button button-quiet')} ${link('/lightops-ai.html', u.lightopsCta, 'button button-quiet')}</p>` : '')).join('\n')}
+${p.sections.map(s => section(c, s, page, asset)).join('\n')}
 ${page !== 'contact' ? `<section class="cta" aria-labelledby="cta-title"><div><h2 id="cta-title">${esc(u.ctaTitle)}</h2><p>${esc(u.ctaBody)}</p></div>${link(routePath(locale, 'contact'), u.ctaLink, 'button')}</section>` : ''}
 </div></main>
 <footer class="site-footer"><div class="wrap footer-grid"><div class="footer-brand">${brand}<p>${esc(u.footer)}</p></div>
-<div><h2>${esc(u.resources)}</h2>${link(`/light-sales.html?lang=${locale}`, u.lightSales)}${link(`/light-ops-story/?lang=${locale}&mode=watch`, u.lightOpsStory)}${link(`/light.html?lang=${locale}`, u.lightPresentation)}${link('/offerings.html', u.offerings)}${link('/lightops-ai.html', u.lightops)}${link('/tco-calculator.html', u.calculator)}${link('/light-tools.html', u.tools)}${link(routePath(locale, 'mobile-apps'), c.pages['mobile-apps'].nav)}</div>
-<div><h2>${esc(u.company)}</h2>${link(`mailto:${config.email}`, config.email)}${link(routePath(locale, 'security'), c.pages.security.nav)}${link('/privacy.html', u.privacy)}${link('/terms.html', u.terms)}${link('#top', u.backTop)}</div>
+<div><h2>${esc(u.resources)}</h2>${link(routePath(locale, 'platform'), c.pages.platform.nav)}${link('/light-ops-brief.html', u.lightBrief)}${link(`/light-ops-story/?lang=${locale}&mode=watch`, u.lightOpsStory)}${link(`/light.html?lang=${locale}`, u.lightPresentation)}${link(`/light-sales.html?lang=${locale}`, u.lightSales)}${link('/tco-calculator.html', u.calculator)}${link('/light-tools.html', u.tools)}</div>
+<div><h2>${esc(u.company)}</h2>${link(routePath(locale, 'about'), c.pages.about.nav)}${link(routePath(locale, 'profile'), c.pages.profile.nav)}${link(routePath(locale, 'security'), c.pages.security.nav)}${link(routePath(locale, 'services'), c.pages.services.nav)}${link(routePath(locale, 'mobile-apps'), c.pages['mobile-apps'].nav)}${link(`mailto:${config.email}`, config.email)}${link('/privacy.html', u.privacy)}${link('/terms.html', u.terms)}${link('#top', u.backTop)}</div>
 <p class="legal">© ${c.updated.slice(0, 4)} ${esc(config.legalName)}</p></div></footer></body></html>
 `;
 }

@@ -65,7 +65,13 @@ export async function loadContent() {
     for (const page of Object.values(c.pages)) {
       const ids = page.sections.map(s => s.id);
       if (new Set(ids).size !== ids.length || ids.some(id => !/^[a-z][a-z0-9-]*$/.test(id))) throw new Error('Invalid section ids');
-      for (const s of page.sections) if (!VALID_KINDS.includes(s.kind)) throw new Error(`Unknown section kind ${s.kind}`);
+      for (const s of page.sections) {
+        if (!VALID_KINDS.includes(s.kind)) throw new Error(`Unknown section kind ${s.kind}`);
+        if (s.kind === 'resources') {
+          for (const item of s.items ?? []) safeHref(item.href.replace(/\{locale\}/g, locale));
+          for (const item of s.secondary?.links ?? []) safeHref(item.href.replace(/\{locale\}/g, locale));
+        }
+      }
     }
     await assertMedia(c);
     content[locale] = c;

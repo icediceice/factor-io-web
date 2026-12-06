@@ -231,24 +231,125 @@ test('published output omits vendor product framing and preserves founder employ
   assert.doesNotMatch(text, /Nutanix inference|optional Nutanix/);
 });
 
-// Light Ops sovereign AI operations leads the company site on both home and /platform/,
-// documenting real NVIDIA GPU training and inference hardware while moving advisory and
-// mobile apps out of primary navigation.
-test('Light Ops sovereign AI operations and NVIDIA GPU inference stack lead home and platform, in both locales', () => {
+const mainVisibleText = html => decode(
+  html
+    .match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1]
+    .replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ')
+);
+
+// Light Ops sovereign AI operations and real NVIDIA GPU training/inference hardware
+// must appear in buyer-visible <main> copy (not solely in JSON-LD, <head>, alt, or data-* attrs).
+test('Light Ops and NVIDIA GPU training/inference hardware appear in visible main copy on root, home, and platform', () => {
+  const required = ['Light Ops', 'NVIDIA H100', 'NVIDIA RTX PRO 6000 Blackwell', 'NVIDIA Ampere', 'NVIDIA Blackwell', 'NVIDIA Grace Blackwell'];
+  const pages = [
+    ['root', output.get('index.html')],
+    ...['en', 'th'].flatMap(locale => ['home', 'platform'].map(page => [`${locale}/${page}`, output.get(outputPath(locale, page))])),
+  ];
+  for (const [label, html] of pages) {
+    const visible = mainVisibleText(html);
+    for (const term of required) {
+      assert.ok(visible.includes(term), `${label}: missing visible main term ${term}`);
+    }
+    // Never claim NVIDIA Inception membership prematurely.
+    assert.doesNotMatch(html, /NVIDIA Inception (member|partner|certified)/i, `${label}: premature Inception claim`);
+  }
+  // Prove metadata alone cannot satisfy the visible-copy check.
+  const strippedMain = output.get('en/index.html').replace(/<main\b[^>]*>[\s\S]*?<\/main>/, '<main><p>Light Ops only</p></main>');
+  assert.ok(strippedMain.includes('NVIDIA H100'), 'JSON-LD still carries NVIDIA H100');
+  assert.ok(!mainVisibleText(strippedMain).includes('NVIDIA H100'), 'mainVisibleText must not match JSON-LD');
+});
+
+// Primary navigation spotlights Platform, Security, About, Profile, and Contact;
+// advisory (/services/) and studio apps (/mobile-apps/) stay in the footer.
+test('primary navigation spotlights Platform while advisory and mobile apps move to the footer', () => {
   for (const locale of ['en', 'th']) {
     for (const page of ['home', 'platform']) {
       const html = output.get(outputPath(locale, page));
-      for (const term of ['Light Ops', 'NVIDIA H100', 'NVIDIA RTX PRO 6000 Blackwell', 'NVIDIA Ampere', 'NVIDIA Blackwell', 'NVIDIA Grace Blackwell']) {
-        assert.ok(html.includes(term), `${locale}/${page}: missing ${term}`);
-      }
-      // Primary navigation spotlights Platform, Security, About, Profile, and Contact;
-      // advisory (/services/) and studio apps (/mobile-apps/) stay in the footer.
       const navHtml = html.match(/<div class="header-nav"[\s\S]*?<\/div>/)[0];
       assert.ok(navHtml.includes(`href="${routePath(locale, 'platform')}"`), `${locale}/${page}: nav missing platform`);
       assert.ok(!navHtml.includes(`href="${routePath(locale, 'services')}"`), `${locale}/${page}: services should not be in top nav`);
       assert.ok(!navHtml.includes(`href="${routePath(locale, 'mobile-apps')}"`), `${locale}/${page}: mobile-apps should not be in top nav`);
-      // Never claim NVIDIA Inception membership prematurely.
-      assert.doesNotMatch(html, /NVIDIA Inception (member|partner|certified)/i, `${locale}/${page}: premature Inception claim`);
+    }
+  }
+});
+
+// assertParity must reject array/object mismatches symmetrically in either locale direction.
+test('assertParity rejects asymmetric array vs object containers in both directions', () => {
+  assert.throws(() => assertParity({}, []), /Translation array mismatch/);
+  assert.throws(() => assertParity([], {}), /Translation array mismatch/);
+  assert.throws(() => assertParity({ a: 'x' }, ['x']), /Translation array mismatch/);
+  assert.throws(() => assertParity(['x'], { a: 'x' }), /Translation array mismatch/);
+  const en = structuredClone(content.en), th = structuredClone(content.th);
+  en.pages.platform.sections.find(s => s.id === 'topology').items = {};
+  assert.throws(() => assertParity(en, th), /Translation array mismatch: content\.pages\.platform\.sections\[\d+\]\.items/);
+  const en2 = structuredClone(content.en), th2 = structuredClone(content.th);
+  th2.pages.platform.sections.find(s => s.id === 'topology').items = {};
+  assert.throws(() => assertParity(en2, th2), /Translation array mismatch: content\.pages\.platform\.sections\[\d+\]\.items/);
+});
+
+// Resource destinations must admit only safe relative, HTTPS, and mailto URLs, and preserve
+// Cloudflare email_off opt-out markers for both mailto links and bare email addresses.
+test('resources section enforces URL scheme policy and email_off opt-out on cards and secondary links', () => {
+  for (const ok of ['/en/platform/#approval-gate', '#approval-gate', 'https://studio.factor-io.com/', 'mailto:tmana@factor-io.com']) {
+    assert.equal(safeHref(ok), ok);
+  }
+  const cloneWithResource = (cardHref, secondaryHref = '/{locale}/platform/', body = 'Contact tmana@factor-io.com for sizing.') => {
+    const c = structuredClone(content.en);
+    c.pages.home.sections = [{
+      id: 'res-test',
+      kind: 'resources',
+      title: 'Resources test',
+      body: 'Body text.',
+      items: [{ kindLabel: 'DOC', title: 'Direct email tmana@factor-io.com', href: cardHref, body }],
+      secondary: { lead: 'Email tmana@factor-io.com directly.', links: [{ label: 'Secondary', href: secondaryHref }] },
+    }];
+    return renderPage(c, 'home');
+  };
+  const rendered = cloneWithResource('mailto:tmana@factor-io.com', 'https://studio.factor-io.com/');
+  assert.ok(rendered.includes('<!--email_off--><a href="mailto:tmana@factor-io.com">Direct email tmana@factor-io.com</a><!--/email_off-->'));
+  assert.ok(rendered.includes('<p><!--email_off-->Contact tmana@factor-io.com for sizing.<!--/email_off--></p>'));
+  assert.ok(rendered.includes('<p class="backseat-note"><!--email_off-->Email tmana@factor-io.com directly.<!--/email_off--></p>'));
+  for (const bad of ['javascript:alert(1)', 'data:text/html,<script>alert(1)</script>', '//evil.example/x', 'http://insecure.example/', 'vbscript:msgbox(1)']) {
+    assert.throws(() => cloneWithResource(bad), /Unsafe href|Invalid href/, `card href ${bad} must be rejected`);
+    assert.throws(() => cloneWithResource('/en/platform/', bad), /Unsafe href|Invalid href/, `secondary href ${bad} must be rejected`);
+  }
+});
+
+// Retired redirect stubs and bookmarked section fragments must resolve to real elements
+// over the served HTTP surface in both locales.
+test('retired governance and how-we-work redirects and bookmarked fragments resolve over HTTP', async t => {
+  const origin = await staticOrigin(t);
+  for (const locale of ['en', 'th']) {
+    const servicesRes = await fetch(`${origin}/${locale}/services/`);
+    assert.equal(servicesRes.status, 200);
+    const servicesHtml = await servicesRes.text();
+    assert.match(servicesHtml, /<section id="governance"\b/, `${locale}/services/ missing #governance bridge`);
+    assert.ok(servicesHtml.includes(`href="/${locale}/platform/#approval-gate"`), `${locale}/services/#governance missing platform approval-gate link`);
+
+    const homeRes = await fetch(`${origin}/${locale}/`);
+    assert.equal(homeRes.status, 200);
+    const homeHtml = await homeRes.text();
+    assert.match(homeHtml, /id="sizing"/, `${locale}/ missing #sizing`);
+    assert.match(homeHtml, /id="process"/, `${locale}/ missing #process compatibility anchor`);
+
+    const stubs = [
+      { stub: `/${locale}/governance/`, expected: `/${locale}/platform/#approval-gate` },
+      { stub: `/${locale}/how-we-work/`, expected: `/${locale}/#process` },
+    ];
+    for (const { stub, expected } of stubs) {
+      const res = await fetch(`${origin}${stub}`);
+      assert.equal(res.status, 200, `${stub}: expected 200`);
+      const html = await res.text();
+      const refresh = html.match(/<meta http-equiv="refresh" content="0;\s*url=([^"]+)">/i)?.[1];
+      const fallback = html.match(/<a class="button" href="([^"]+)">/)?.[1];
+      assert.equal(refresh, expected, `${stub}: refresh url mismatch`);
+      assert.equal(fallback, expected, `${stub}: fallback href mismatch`);
+      const [targetPath, fragment] = expected.split('#');
+      const targetRes = await fetch(`${origin}${targetPath}`);
+      assert.equal(targetRes.status, 200, `${stub} -> ${targetPath}: expected 200`);
+      const targetHtml = await targetRes.text();
+      assert.ok(targetHtml.includes(`id="${fragment}"`), `${stub} -> ${expected}: target missing id="${fragment}"`);
     }
   }
 });

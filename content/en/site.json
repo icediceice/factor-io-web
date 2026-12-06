@@ -1005,7 +1005,7 @@
         {
           "id": "disciplines",
           "kind": "cards",
-          "title": "Three defensive security disciplines.",
+          "title": "Four defensive security disciplines.",
           "body": "All security work is strictly defensive: proving exposure accurately so teams patch what matters and verify the fix holds.",
           "items": [
             {

@@ -383,51 +383,72 @@ test('the served llms.txt contact route describes LINE, not the deleted email dr
   assert.doesNotMatch(bullet, /draft/i);
 });
 
-// The films carry the argument the old deck carried in text, so a missing render or a
-// chapter bar that drifted from site/media.mjs would leave the story half told.
-test('the three films ship in both locales with their poster, media-timed chapters and a transcript', async () => {
+// Bespoke sovereign infrastructure visuals ship on disk and render on home and platform,
+// while the interactive NVIDIA architecture switcher toggles panels cleanly.
+test('platform visuals ship on disk and NVIDIA architecture tabs switch visible profiles', async () => {
+  for (const [key, spec] of Object.entries(platformMedia)) {
+    const info = await stat(resolve(ROOT, platformFile(spec.file).slice(1)));
+    assert.ok(info.size > 50000, `${key}: ${spec.file} missing or unexpectedly small`);
+  }
   for (const locale of ['en', 'th']) {
-    const home = output.get(outputPath(locale, 'home'));
-    for (const id of Object.keys(films)) {
-      assert.ok((await stat(resolve(ROOT, filmFile(id, locale).slice(1)))).size > 100000, `${id}-${locale}.mp4 is missing or empty`);
-      assert.ok((await stat(resolve(ROOT, filmPoster(id, locale).slice(1)))).isFile(), `${id}-${locale}.jpg is missing`);
-      assert.ok(home.includes(`data-film="${id}"`), `${locale}: home does not carry the ${id} film`);
-      for (const start of films[id].chapters) assert.ok(home.includes(`data-start="${start}"`), `${locale}: ${id} has no chapter at ${start}s`);
-      assert.ok(home.includes(`id="film-${id}-transcript"`), `${locale}: ${id} has no transcript`);
+    for (const page of ['home', 'platform']) {
+      const html = output.get(outputPath(locale, page));
+      assert.ok(html.includes(platformFile(platformMedia.hero.file)), `${locale}/${page}: missing hero visual`);
+      assert.ok(html.includes(platformFile(platformMedia.nvidiaStack.file)), `${locale}/${page}: missing stack visual`);
+      assert.ok(html.includes('data-arch-tabs'), `${locale}/${page}: missing NVIDIA architecture switcher`);
     }
   }
+  const makeTab = () => {
+    const el = new EventTarget();
+    el.attrs = new Map();
+    el.setAttribute = (k, v) => el.attrs.set(k, String(v));
+    el.getAttribute = k => el.attrs.get(k) ?? null;
+    el.focus = () => { el.focused = true; };
+    return el;
+  };
+  const tabs = [makeTab(), makeTab(), makeTab()];
+  const panels = [{ hidden: false }, { hidden: true }, { hidden: true }];
+  const root = { querySelectorAll: sel => sel === '[data-arch-tab]' ? tabs : panels };
+  bindArchTabs(root);
+  assert.equal(tabs[0].getAttribute('aria-selected'), 'true');
+  assert.equal(panels[0].hidden, false);
+  assert.equal(panels[1].hidden, true);
+  tabs[1].dispatchEvent(new Event('click'));
+  assert.equal(tabs[0].getAttribute('aria-selected'), 'false');
+  assert.equal(tabs[1].getAttribute('aria-selected'), 'true');
+  assert.equal(panels[0].hidden, true);
+  assert.equal(panels[1].hidden, false);
+  const keyRight = new Event('keydown');
+  keyRight.key = 'ArrowRight';
+  keyRight.preventDefault = () => {};
+  tabs[1].dispatchEvent(keyRight);
+  assert.equal(tabs[2].getAttribute('aria-selected'), 'true');
+  assert.equal(panels[2].hidden, false);
+  assert.equal(tabs[2].focused, true);
 });
 
-// Apps and tools are output of the studio, not its pitch: the home strip is the last
-// section, leads with the web tools, plays no video, and every tile has a full entry.
-test('studio work stays secondary on home and every tile resolves to a full entry with real media', async () => {
+// Apps and tools take a back seat behind Light Ops: home links quietly to /mobile-apps/
+// without embedding consumer app promos, while /mobile-apps/ keeps every full entry and real media.
+test('studio work stays in the back seat behind Light Ops and every entry resolves with real media', async () => {
   for (const locale of ['en', 'th']) {
-    const strip = content[locale].pages.home.sections.at(-1);
-    assert.equal(strip.kind, 'work'); assert.equal(strip.variant, 'strip');
-    const frames = strip.items.map(item => work[item.id].frame);
-    assert.equal(frames[0], 'browser', `${locale}: the web tools no longer lead the strip`);
-    assert.ok(frames.includes('phone') && frames.includes('icon'), `${locale}: the strip lost its Android output`);
     const home = output.get(outputPath(locale, 'home')), full = output.get(outputPath(locale, 'mobile-apps'));
     assert.ok(!home.includes('frame-promo') && !home.includes('cat-countdown-promo'), `${locale}: the app promo belongs on the studio-work page`);
-    for (const item of strip.items) {
-      assert.ok(home.includes(`href="${routePath(locale, 'mobile-apps')}#${item.id}"`), `${locale}: ${item.id} tile does not link to its entry`);
-      assert.ok(full.includes(`id="${item.id}"`), `${locale}: studio work has no ${item.id} entry`);
-      for (const shot of work[item.id].shots) assert.ok((await stat(resolve(ROOT, 'assets/work', shot.file))).isFile(), shot.file);
+    assert.ok(home.includes(`href="${routePath(locale, 'mobile-apps')}"`), `${locale}: home does not link to studio apps`);
+    for (const id of Object.keys(work)) {
+      assert.ok(full.includes(`id="${id}"`), `${locale}: studio work has no ${id} entry`);
+      for (const shot of work[id].shots) assert.ok((await stat(resolve(ROOT, 'assets/work', shot.file))).isFile(), shot.file);
     }
   }
   // Blink is shown by its icon only, by decision: no interface capture ships.
   assert.equal(work.blink.frame, 'icon'); assert.equal(work.blink.shots.length, 1);
 });
 
-// Cat Countdown has its own selling page; the studio sends readers there with a filled
-// button, to /app, which never bounces a phone to the store.
-test('home and studio work send readers to the Cat Countdown page with a filled button', async () => {
+// Cat Countdown keeps its selling-page CTA on /mobile-apps/ (back seat), sending readers to /app.
+test('studio work sends readers to the Cat Countdown page with a filled button', async () => {
   for (const locale of ['en', 'th']) {
-    for (const page of ['home', 'mobile-apps']) {
-      const html = output.get(outputPath(locale, page));
-      assert.match(html, /<a class="button" href="https:\/\/catcountdown\.factor-io\.com\/app">[^<]+<\/a>/, `${locale} ${page}`);
-    }
-    assert.doesNotMatch(output.get(outputPath(locale, 'mobile-apps')), /Not yet released|ยังไม่เปิดตัว/, locale);
+    const html = output.get(outputPath(locale, 'mobile-apps'));
+    assert.match(html, /<a class="button" href="https:\/\/catcountdown\.factor-io\.com\/app">[^<]+<\/a>/, `${locale} mobile-apps`);
+    assert.doesNotMatch(html, /Not yet released|ยังไม่เปิดตัว/, locale);
   }
 });
 

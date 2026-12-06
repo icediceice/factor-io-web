@@ -1672,7 +1672,7 @@ test('bindSalesDeck and emitted light-sales.html inline script: slide navigation
 });
 
 test('Light Ops Stories bundle exports cleanly, wires fragment-free bilingual links, and serves range-enabled media', async t => {
-  assert.equal(output.size, 18);
+  assert.equal(output.size, 20);
   assert.equal(output.has('light-ops-story/index.html'), false);
 
   const bundle = new Map(await publishedStoryBundle());

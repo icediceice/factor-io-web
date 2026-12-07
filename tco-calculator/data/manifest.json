@@ -1,14 +1,14 @@
 {
   "schema": "factor-io.tco-manifest/1.0.0",
-  "refresh_id": "refresh-1796452177545",
-  "generated_at": "2026-12-05T06:29:37.545Z",
-  "snapshot_digest": "945e1d634477fbc3",
+  "refresh_id": "refresh-1796623602354",
+  "generated_at": "2026-12-07T06:06:42.354Z",
+  "snapshot_digest": "8e12ee5c486006f5",
   "resources": {
     "catalog": {
       "kind": "external",
-      "path": "catalog-945e1d634477fbc3.json",
-      "digest": "945e1d634477fbc3",
-      "bytes": 5105788
+      "path": "catalog-8e12ee5c486006f5.json",
+      "digest": "8e12ee5c486006f5",
+      "bytes": 5110913
     },
     "fx": {
       "kind": "external",
@@ -21,19 +21,19 @@
     "openrouter": {
       "source_id": "openrouter",
       "status": "fresh",
-      "observed_at": "2026-12-05T06:29:37.545Z",
-      "last_success_at": "2026-12-05T06:29:37.545Z",
-      "expires_at": "2026-12-08T06:29:37.545Z",
-      "root_digest": "91813f15ba9620b3",
-      "record_count": 446,
+      "observed_at": "2026-12-07T06:06:42.354Z",
+      "last_success_at": "2026-12-07T06:06:42.354Z",
+      "expires_at": "2026-12-10T06:06:42.354Z",
+      "root_digest": "9c49d2e9da7b1d76",
+      "record_count": 438,
       "missing_streak": 0
     },
     "litellm": {
       "source_id": "litellm",
       "status": "fresh",
-      "observed_at": "2026-12-05T06:29:37.545Z",
-      "last_success_at": "2026-12-05T06:29:37.545Z",
-      "expires_at": "2026-12-08T06:29:37.545Z",
+      "observed_at": "2026-12-07T06:06:42.354Z",
+      "last_success_at": "2026-12-07T06:06:42.354Z",
+      "expires_at": "2026-12-10T06:06:42.354Z",
       "root_digest": "72c0bcfd566f59aa",
       "record_count": 4607,
       "missing_streak": 0
@@ -42,7 +42,7 @@
       "source_id": "fx",
       "status": "fresh",
       "observed_at": "2026-12-04T00:00:00.000Z",
-      "last_success_at": "2026-12-05T06:30:07.304Z",
+      "last_success_at": "2026-12-07T06:07:12.857Z",
       "expires_at": "2026-12-11T23:59:59.999Z",
       "root_digest": "df08d8074601a6d1",
       "record_count": 1,
@@ -57153,7 +57153,7 @@
       "id": "openrouter:baidu/ernie-5.5-flash-preview:free",
       "name": "Baidu: ERNIE-5.5-Flash-Preview (free)",
       "tariff": "token",
-      "state": "active",
+      "state": "suspect_missing",
       "meters": [
         "input",
         "output"
@@ -58046,8 +58046,7 @@
       "state": "active",
       "meters": [
         "input",
-        "output",
-        "cache_read"
+        "output"
       ]
     },
     {
@@ -58509,7 +58508,7 @@
       "id": "openrouter:mistralai/devstral-2512",
       "name": "Mistral: Devstral 2 2512",
       "tariff": "token",
-      "state": "active",
+      "state": "suspect_missing",
       "meters": [
         "input",
         "output",
@@ -58553,7 +58552,7 @@
       "id": "openrouter:mistralai/mistral-large",
       "name": "Mistral Large",
       "tariff": "token",
-      "state": "active",
+      "state": "suspect_missing",
       "meters": [
         "input",
         "output",
@@ -58564,7 +58563,7 @@
       "id": "openrouter:mistralai/mistral-large-2407",
       "name": "Mistral Large 2407",
       "tariff": "token",
-      "state": "active",
+      "state": "suspect_missing",
       "meters": [
         "input",
         "output",
@@ -58616,7 +58615,7 @@
       "id": "openrouter:mistralai/mistral-saba",
       "name": "Mistral: Saba",
       "tariff": "token",
-      "state": "active",
+      "state": "suspect_missing",
       "meters": [
         "input",
         "output",
@@ -58668,7 +58667,7 @@
       "id": "openrouter:mistralai/mixtral-8x22b-instruct",
       "name": "Mistral: Mixtral 8x22B Instruct",
       "tariff": "token",
-      "state": "active",
+      "state": "suspect_missing",
       "meters": [
         "input",
         "output",
@@ -58944,7 +58943,7 @@
       "id": "openrouter:openai/gpt-3.5-turbo-0613",
       "name": "OpenAI: GPT-3.5 Turbo (older v0613)",
       "tariff": "token",
-      "state": "active",
+      "state": "suspect_missing",
       "meters": [
         "input",
         "output"
@@ -58954,7 +58953,7 @@
       "id": "openrouter:openai/gpt-3.5-turbo-16k",
       "name": "OpenAI: GPT-3.5 Turbo 16k",
       "tariff": "token",
-      "state": "active",
+      "state": "suspect_missing",
       "meters": [
         "input",
         "output"
@@ -58964,7 +58963,7 @@
       "id": "openrouter:openai/gpt-4",
       "name": "OpenAI: GPT-4",
       "tariff": "token",
-      "state": "active",
+      "state": "suspect_missing",
       "meters": [
         "input",
         "output"
@@ -64766,6 +64765,11 @@
       },
       {
         "offer": "litellm:fal_ai/fal-ai/trellis-2",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:fal_ai/fal-ai/rife/exr",
         "rule": "skipped_out_of_scope_mode",
         "mode": "image_generation"
       },
@@ -75491,6 +75495,21 @@
       },
       {
         "offer": "litellm:fal_ai/blackforestlabs/flux-3.1/fast/edit-image",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:fal_ai/baidu/unlimited-svg",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:fal_ai/kandinsky/image-sr/v2",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:fal_ai/kandinsky/video-sr/v2",
         "rule": "skipped_out_of_scope_mode",
         "mode": "image_generation"
       }

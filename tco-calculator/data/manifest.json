@@ -1,19 +1,19 @@
 {
   "schema": "factor-io.tco-manifest/1.0.0",
-  "refresh_id": "refresh-1796623602354",
-  "generated_at": "2026-12-07T06:06:42.354Z",
-  "snapshot_digest": "8e12ee5c486006f5",
+  "refresh_id": "refresh-1796711162437",
+  "generated_at": "2026-12-08T06:26:02.437Z",
+  "snapshot_digest": "54fcf743379a2d71",
   "resources": {
     "catalog": {
       "kind": "external",
-      "path": "catalog-8e12ee5c486006f5.json",
-      "digest": "8e12ee5c486006f5",
-      "bytes": 5110913
+      "path": "catalog-54fcf743379a2d71.json",
+      "digest": "54fcf743379a2d71",
+      "bytes": 5117188
     },
     "fx": {
       "kind": "external",
       "path": "fx.json",
-      "digest": "df08d8074601a6d1",
+      "digest": "4f11bacc6720b9e5",
       "bytes": 377
     }
   },
@@ -21,30 +21,30 @@
     "openrouter": {
       "source_id": "openrouter",
       "status": "fresh",
-      "observed_at": "2026-12-07T06:06:42.354Z",
-      "last_success_at": "2026-12-07T06:06:42.354Z",
-      "expires_at": "2026-12-10T06:06:42.354Z",
-      "root_digest": "9c49d2e9da7b1d76",
-      "record_count": 438,
+      "observed_at": "2026-12-08T06:26:02.437Z",
+      "last_success_at": "2026-12-08T06:26:02.437Z",
+      "expires_at": "2026-12-11T06:26:02.437Z",
+      "root_digest": "fb6234c02e0f49af",
+      "record_count": 445,
       "missing_streak": 0
     },
     "litellm": {
       "source_id": "litellm",
       "status": "fresh",
-      "observed_at": "2026-12-07T06:06:42.354Z",
-      "last_success_at": "2026-12-07T06:06:42.354Z",
-      "expires_at": "2026-12-10T06:06:42.354Z",
-      "root_digest": "72c0bcfd566f59aa",
-      "record_count": 4607,
+      "observed_at": "2026-12-08T06:26:02.437Z",
+      "last_success_at": "2026-12-08T06:26:02.437Z",
+      "expires_at": "2026-12-11T06:26:02.437Z",
+      "root_digest": "273f4d1f038575af",
+      "record_count": 4608,
       "missing_streak": 0
     },
     "fx": {
       "source_id": "fx",
       "status": "fresh",
-      "observed_at": "2026-12-04T00:00:00.000Z",
-      "last_success_at": "2026-12-07T06:07:12.857Z",
-      "expires_at": "2026-12-11T23:59:59.999Z",
-      "root_digest": "df08d8074601a6d1",
+      "observed_at": "2026-12-07T00:00:00.000Z",
+      "last_success_at": "2026-12-08T06:26:33.902Z",
+      "expires_at": "2026-12-14T23:59:59.999Z",
+      "root_digest": "4f11bacc6720b9e5",
       "record_count": 1,
       "origin": "snapshot",
       "integrity": "digest-pinned"
@@ -24297,6 +24297,18 @@
         "output|tier=priority",
         "cache_read|tier=priority",
         "cache_write|tier=priority"
+      ]
+    },
+    {
+      "id": "litellm:databricks/system.ai.amazon-ergo-1-0",
+      "name": "databricks/system.ai.amazon-ergo-1-0",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "cache_read",
+        "input",
+        "output"
       ]
     },
     {
@@ -56645,7 +56657,7 @@
       "id": "openrouter:amazon/nova-premier-v1",
       "name": "Amazon: Nova Premier 1.0",
       "tariff": "token",
-      "state": "active",
+      "state": "suspect_missing",
       "meters": [
         "input",
         "output",
@@ -56660,17 +56672,6 @@
       "meters": [
         "input",
         "output"
-      ]
-    },
-    {
-      "id": "openrouter:anthracite-org/magnum-v4-72b",
-      "name": "Magnum v4 72B",
-      "tariff": "token",
-      "state": "suspect_missing",
-      "meters": [
-        "input",
-        "output",
-        "cache_read"
       ]
     },
     {
@@ -57623,6 +57624,20 @@
       ]
     },
     {
+      "id": "openrouter:google/gemini-3.1-flash-lite-image:batch",
+      "name": "Google: Nano Banana 2 Lite (Gemini 3.1 Flash Lite Image) (batch)",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "input",
+        "output",
+        "image_out",
+        "web_search",
+        "cache_read",
+        "cache_write"
+      ]
+    },
+    {
       "id": "openrouter:google/gemini-3.1-flash-lite-preview",
       "name": "Google: Gemini 3.1 Flash Lite Preview",
       "tariff": "token",
@@ -57998,6 +58013,20 @@
       ]
     },
     {
+      "id": "openrouter:google/gemini-nano-banana-2.1:batch",
+      "name": "Google: Nano Banana 2.1 (batch)",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "input",
+        "output",
+        "image_out",
+        "web_search",
+        "cache_read",
+        "cache_write"
+      ]
+    },
+    {
       "id": "openrouter:google/gemini-omni-1.1-flash",
       "name": "Google: Gemini Omni 1.1 Flash",
       "tariff": "token",
@@ -58056,7 +58085,8 @@
       "state": "active",
       "meters": [
         "input",
-        "output"
+        "output",
+        "cache_read"
       ]
     },
     {
@@ -58078,6 +58108,17 @@
       "meters": [
         "input",
         "output"
+      ]
+    },
+    {
+      "id": "openrouter:google/gemma-4-26b-a4b-it:tee",
+      "name": "Google: Gemma 4 26B A4B  (TEE)",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "input",
+        "output",
+        "cache_read"
       ]
     },
     {
@@ -58262,17 +58303,6 @@
       ]
     },
     {
-      "id": "openrouter:mancer/weaver",
-      "name": "Mancer: Weaver (alpha)",
-      "tariff": "token",
-      "state": "suspect_missing",
-      "meters": [
-        "input",
-        "output",
-        "cache_read"
-      ]
-    },
-    {
       "id": "openrouter:meta-llama/llama-3.1-8b-instruct",
       "name": "Meta: Llama 3.1 8B Instruct",
       "tariff": "token",
@@ -58343,7 +58373,9 @@
       "meters": [
         "input",
         "output",
-        "cache_read"
+        "web_search",
+        "cache_read",
+        "cache_write"
       ]
     },
     {
@@ -58435,7 +58467,6 @@
       "meters": [
         "input",
         "output",
-        "web_search",
         "cache_read"
       ]
     },
@@ -60750,6 +60781,17 @@
       ]
     },
     {
+      "id": "openrouter:qwen/qwen4-35b-a3b:tee",
+      "name": "Qwen: Qwen4 35B A3B (TEE)",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "input",
+        "output",
+        "cache_read"
+      ]
+    },
+    {
       "id": "openrouter:qwen/qwen4-max",
       "name": "Qwen: Qwen4 Max",
       "tariff": "token",
@@ -60923,16 +60965,6 @@
       ]
     },
     {
-      "id": "openrouter:stealth/tinsel-alpha",
-      "name": "Tinsel Alpha",
-      "tariff": "token",
-      "state": "active",
-      "meters": [
-        "input",
-        "output"
-      ]
-    },
-    {
       "id": "openrouter:stepfun/step-3.7-flash",
       "name": "StepFun: Step 3.7 Flash",
       "tariff": "token",
@@ -61083,6 +61115,17 @@
       ]
     },
     {
+      "id": "openrouter:thinkingmachines/inkling-2-mini:tee",
+      "name": "Thinking Machines: Inkling 2 Mini (TEE)",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "input",
+        "output",
+        "cache_read"
+      ]
+    },
+    {
       "id": "openrouter:thinkingmachines/inkling-2-small",
       "name": "Thinking Machines: Inkling 2 Small",
       "tariff": "token",
@@ -61123,17 +61166,6 @@
       "meters": [
         "input",
         "output"
-      ]
-    },
-    {
-      "id": "openrouter:undi95/remm-slerp-l2-13b",
-      "name": "ReMM SLERP 13B",
-      "tariff": "token",
-      "state": "suspect_missing",
-      "meters": [
-        "input",
-        "output",
-        "cache_read"
       ]
     },
     {
@@ -61441,8 +61473,30 @@
       ]
     },
     {
+      "id": "openrouter:z-ai/glm-5.1:tee",
+      "name": "Z.ai: GLM 5.1 (TEE)",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "input",
+        "output",
+        "cache_read"
+      ]
+    },
+    {
       "id": "openrouter:z-ai/glm-5.2",
       "name": "Z.ai: GLM 5.2",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "input",
+        "output",
+        "cache_read"
+      ]
+    },
+    {
+      "id": "openrouter:z-ai/glm-5.2:tee",
+      "name": "Z.ai: GLM 5.2 (TEE)",
       "tariff": "token",
       "state": "active",
       "meters": [
@@ -75512,6 +75566,16 @@
         "offer": "litellm:fal_ai/kandinsky/video-sr/v2",
         "rule": "skipped_out_of_scope_mode",
         "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:fal_ai/alibaba/happy-wan/text-to-video",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "video_generation"
+      },
+      {
+        "offer": "litellm:fal_ai/alibaba/happy-wan/image-to-video",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "video_generation"
       }
     ],
     "source_errors": {

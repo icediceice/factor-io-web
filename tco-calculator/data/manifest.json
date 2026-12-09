@@ -1,19 +1,19 @@
 {
   "schema": "factor-io.tco-manifest/1.0.0",
-  "refresh_id": "refresh-1796711162437",
-  "generated_at": "2026-12-08T06:26:02.437Z",
-  "snapshot_digest": "54fcf743379a2d71",
+  "refresh_id": "refresh-1796797706143",
+  "generated_at": "2026-12-09T06:28:26.143Z",
+  "snapshot_digest": "83af87c6622d8c2f",
   "resources": {
     "catalog": {
       "kind": "external",
-      "path": "catalog-54fcf743379a2d71.json",
-      "digest": "54fcf743379a2d71",
-      "bytes": 5117188
+      "path": "catalog-83af87c6622d8c2f.json",
+      "digest": "83af87c6622d8c2f",
+      "bytes": 5224083
     },
     "fx": {
       "kind": "external",
       "path": "fx.json",
-      "digest": "4f11bacc6720b9e5",
+      "digest": "f8b58c163879a27c",
       "bytes": 377
     }
   },
@@ -21,30 +21,30 @@
     "openrouter": {
       "source_id": "openrouter",
       "status": "fresh",
-      "observed_at": "2026-12-08T06:26:02.437Z",
-      "last_success_at": "2026-12-08T06:26:02.437Z",
-      "expires_at": "2026-12-11T06:26:02.437Z",
-      "root_digest": "fb6234c02e0f49af",
-      "record_count": 445,
+      "observed_at": "2026-12-09T06:28:26.143Z",
+      "last_success_at": "2026-12-09T06:28:26.143Z",
+      "expires_at": "2026-12-12T06:28:26.143Z",
+      "root_digest": "8f432662d3913823",
+      "record_count": 450,
       "missing_streak": 0
     },
     "litellm": {
       "source_id": "litellm",
       "status": "fresh",
-      "observed_at": "2026-12-08T06:26:02.437Z",
-      "last_success_at": "2026-12-08T06:26:02.437Z",
-      "expires_at": "2026-12-11T06:26:02.437Z",
-      "root_digest": "273f4d1f038575af",
-      "record_count": 4608,
+      "observed_at": "2026-12-09T06:28:26.143Z",
+      "last_success_at": "2026-12-09T06:28:26.143Z",
+      "expires_at": "2026-12-12T06:28:26.143Z",
+      "root_digest": "72265cf201bd608d",
+      "record_count": 4713,
       "missing_streak": 0
     },
     "fx": {
       "source_id": "fx",
       "status": "fresh",
-      "observed_at": "2026-12-07T00:00:00.000Z",
-      "last_success_at": "2026-12-08T06:26:33.902Z",
-      "expires_at": "2026-12-14T23:59:59.999Z",
-      "root_digest": "4f11bacc6720b9e5",
+      "observed_at": "2026-12-08T00:00:00.000Z",
+      "last_success_at": "2026-12-09T06:28:59.343Z",
+      "expires_at": "2026-12-15T23:59:59.999Z",
+      "root_digest": "f8b58c163879a27c",
       "record_count": 1,
       "origin": "snapshot",
       "integrity": "digest-pinned"
@@ -22603,6 +22603,39 @@
       ]
     },
     {
+      "id": "litellm:dashscope/deepseek-v4-pro-0813",
+      "name": "dashscope/deepseek-v4-pro-0813",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:dashscope/deepseek-v4.1-flash",
+      "name": "dashscope/deepseek-v4.1-flash",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:dashscope/deepseek-v4.1-flash-1017",
+      "name": "dashscope/deepseek-v4.1-flash-1017",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
       "id": "litellm:dashscope/glm-5.1",
       "name": "dashscope/glm-5.1",
       "tariff": "token",
@@ -22625,11 +22658,59 @@
       ]
     },
     {
+      "id": "litellm:dashscope/glm-5.2-fast-preview",
+      "name": "dashscope/glm-5.2-fast-preview",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:dashscope/glm-5.3",
+      "name": "dashscope/glm-5.3",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
       "id": "litellm:dashscope/kimi-k2.7-code",
       "name": "dashscope/kimi-k2.7-code",
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:dashscope/kimi-k3",
+      "name": "dashscope/kimi-k3",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "cache_write|age=1hr",
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:dashscope/kimi-k3.1-pro",
+      "name": "dashscope/kimi-k3.1-pro",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "cache_write|age=1hr",
         "cache_read",
         "input",
         "output"
@@ -22651,10 +22732,10 @@
       "tariff": "token",
       "state": "active",
       "meters": [
-        "input|tier=range0",
-        "output|tier=range0",
-        "input|>256000|tier=range1",
-        "output|>256000|tier=range1"
+        "cache_write|tier=range0",
+        "cache_read|tier=range0",
+        "cache_write|>256000|tier=range1",
+        "cache_read|>256000|tier=range1"
       ]
     },
     {
@@ -22675,6 +22756,7 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_read",
         "input",
         "output"
       ]
@@ -22685,8 +22767,10 @@
       "tariff": "token",
       "state": "active",
       "meters": [
-        "input",
-        "output"
+        "cache_write|tier=range0",
+        "cache_read|tier=range0",
+        "cache_write|>256000|tier=range1",
+        "cache_read|>256000|tier=range1"
       ]
     },
     {
@@ -22732,6 +22816,16 @@
     {
       "id": "litellm:dashscope/qwen-plus-2025-09-11",
       "name": "dashscope/qwen-plus-2025-09-11",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "input|tier=range0",
+        "input|>256000|tier=range1"
+      ]
+    },
+    {
+      "id": "litellm:dashscope/qwen-plus-2025-12-01",
+      "name": "dashscope/qwen-plus-2025-12-01",
       "tariff": "token",
       "state": "active",
       "meters": [
@@ -22795,18 +22889,14 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write|tier=range0",
         "cache_read|tier=range0",
-        "input|tier=range0",
-        "output|tier=range0",
+        "cache_write|>32000|tier=range1",
         "cache_read|>32000|tier=range1",
-        "input|>32000|tier=range1",
-        "output|>32000|tier=range1",
+        "cache_write|>128000|tier=range2",
         "cache_read|>128000|tier=range2",
-        "input|>128000|tier=range2",
-        "output|>128000|tier=range2",
-        "cache_read|>256000|tier=range3",
-        "input|>256000|tier=range3",
-        "output|>256000|tier=range3"
+        "cache_write|>256000|tier=range3",
+        "cache_read|>256000|tier=range3"
       ]
     },
     {
@@ -22969,12 +23059,33 @@
       "tariff": "token",
       "state": "active",
       "meters": [
-        "input|tier=range0",
-        "output|tier=range0",
-        "input|>32000|tier=range1",
-        "output|>32000|tier=range1",
-        "input|>128000|tier=range2",
-        "output|>128000|tier=range2"
+        "cache_write|tier=range0",
+        "cache_read|tier=range0",
+        "cache_write|>32000|tier=range1",
+        "cache_read|>32000|tier=range1",
+        "cache_write|>128000|tier=range2",
+        "cache_read|>128000|tier=range2"
+      ]
+    },
+    {
+      "id": "litellm:dashscope/qwen3.5-flash",
+      "name": "dashscope/qwen3.5-flash",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:dashscope/qwen3.5-flash-2026-02-23",
+      "name": "dashscope/qwen3.5-flash-2026-02-23",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "input",
+        "output"
       ]
     },
     {
@@ -22983,10 +23094,102 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write|tier=range0",
+        "cache_write|>256000|tier=range1"
+      ]
+    },
+    {
+      "id": "litellm:dashscope/qwen3.5-plus-2026-02-15",
+      "name": "dashscope/qwen3.5-plus-2026-02-15",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
         "input|tier=range0",
         "output|tier=range0",
         "input|>256000|tier=range1",
         "output|>256000|tier=range1"
+      ]
+    },
+    {
+      "id": "litellm:dashscope/qwen3.5-plus-2026-04-20",
+      "name": "dashscope/qwen3.5-plus-2026-04-20",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write|tier=range0",
+        "cache_write|>256000|tier=range1"
+      ]
+    },
+    {
+      "id": "litellm:dashscope/qwen3.6-flash",
+      "name": "dashscope/qwen3.6-flash",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write|tier=range0",
+        "cache_write|>256000|tier=range1"
+      ]
+    },
+    {
+      "id": "litellm:dashscope/qwen3.6-flash-2026-04-16",
+      "name": "dashscope/qwen3.6-flash-2026-04-16",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "input|tier=range0",
+        "output|tier=range0",
+        "input|>256000|tier=range1",
+        "output|>256000|tier=range1"
+      ]
+    },
+    {
+      "id": "litellm:dashscope/qwen3.6-plus",
+      "name": "dashscope/qwen3.6-plus",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write|tier=range0",
+        "cache_write|>256000|tier=range1"
+      ]
+    },
+    {
+      "id": "litellm:dashscope/qwen3.6-plus-2026-04-02",
+      "name": "dashscope/qwen3.6-plus-2026-04-02",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "input|tier=range0",
+        "output|tier=range0",
+        "input|>256000|tier=range1",
+        "output|>256000|tier=range1"
+      ]
+    },
+    {
+      "id": "litellm:dashscope/qwen3.7-flash",
+      "name": "dashscope/qwen3.7-flash",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write|tier=range0",
+        "cache_read|tier=range0",
+        "cache_write|>32000|tier=range1",
+        "cache_read|>32000|tier=range1",
+        "cache_write|>256000|tier=range2",
+        "cache_read|>256000|tier=range2"
+      ]
+    },
+    {
+      "id": "litellm:dashscope/qwen3.7-flash-2026-07-15",
+      "name": "dashscope/qwen3.7-flash-2026-07-15",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write|tier=range0",
+        "cache_read|tier=range0",
+        "cache_write|>32000|tier=range1",
+        "cache_read|>32000|tier=range1",
+        "cache_write|>256000|tier=range2",
+        "cache_read|>256000|tier=range2"
       ]
     },
     {
@@ -23002,17 +23205,51 @@
       ]
     },
     {
+      "id": "litellm:dashscope/qwen3.7-max-2026-05-20",
+      "name": "dashscope/qwen3.7-max-2026-05-20",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:dashscope/qwen3.7-max-2026-06-08",
+      "name": "dashscope/qwen3.7-max-2026-06-08",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
       "id": "litellm:dashscope/qwen3.7-plus",
       "name": "dashscope/qwen3.7-plus",
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write|tier=range0",
         "cache_read|tier=range0",
-        "input|tier=range0",
-        "output|tier=range0",
-        "cache_read|>256000|tier=range1",
-        "input|>256000|tier=range1",
-        "output|>256000|tier=range1"
+        "cache_write|>256000|tier=range1",
+        "cache_read|>256000|tier=range1"
+      ]
+    },
+    {
+      "id": "litellm:dashscope/qwen3.7-plus-2026-05-26",
+      "name": "dashscope/qwen3.7-plus-2026-05-26",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write|tier=range0",
+        "cache_read|tier=range0",
+        "cache_write|>256000|tier=range1",
+        "cache_read|>256000|tier=range1"
       ]
     },
     {
@@ -33867,6 +34104,30 @@
       ]
     },
     {
+      "id": "litellm:global.zai.glm-5.4",
+      "name": "global.zai.glm-5.4",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "cache_write|tier=batches",
+        "cache_write|tier=flex",
+        "cache_write|tier=priority",
+        "cache_read",
+        "cache_read|tier=batches",
+        "cache_read|tier=flex",
+        "cache_read|tier=priority",
+        "input",
+        "input|tier=batches",
+        "input|tier=flex",
+        "input|tier=priority",
+        "output",
+        "output|tier=batches",
+        "output|tier=flex",
+        "output|tier=priority"
+      ]
+    },
+    {
       "id": "litellm:gmi/MiniMaxAI/MiniMax-M2",
       "name": "gmi/MiniMaxAI/MiniMax-M2",
       "tariff": "token",
@@ -36975,6 +37236,72 @@
       ]
     },
     {
+      "id": "litellm:hyperbolic/deepseek-v4-flash-0731",
+      "name": "hyperbolic/deepseek-v4-flash-0731",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:hyperbolic/deepseek-v4.1-flash",
+      "name": "hyperbolic/deepseek-v4.1-flash",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:hyperbolic/glm-5.3",
+      "name": "hyperbolic/glm-5.3",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:hyperbolic/glm-5.3-flash",
+      "name": "hyperbolic/glm-5.3-flash",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:hyperbolic/hy4-preview",
+      "name": "hyperbolic/hy4-preview",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:hyperbolic/kimi-k3",
+      "name": "hyperbolic/kimi-k3",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
       "id": "litellm:hyperbolic/meta-llama/Llama-3.2-3B-Instruct",
       "name": "hyperbolic/meta-llama/Llama-3.2-3B-Instruct",
       "tariff": "token",
@@ -37035,11 +37362,55 @@
       ]
     },
     {
+      "id": "litellm:hyperbolic/mimo-v2.6-flash",
+      "name": "hyperbolic/mimo-v2.6-flash",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:hyperbolic/minimax-m3",
+      "name": "hyperbolic/minimax-m3",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
       "id": "litellm:hyperbolic/moonshotai/Kimi-K2-Instruct",
       "name": "hyperbolic/moonshotai/Kimi-K2-Instruct",
       "tariff": "token",
       "state": "active",
       "meters": [
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:hyperbolic/nemotron-3-ultra-550b-a55b",
+      "name": "hyperbolic/nemotron-3-ultra-550b-a55b",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:hyperbolic/step-5-preview",
+      "name": "hyperbolic/step-5-preview",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
         "input",
         "output"
       ]
@@ -39573,6 +39944,17 @@
         "input|>200000",
         "output",
         "output|>200000"
+      ]
+    },
+    {
+      "id": "litellm:meta/muse-ember-1.1",
+      "name": "meta/muse-ember-1.1",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
       ]
     },
     {
@@ -44852,6 +45234,18 @@
       ]
     },
     {
+      "id": "litellm:perplexity_orchestrator/amazon/ergo-1.0",
+      "name": "perplexity_orchestrator/amazon/ergo-1.0",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
       "id": "litellm:perplexity_orchestrator/anthropic/claude-fable-5",
       "name": "perplexity_orchestrator/anthropic/claude-fable-5",
       "tariff": "token",
@@ -45098,6 +45492,17 @@
     {
       "id": "litellm:perplexity_orchestrator/google/gemini-3.8-flash",
       "name": "perplexity_orchestrator/google/gemini-3.8-flash",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:perplexity_orchestrator/google/gemini-4-carbon",
+      "name": "perplexity_orchestrator/google/gemini-4-carbon",
       "tariff": "token",
       "state": "active",
       "meters": [
@@ -46020,14 +46425,48 @@
       ]
     },
     {
-      "id": "litellm:qwen_ai_platform/glm-5.1",
-      "name": "qwen_ai_platform/glm-5.1",
+      "id": "litellm:qwen_ai_platform/deepseek-v4-pro-0813",
+      "name": "qwen_ai_platform/deepseek-v4-pro-0813",
       "tariff": "token",
       "state": "active",
       "meters": [
         "cache_read",
         "input",
         "output"
+      ]
+    },
+    {
+      "id": "litellm:qwen_ai_platform/deepseek-v4.1-flash",
+      "name": "qwen_ai_platform/deepseek-v4.1-flash",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:qwen_ai_platform/deepseek-v4.1-flash-1017",
+      "name": "qwen_ai_platform/deepseek-v4.1-flash-1017",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:qwen_ai_platform/glm-5.1",
+      "name": "qwen_ai_platform/glm-5.1",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write|tier=range0",
+        "cache_read|tier=range0",
+        "cache_write|>32000|tier=range1",
+        "cache_read|>32000|tier=range1"
       ]
     },
     {
@@ -46042,11 +46481,84 @@
       ]
     },
     {
+      "id": "litellm:qwen_ai_platform/glm-5.2-fast-preview",
+      "name": "qwen_ai_platform/glm-5.2-fast-preview",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:qwen_ai_platform/glm-5.3",
+      "name": "qwen_ai_platform/glm-5.3",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:qwen_ai_platform/kimi-k2.5",
+      "name": "qwen_ai_platform/kimi-k2.5",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:qwen_ai_platform/kimi-k2.6",
+      "name": "qwen_ai_platform/kimi-k2.6",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
       "id": "litellm:qwen_ai_platform/kimi-k2.7-code",
       "name": "qwen_ai_platform/kimi-k2.7-code",
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write",
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:qwen_ai_platform/kimi-k3",
+      "name": "qwen_ai_platform/kimi-k3",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "cache_write|age=1hr",
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:qwen_ai_platform/kimi-k3.1-pro",
+      "name": "qwen_ai_platform/kimi-k3.1-pro",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "cache_write|age=1hr",
         "cache_read",
         "input",
         "output"
@@ -46068,10 +46580,12 @@
       "tariff": "token",
       "state": "active",
       "meters": [
-        "input|tier=range0",
-        "output|tier=range0",
-        "input|>256000|tier=range1",
-        "output|>256000|tier=range1"
+        "cache_write|tier=range0",
+        "cache_read|tier=range0",
+        "cache_write|>128000|tier=range1",
+        "cache_read|>128000|tier=range1",
+        "cache_write|>256000|tier=range2",
+        "cache_read|>256000|tier=range2"
       ]
     },
     {
@@ -46082,8 +46596,10 @@
       "meters": [
         "input|tier=range0",
         "output|tier=range0",
-        "input|>256000|tier=range1",
-        "output|>256000|tier=range1"
+        "input|>128000|tier=range1",
+        "output|>128000|tier=range1",
+        "input|>256000|tier=range2",
+        "output|>256000|tier=range2"
       ]
     },
     {
@@ -46092,6 +46608,7 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_read",
         "input",
         "output"
       ]
@@ -46102,8 +46619,12 @@
       "tariff": "token",
       "state": "active",
       "meters": [
-        "input",
-        "output"
+        "cache_write|tier=range0",
+        "cache_read|tier=range0",
+        "cache_write|>128000|tier=range1",
+        "cache_read|>128000|tier=range1",
+        "cache_write|>256000|tier=range2",
+        "cache_read|>256000|tier=range2"
       ]
     },
     {
@@ -46157,13 +46678,25 @@
       ]
     },
     {
+      "id": "litellm:qwen_ai_platform/qwen-plus-2025-12-01",
+      "name": "qwen_ai_platform/qwen-plus-2025-12-01",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "input|tier=range0",
+        "input|>128000|tier=range1",
+        "input|>256000|tier=range2"
+      ]
+    },
+    {
       "id": "litellm:qwen_ai_platform/qwen-plus-latest",
       "name": "qwen_ai_platform/qwen-plus-latest",
       "tariff": "token",
       "state": "active",
       "meters": [
         "input|tier=range0",
-        "input|>256000|tier=range1"
+        "input|>128000|tier=range1",
+        "input|>256000|tier=range2"
       ]
     },
     {
@@ -46212,18 +46745,14 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write|tier=range0",
         "cache_read|tier=range0",
-        "input|tier=range0",
-        "output|tier=range0",
+        "cache_write|>32000|tier=range1",
         "cache_read|>32000|tier=range1",
-        "input|>32000|tier=range1",
-        "output|>32000|tier=range1",
+        "cache_write|>128000|tier=range2",
         "cache_read|>128000|tier=range2",
-        "input|>128000|tier=range2",
-        "output|>128000|tier=range2",
-        "cache_read|>256000|tier=range3",
-        "input|>256000|tier=range3",
-        "output|>256000|tier=range3"
+        "cache_write|>256000|tier=range3",
+        "cache_read|>256000|tier=range3"
       ]
     },
     {
@@ -46386,12 +46915,37 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write|tier=range0",
+        "cache_read|tier=range0",
+        "cache_write|>32000|tier=range1",
+        "cache_read|>32000|tier=range1",
+        "cache_write|>128000|tier=range2",
+        "cache_read|>128000|tier=range2"
+      ]
+    },
+    {
+      "id": "litellm:qwen_ai_platform/qwen3.5-flash",
+      "name": "qwen_ai_platform/qwen3.5-flash",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write|tier=range0",
+        "cache_write|>128000|tier=range1",
+        "cache_write|>256000|tier=range2"
+      ]
+    },
+    {
+      "id": "litellm:qwen_ai_platform/qwen3.5-flash-2026-02-23",
+      "name": "qwen_ai_platform/qwen3.5-flash-2026-02-23",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
         "input|tier=range0",
         "output|tier=range0",
-        "input|>32000|tier=range1",
-        "output|>32000|tier=range1",
-        "input|>128000|tier=range2",
-        "output|>128000|tier=range2"
+        "input|>128000|tier=range1",
+        "output|>128000|tier=range1",
+        "input|>256000|tier=range2",
+        "output|>256000|tier=range2"
       ]
     },
     {
@@ -46400,10 +46954,106 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write|tier=range0",
+        "cache_write|>128000|tier=range1",
+        "cache_write|>256000|tier=range2"
+      ]
+    },
+    {
+      "id": "litellm:qwen_ai_platform/qwen3.5-plus-2026-02-15",
+      "name": "qwen_ai_platform/qwen3.5-plus-2026-02-15",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "input|tier=range0",
+        "output|tier=range0",
+        "input|>128000|tier=range1",
+        "output|>128000|tier=range1",
+        "input|>256000|tier=range2",
+        "output|>256000|tier=range2"
+      ]
+    },
+    {
+      "id": "litellm:qwen_ai_platform/qwen3.5-plus-2026-04-20",
+      "name": "qwen_ai_platform/qwen3.5-plus-2026-04-20",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write|tier=range0",
+        "cache_write|>128000|tier=range1",
+        "cache_write|>256000|tier=range2"
+      ]
+    },
+    {
+      "id": "litellm:qwen_ai_platform/qwen3.6-flash",
+      "name": "qwen_ai_platform/qwen3.6-flash",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write|tier=range0",
+        "cache_write|>256000|tier=range1"
+      ]
+    },
+    {
+      "id": "litellm:qwen_ai_platform/qwen3.6-flash-2026-04-16",
+      "name": "qwen_ai_platform/qwen3.6-flash-2026-04-16",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
         "input|tier=range0",
         "output|tier=range0",
         "input|>256000|tier=range1",
         "output|>256000|tier=range1"
+      ]
+    },
+    {
+      "id": "litellm:qwen_ai_platform/qwen3.6-plus",
+      "name": "qwen_ai_platform/qwen3.6-plus",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write|tier=range0",
+        "cache_write|>256000|tier=range1"
+      ]
+    },
+    {
+      "id": "litellm:qwen_ai_platform/qwen3.6-plus-2026-04-02",
+      "name": "qwen_ai_platform/qwen3.6-plus-2026-04-02",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "input|tier=range0",
+        "output|tier=range0",
+        "input|>256000|tier=range1",
+        "output|>256000|tier=range1"
+      ]
+    },
+    {
+      "id": "litellm:qwen_ai_platform/qwen3.7-flash",
+      "name": "qwen_ai_platform/qwen3.7-flash",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write|tier=range0",
+        "cache_read|tier=range0",
+        "cache_write|>32000|tier=range1",
+        "cache_read|>32000|tier=range1",
+        "cache_write|>256000|tier=range2",
+        "cache_read|>256000|tier=range2"
+      ]
+    },
+    {
+      "id": "litellm:qwen_ai_platform/qwen3.7-flash-2026-07-15",
+      "name": "qwen_ai_platform/qwen3.7-flash-2026-07-15",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write|tier=range0",
+        "cache_read|tier=range0",
+        "cache_write|>32000|tier=range1",
+        "cache_read|>32000|tier=range1",
+        "cache_write|>256000|tier=range2",
+        "cache_read|>256000|tier=range2"
       ]
     },
     {
@@ -46419,17 +47069,51 @@
       ]
     },
     {
+      "id": "litellm:qwen_ai_platform/qwen3.7-max-2026-05-20",
+      "name": "qwen_ai_platform/qwen3.7-max-2026-05-20",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:qwen_ai_platform/qwen3.7-max-2026-06-08",
+      "name": "qwen_ai_platform/qwen3.7-max-2026-06-08",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
       "id": "litellm:qwen_ai_platform/qwen3.7-plus",
       "name": "qwen_ai_platform/qwen3.7-plus",
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write|tier=range0",
         "cache_read|tier=range0",
-        "input|tier=range0",
-        "output|tier=range0",
-        "cache_read|>256000|tier=range1",
-        "input|>256000|tier=range1",
-        "output|>256000|tier=range1"
+        "cache_write|>256000|tier=range1",
+        "cache_read|>256000|tier=range1"
+      ]
+    },
+    {
+      "id": "litellm:qwen_ai_platform/qwen3.7-plus-2026-05-26",
+      "name": "qwen_ai_platform/qwen3.7-plus-2026-05-26",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write|tier=range0",
+        "cache_read|tier=range0",
+        "cache_write|>256000|tier=range1",
+        "cache_read|>256000|tier=range1"
       ]
     },
     {
@@ -46510,6 +47194,39 @@
       ]
     },
     {
+      "id": "litellm:qwencloud/deepseek-v4-pro-0813",
+      "name": "qwencloud/deepseek-v4-pro-0813",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:qwencloud/deepseek-v4.1-flash",
+      "name": "qwencloud/deepseek-v4.1-flash",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:qwencloud/deepseek-v4.1-flash-1017",
+      "name": "qwencloud/deepseek-v4.1-flash-1017",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
       "id": "litellm:qwencloud/glm-5.1",
       "name": "qwencloud/glm-5.1",
       "tariff": "token",
@@ -46532,11 +47249,59 @@
       ]
     },
     {
+      "id": "litellm:qwencloud/glm-5.2-fast-preview",
+      "name": "qwencloud/glm-5.2-fast-preview",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:qwencloud/glm-5.3",
+      "name": "qwencloud/glm-5.3",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
       "id": "litellm:qwencloud/kimi-k2.7-code",
       "name": "qwencloud/kimi-k2.7-code",
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:qwencloud/kimi-k3",
+      "name": "qwencloud/kimi-k3",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "cache_write|age=1hr",
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:qwencloud/kimi-k3.1-pro",
+      "name": "qwencloud/kimi-k3.1-pro",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "cache_write|age=1hr",
         "cache_read",
         "input",
         "output"
@@ -46558,10 +47323,10 @@
       "tariff": "token",
       "state": "active",
       "meters": [
-        "input|tier=range0",
-        "output|tier=range0",
-        "input|>256000|tier=range1",
-        "output|>256000|tier=range1"
+        "cache_write|tier=range0",
+        "cache_read|tier=range0",
+        "cache_write|>256000|tier=range1",
+        "cache_read|>256000|tier=range1"
       ]
     },
     {
@@ -46582,6 +47347,7 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_read",
         "input",
         "output"
       ]
@@ -46592,8 +47358,10 @@
       "tariff": "token",
       "state": "active",
       "meters": [
-        "input",
-        "output"
+        "cache_write|tier=range0",
+        "cache_read|tier=range0",
+        "cache_write|>256000|tier=range1",
+        "cache_read|>256000|tier=range1"
       ]
     },
     {
@@ -46639,6 +47407,16 @@
     {
       "id": "litellm:qwencloud/qwen-plus-2025-09-11",
       "name": "qwencloud/qwen-plus-2025-09-11",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "input|tier=range0",
+        "input|>256000|tier=range1"
+      ]
+    },
+    {
+      "id": "litellm:qwencloud/qwen-plus-2025-12-01",
+      "name": "qwencloud/qwen-plus-2025-12-01",
       "tariff": "token",
       "state": "active",
       "meters": [
@@ -46702,18 +47480,14 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write|tier=range0",
         "cache_read|tier=range0",
-        "input|tier=range0",
-        "output|tier=range0",
+        "cache_write|>32000|tier=range1",
         "cache_read|>32000|tier=range1",
-        "input|>32000|tier=range1",
-        "output|>32000|tier=range1",
+        "cache_write|>128000|tier=range2",
         "cache_read|>128000|tier=range2",
-        "input|>128000|tier=range2",
-        "output|>128000|tier=range2",
-        "cache_read|>256000|tier=range3",
-        "input|>256000|tier=range3",
-        "output|>256000|tier=range3"
+        "cache_write|>256000|tier=range3",
+        "cache_read|>256000|tier=range3"
       ]
     },
     {
@@ -46876,12 +47650,33 @@
       "tariff": "token",
       "state": "active",
       "meters": [
-        "input|tier=range0",
-        "output|tier=range0",
-        "input|>32000|tier=range1",
-        "output|>32000|tier=range1",
-        "input|>128000|tier=range2",
-        "output|>128000|tier=range2"
+        "cache_write|tier=range0",
+        "cache_read|tier=range0",
+        "cache_write|>32000|tier=range1",
+        "cache_read|>32000|tier=range1",
+        "cache_write|>128000|tier=range2",
+        "cache_read|>128000|tier=range2"
+      ]
+    },
+    {
+      "id": "litellm:qwencloud/qwen3.5-flash",
+      "name": "qwencloud/qwen3.5-flash",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:qwencloud/qwen3.5-flash-2026-02-23",
+      "name": "qwencloud/qwen3.5-flash-2026-02-23",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "input",
+        "output"
       ]
     },
     {
@@ -46890,10 +47685,102 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write|tier=range0",
+        "cache_write|>256000|tier=range1"
+      ]
+    },
+    {
+      "id": "litellm:qwencloud/qwen3.5-plus-2026-02-15",
+      "name": "qwencloud/qwen3.5-plus-2026-02-15",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
         "input|tier=range0",
         "output|tier=range0",
         "input|>256000|tier=range1",
         "output|>256000|tier=range1"
+      ]
+    },
+    {
+      "id": "litellm:qwencloud/qwen3.5-plus-2026-04-20",
+      "name": "qwencloud/qwen3.5-plus-2026-04-20",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write|tier=range0",
+        "cache_write|>256000|tier=range1"
+      ]
+    },
+    {
+      "id": "litellm:qwencloud/qwen3.6-flash",
+      "name": "qwencloud/qwen3.6-flash",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write|tier=range0",
+        "cache_write|>256000|tier=range1"
+      ]
+    },
+    {
+      "id": "litellm:qwencloud/qwen3.6-flash-2026-04-16",
+      "name": "qwencloud/qwen3.6-flash-2026-04-16",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "input|tier=range0",
+        "output|tier=range0",
+        "input|>256000|tier=range1",
+        "output|>256000|tier=range1"
+      ]
+    },
+    {
+      "id": "litellm:qwencloud/qwen3.6-plus",
+      "name": "qwencloud/qwen3.6-plus",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write|tier=range0",
+        "cache_write|>256000|tier=range1"
+      ]
+    },
+    {
+      "id": "litellm:qwencloud/qwen3.6-plus-2026-04-02",
+      "name": "qwencloud/qwen3.6-plus-2026-04-02",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "input|tier=range0",
+        "output|tier=range0",
+        "input|>256000|tier=range1",
+        "output|>256000|tier=range1"
+      ]
+    },
+    {
+      "id": "litellm:qwencloud/qwen3.7-flash",
+      "name": "qwencloud/qwen3.7-flash",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write|tier=range0",
+        "cache_read|tier=range0",
+        "cache_write|>32000|tier=range1",
+        "cache_read|>32000|tier=range1",
+        "cache_write|>256000|tier=range2",
+        "cache_read|>256000|tier=range2"
+      ]
+    },
+    {
+      "id": "litellm:qwencloud/qwen3.7-flash-2026-07-15",
+      "name": "qwencloud/qwen3.7-flash-2026-07-15",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write|tier=range0",
+        "cache_read|tier=range0",
+        "cache_write|>32000|tier=range1",
+        "cache_read|>32000|tier=range1",
+        "cache_write|>256000|tier=range2",
+        "cache_read|>256000|tier=range2"
       ]
     },
     {
@@ -46909,17 +47796,51 @@
       ]
     },
     {
+      "id": "litellm:qwencloud/qwen3.7-max-2026-05-20",
+      "name": "qwencloud/qwen3.7-max-2026-05-20",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:qwencloud/qwen3.7-max-2026-06-08",
+      "name": "qwencloud/qwen3.7-max-2026-06-08",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
       "id": "litellm:qwencloud/qwen3.7-plus",
       "name": "qwencloud/qwen3.7-plus",
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_write|tier=range0",
         "cache_read|tier=range0",
-        "input|tier=range0",
-        "output|tier=range0",
-        "cache_read|>256000|tier=range1",
-        "input|>256000|tier=range1",
-        "output|>256000|tier=range1"
+        "cache_write|>256000|tier=range1",
+        "cache_read|>256000|tier=range1"
+      ]
+    },
+    {
+      "id": "litellm:qwencloud/qwen3.7-plus-2026-05-26",
+      "name": "qwencloud/qwen3.7-plus-2026-05-26",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write|tier=range0",
+        "cache_read|tier=range0",
+        "cache_write|>256000|tier=range1",
+        "cache_read|>256000|tier=range1"
       ]
     },
     {
@@ -49152,8 +50073,179 @@
       ]
     },
     {
+      "id": "litellm:tencent/ap-guangzhou/deepseek-v3.2",
+      "name": "tencent/ap-guangzhou/deepseek-v3.2",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:tencent/ap-guangzhou/glm-5.2",
+      "name": "tencent/ap-guangzhou/glm-5.2",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:tencent/ap-guangzhou/glm-5.3",
+      "name": "tencent/ap-guangzhou/glm-5.3",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:tencent/ap-guangzhou/glm-5.3-flash",
+      "name": "tencent/ap-guangzhou/glm-5.3-flash",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:tencent/ap-guangzhou/glm-5.3-flashx",
+      "name": "tencent/ap-guangzhou/glm-5.3-flashx",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:tencent/ap-guangzhou/glm-5.4",
+      "name": "tencent/ap-guangzhou/glm-5.4",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:tencent/ap-guangzhou/kimi-k2.5",
+      "name": "tencent/ap-guangzhou/kimi-k2.5",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:tencent/ap-guangzhou/kimi-k3",
+      "name": "tencent/ap-guangzhou/kimi-k3",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "cache_write|age=1hr",
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:tencent/ap-guangzhou/kimi-k3.1-pro",
+      "name": "tencent/ap-guangzhou/kimi-k3.1-pro",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "cache_write|age=1hr",
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:tencent/ap-guangzhou/kimi-k3.1-pro-highspeed",
+      "name": "tencent/ap-guangzhou/kimi-k3.1-pro-highspeed",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "cache_write|age=1hr",
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:tencent/ap-guangzhou/minimax-m3.1-flash",
+      "name": "tencent/ap-guangzhou/minimax-m3.1-flash",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:tencent/ap-guangzhou/minimax-m4",
+      "name": "tencent/ap-guangzhou/minimax-m4",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:tencent/deepseek-v3.2",
+      "name": "tencent/deepseek-v3.2",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
       "id": "litellm:tencent/deepseek-v4-flash",
       "name": "tencent/deepseek-v4-flash",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:tencent/deepseek-v4-flash-202605",
+      "name": "tencent/deepseek-v4-flash-202605",
       "tariff": "token",
       "state": "active",
       "meters": [
@@ -49188,8 +50280,32 @@
       ]
     },
     {
+      "id": "litellm:tencent/deepseek-v4-pro-202606",
+      "name": "tencent/deepseek-v4-pro-202606",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
       "id": "litellm:tencent/deepseek-v4.1-flash",
       "name": "tencent/deepseek-v4.1-flash",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:tencent/deepseek-v4.1-flash-1017",
+      "name": "tencent/deepseek-v4.1-flash-1017",
       "tariff": "token",
       "state": "active",
       "meters": [
@@ -49248,8 +50364,42 @@
       ]
     },
     {
+      "id": "litellm:tencent/glm-5.4",
+      "name": "tencent/glm-5.4",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:tencent/hy3",
+      "name": "tencent/hy3",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
       "id": "litellm:tencent/hy4",
       "name": "tencent/hy4",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:tencent/hy4-flash",
+      "name": "tencent/hy4-flash",
       "tariff": "token",
       "state": "active",
       "meters": [
@@ -49264,6 +50414,30 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:tencent/kimi-k2.5",
+      "name": "tencent/kimi-k2.5",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:tencent/kimi-k2.6",
+      "name": "tencent/kimi-k2.6",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
         "cache_read",
         "input",
         "output"
@@ -49312,6 +50486,33 @@
       "state": "active",
       "meters": [
         "cache_write",
+        "cache_write|age=1hr",
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:tencent/kimi-k3.1-pro",
+      "name": "tencent/kimi-k3.1-pro",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "cache_write|age=1hr",
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:tencent/kimi-k3.1-pro-highspeed",
+      "name": "tencent/kimi-k3.1-pro-highspeed",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "cache_write|age=1hr",
         "cache_read",
         "input",
         "output"
@@ -49320,6 +50521,33 @@
     {
       "id": "litellm:tencent/minimax-m3",
       "name": "tencent/minimax-m3",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "cache_read",
+        "cache_read|>512000",
+        "input",
+        "input|>512000",
+        "output",
+        "output|>512000"
+      ]
+    },
+    {
+      "id": "litellm:tencent/minimax-m3.1-flash",
+      "name": "tencent/minimax-m3.1-flash",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:tencent/minimax-m4",
+      "name": "tencent/minimax-m4",
       "tariff": "token",
       "state": "active",
       "meters": [
@@ -51689,6 +52917,30 @@
     {
       "id": "litellm:us.zai.glm-5.3",
       "name": "us.zai.glm-5.3",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "cache_write|tier=batches",
+        "cache_write|tier=flex",
+        "cache_write|tier=priority",
+        "cache_read",
+        "cache_read|tier=batches",
+        "cache_read|tier=flex",
+        "cache_read|tier=priority",
+        "input",
+        "input|tier=batches",
+        "input|tier=flex",
+        "input|tier=priority",
+        "output",
+        "output|tier=batches",
+        "output|tier=flex",
+        "output|tier=priority"
+      ]
+    },
+    {
+      "id": "litellm:us.zai.glm-5.4",
+      "name": "us.zai.glm-5.4",
       "tariff": "token",
       "state": "active",
       "meters": [
@@ -55589,7 +56841,13 @@
         "input|>200000",
         "output|>200000",
         "cache_read|>200000",
-        "image_in_tok"
+        "cache_read|>200000|tier=batches",
+        "cache_read|tier=batches",
+        "image_in_tok",
+        "input|>200000|tier=batches",
+        "input|tier=batches",
+        "output|>200000|tier=batches",
+        "output|tier=batches"
       ]
     },
     {
@@ -55604,7 +56862,13 @@
         "input|>200000",
         "output|>200000",
         "cache_read|>200000",
-        "image_in_tok"
+        "cache_read|>200000|tier=batches",
+        "cache_read|tier=batches",
+        "image_in_tok",
+        "input|>200000|tier=batches",
+        "input|tier=batches",
+        "output|>200000|tier=batches",
+        "output|tier=batches"
       ]
     },
     {
@@ -55619,7 +56883,13 @@
         "input|>200000",
         "output|>200000",
         "cache_read|>200000",
-        "image_in_tok"
+        "cache_read|>200000|tier=batches",
+        "cache_read|tier=batches",
+        "image_in_tok",
+        "input|>200000|tier=batches",
+        "input|tier=batches",
+        "output|>200000|tier=batches",
+        "output|tier=batches"
       ]
     },
     {
@@ -55634,7 +56904,13 @@
         "input|>200000",
         "output|>200000",
         "cache_read|>200000",
-        "image_in_tok"
+        "cache_read|>200000|tier=batches",
+        "cache_read|tier=batches",
+        "image_in_tok",
+        "input|>200000|tier=batches",
+        "input|tier=batches",
+        "output|>200000|tier=batches",
+        "output|tier=batches"
       ]
     },
     {
@@ -55649,7 +56925,13 @@
         "input|>200000",
         "output|>200000",
         "cache_read|>200000",
-        "image_in_tok"
+        "cache_read|>200000|tier=batches",
+        "cache_read|tier=batches",
+        "image_in_tok",
+        "input|>200000|tier=batches",
+        "input|tier=batches",
+        "output|>200000|tier=batches",
+        "output|tier=batches"
       ]
     },
     {
@@ -55664,7 +56946,13 @@
         "input|>200000",
         "output|>200000",
         "cache_read|>200000",
-        "image_in_tok"
+        "cache_read|>200000|tier=batches",
+        "cache_read|tier=batches",
+        "image_in_tok",
+        "input|>200000|tier=batches",
+        "input|tier=batches",
+        "output|>200000|tier=batches",
+        "output|tier=batches"
       ]
     },
     {
@@ -55679,7 +56967,13 @@
         "input|>200000",
         "output|>200000",
         "cache_read|>200000",
-        "image_in_tok"
+        "cache_read|>200000|tier=batches",
+        "cache_read|tier=batches",
+        "image_in_tok",
+        "input|>200000|tier=batches",
+        "input|tier=batches",
+        "output|>200000|tier=batches",
+        "output|tier=batches"
       ]
     },
     {
@@ -55694,7 +56988,13 @@
         "input|>200000",
         "output|>200000",
         "cache_read|>200000",
-        "image_in_tok"
+        "cache_read|>200000|tier=batches",
+        "cache_read|tier=batches",
+        "image_in_tok",
+        "input|>200000|tier=batches",
+        "input|tier=batches",
+        "output|>200000|tier=batches",
+        "output|tier=batches"
       ]
     },
     {
@@ -55709,7 +57009,13 @@
         "input|>200000",
         "output|>200000",
         "cache_read|>200000",
-        "image_in_tok"
+        "cache_read|>200000|tier=batches",
+        "cache_read|tier=batches",
+        "image_in_tok",
+        "input|>200000|tier=batches",
+        "input|tier=batches",
+        "output|>200000|tier=batches",
+        "output|tier=batches"
       ]
     },
     {
@@ -55724,7 +57030,13 @@
         "input|>200000",
         "output|>200000",
         "cache_read|>200000",
-        "image_in_tok"
+        "cache_read|>200000|tier=batches",
+        "cache_read|tier=batches",
+        "image_in_tok",
+        "input|>200000|tier=batches",
+        "input|tier=batches",
+        "output|>200000|tier=batches",
+        "output|tier=batches"
       ]
     },
     {
@@ -55739,7 +57051,13 @@
         "input|>200000",
         "output|>200000",
         "cache_read|>200000",
-        "image_in_tok"
+        "cache_read|>200000|tier=batches",
+        "cache_read|tier=batches",
+        "image_in_tok",
+        "input|>200000|tier=batches",
+        "input|tier=batches",
+        "output|>200000|tier=batches",
+        "output|tier=batches"
       ]
     },
     {
@@ -55754,7 +57072,13 @@
         "input|>200000",
         "output|>200000",
         "cache_read|>200000",
-        "image_in_tok"
+        "cache_read|>200000|tier=batches",
+        "cache_read|tier=batches",
+        "image_in_tok",
+        "input|>200000|tier=batches",
+        "input|tier=batches",
+        "output|>200000|tier=batches",
+        "output|tier=batches"
       ]
     },
     {
@@ -55769,7 +57093,13 @@
         "input|>200000",
         "output|>200000",
         "cache_read|>200000",
-        "image_in_tok"
+        "cache_read|>200000|tier=batches",
+        "cache_read|tier=batches",
+        "image_in_tok",
+        "input|>200000|tier=batches",
+        "input|tier=batches",
+        "output|>200000|tier=batches",
+        "output|tier=batches"
       ]
     },
     {
@@ -55784,7 +57114,13 @@
         "input|>200000",
         "output|>200000",
         "cache_read|>200000",
-        "image_in_tok"
+        "cache_read|>200000|tier=batches",
+        "cache_read|tier=batches",
+        "image_in_tok",
+        "input|>200000|tier=batches",
+        "input|tier=batches",
+        "output|>200000|tier=batches",
+        "output|tier=batches"
       ]
     },
     {
@@ -55799,7 +57135,13 @@
         "input|>200000",
         "output|>200000",
         "cache_read|>200000",
-        "image_in_tok"
+        "cache_read|>200000|tier=batches",
+        "cache_read|tier=batches",
+        "image_in_tok",
+        "input|>200000|tier=batches",
+        "input|tier=batches",
+        "output|>200000|tier=batches",
+        "output|tier=batches"
       ]
     },
     {
@@ -55835,7 +57177,13 @@
         "input|>200000",
         "output|>200000",
         "cache_read|>200000",
-        "image_in_tok"
+        "cache_read|>200000|tier=batches",
+        "cache_read|tier=batches",
+        "image_in_tok",
+        "input|>200000|tier=batches",
+        "input|tier=batches",
+        "output|>200000|tier=batches",
+        "output|tier=batches"
       ]
     },
     {
@@ -55892,7 +57240,13 @@
         "input|>200000",
         "output|>200000",
         "cache_read|>200000",
-        "image_in_tok"
+        "cache_read|>200000|tier=batches",
+        "cache_read|tier=batches",
+        "image_in_tok",
+        "input|>200000|tier=batches",
+        "input|tier=batches",
+        "output|>200000|tier=batches",
+        "output|tier=batches"
       ]
     },
     {
@@ -55966,11 +57320,17 @@
       "meters": [
         "cache_read",
         "cache_read|>200000",
+        "cache_read|>200000|tier=batches",
+        "cache_read|tier=batches",
         "image_in_tok",
         "input",
         "input|>200000",
+        "input|>200000|tier=batches",
+        "input|tier=batches",
         "output",
-        "output|>200000"
+        "output|>200000",
+        "output|>200000|tier=batches",
+        "output|tier=batches"
       ]
     },
     {
@@ -55981,11 +57341,17 @@
       "meters": [
         "cache_read",
         "cache_read|>200000",
+        "cache_read|>200000|tier=batches",
+        "cache_read|tier=batches",
         "image_in_tok",
         "input",
         "input|>200000",
+        "input|>200000|tier=batches",
+        "input|tier=batches",
         "output",
-        "output|>200000"
+        "output|>200000",
+        "output|>200000|tier=batches",
+        "output|tier=batches"
       ]
     },
     {
@@ -56095,11 +57461,17 @@
       "meters": [
         "cache_read",
         "cache_read|>200000",
+        "cache_read|>200000|tier=batches",
+        "cache_read|tier=batches",
         "image_in_tok",
         "input",
         "input|>200000",
+        "input|>200000|tier=batches",
+        "input|tier=batches",
         "output",
-        "output|>200000"
+        "output|>200000",
+        "output|>200000|tier=batches",
+        "output|tier=batches"
       ]
     },
     {
@@ -56615,6 +57987,17 @@
     {
       "id": "openrouter:amazon/ergo-1.0",
       "name": "Amazon Ergo",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "input",
+        "output",
+        "cache_read"
+      ]
+    },
+    {
+      "id": "openrouter:amazon/ergo-1.0:tee",
+      "name": "Amazon Ergo (TEE)",
       "tariff": "token",
       "state": "active",
       "meters": [
@@ -57148,16 +58531,6 @@
         "cache_read",
         "cache_write",
         "cache_write|age=1hr"
-      ]
-    },
-    {
-      "id": "openrouter:baidu/ernie-5.5-flash-preview:free",
-      "name": "Baidu: ERNIE-5.5-Flash-Preview (free)",
-      "tariff": "token",
-      "state": "suspect_missing",
-      "meters": [
-        "input",
-        "output"
       ]
     },
     {
@@ -58027,6 +59400,18 @@
       ]
     },
     {
+      "id": "openrouter:google/gemini-nano-banana-3",
+      "name": "Google: Nano Banana 3",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "input",
+        "output",
+        "image_out",
+        "web_search"
+      ]
+    },
+    {
       "id": "openrouter:google/gemini-omni-1.1-flash",
       "name": "Google: Gemini Omni 1.1 Flash",
       "tariff": "token",
@@ -58085,8 +59470,7 @@
       "state": "active",
       "meters": [
         "input",
-        "output",
-        "cache_read"
+        "output"
       ]
     },
     {
@@ -58139,6 +59523,17 @@
       "meters": [
         "input",
         "output"
+      ]
+    },
+    {
+      "id": "openrouter:google/gemma-4-31b-it:tee",
+      "name": "Google: Gemma 4 31B (TEE)",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "input",
+        "output",
+        "cache_read"
       ]
     },
     {
@@ -58379,6 +59774,16 @@
       ]
     },
     {
+      "id": "openrouter:meta/muse-ember-1.1:free",
+      "name": "Meta: Muse Ember 1.1 (free)",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "input",
+        "output"
+      ]
+    },
+    {
       "id": "openrouter:meta/muse-glimmer-30b",
       "name": "Meta: Muse Glimmer 30B",
       "tariff": "token",
@@ -58536,17 +59941,6 @@
       ]
     },
     {
-      "id": "openrouter:mistralai/devstral-2512",
-      "name": "Mistral: Devstral 2 2512",
-      "tariff": "token",
-      "state": "suspect_missing",
-      "meters": [
-        "input",
-        "output",
-        "cache_read"
-      ]
-    },
-    {
       "id": "openrouter:mistralai/ministral-14b-2512",
       "name": "Mistral: Ministral 3 14B 2512",
       "tariff": "token",
@@ -58573,28 +59967,6 @@
       "name": "Mistral: Ministral 3 8B 2512",
       "tariff": "token",
       "state": "active",
-      "meters": [
-        "input",
-        "output",
-        "cache_read"
-      ]
-    },
-    {
-      "id": "openrouter:mistralai/mistral-large",
-      "name": "Mistral Large",
-      "tariff": "token",
-      "state": "suspect_missing",
-      "meters": [
-        "input",
-        "output",
-        "cache_read"
-      ]
-    },
-    {
-      "id": "openrouter:mistralai/mistral-large-2407",
-      "name": "Mistral Large 2407",
-      "tariff": "token",
-      "state": "suspect_missing",
       "meters": [
         "input",
         "output",
@@ -58643,17 +60015,6 @@
       ]
     },
     {
-      "id": "openrouter:mistralai/mistral-saba",
-      "name": "Mistral: Saba",
-      "tariff": "token",
-      "state": "suspect_missing",
-      "meters": [
-        "input",
-        "output",
-        "cache_read"
-      ]
-    },
-    {
       "id": "openrouter:mistralai/mistral-small-24b-instruct-2501",
       "name": "Mistral: Mistral Small 3",
       "tariff": "token",
@@ -58692,17 +60053,6 @@
       "meters": [
         "input",
         "output"
-      ]
-    },
-    {
-      "id": "openrouter:mistralai/mixtral-8x22b-instruct",
-      "name": "Mistral: Mixtral 8x22B Instruct",
-      "tariff": "token",
-      "state": "suspect_missing",
-      "meters": [
-        "input",
-        "output",
-        "cache_read"
       ]
     },
     {
@@ -58965,36 +60315,6 @@
       "name": "NVIDIA: Switchyard",
       "tariff": "token",
       "state": "active",
-      "meters": [
-        "input",
-        "output"
-      ]
-    },
-    {
-      "id": "openrouter:openai/gpt-3.5-turbo-0613",
-      "name": "OpenAI: GPT-3.5 Turbo (older v0613)",
-      "tariff": "token",
-      "state": "suspect_missing",
-      "meters": [
-        "input",
-        "output"
-      ]
-    },
-    {
-      "id": "openrouter:openai/gpt-3.5-turbo-16k",
-      "name": "OpenAI: GPT-3.5 Turbo 16k",
-      "tariff": "token",
-      "state": "suspect_missing",
-      "meters": [
-        "input",
-        "output"
-      ]
-    },
-    {
-      "id": "openrouter:openai/gpt-4",
-      "name": "OpenAI: GPT-4",
-      "tariff": "token",
-      "state": "suspect_missing",
       "meters": [
         "input",
         "output"
@@ -59458,8 +60778,7 @@
       "state": "active",
       "meters": [
         "input",
-        "output",
-        "web_search"
+        "output"
       ]
     },
     {
@@ -60408,8 +61727,7 @@
       "state": "active",
       "meters": [
         "input",
-        "output",
-        "cache_read"
+        "output"
       ]
     },
     {
@@ -60529,6 +61847,17 @@
       ]
     },
     {
+      "id": "openrouter:qwen/qwen3.5-27b:tee",
+      "name": "Qwen: Qwen3.5-27B (TEE)",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "input",
+        "output",
+        "cache_read"
+      ]
+    },
+    {
       "id": "openrouter:qwen/qwen3.5-35b-a3b",
       "name": "Qwen: Qwen3.5-35B-A3B",
       "tariff": "token",
@@ -60595,6 +61924,17 @@
     {
       "id": "openrouter:qwen/qwen3.6-27b",
       "name": "Qwen: Qwen3.6 27B",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "input",
+        "output",
+        "cache_read"
+      ]
+    },
+    {
+      "id": "openrouter:qwen/qwen3.6-27b:tee",
+      "name": "Qwen: Qwen3.6 27B (TEE)",
       "tariff": "token",
       "state": "active",
       "meters": [
@@ -60716,6 +62056,17 @@
       ]
     },
     {
+      "id": "openrouter:qwen/qwen3.8-27b:tee",
+      "name": "Qwen: Qwen3.8 27B (TEE)",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "input",
+        "output",
+        "cache_read"
+      ]
+    },
+    {
       "id": "openrouter:qwen/qwen3.8-flash",
       "name": "Qwen: Qwen3.8 Flash",
       "tariff": "token",
@@ -60723,7 +62074,8 @@
       "meters": [
         "input",
         "output",
-        "cache_read"
+        "cache_read",
+        "cache_write"
       ]
     },
     {
@@ -61041,17 +62393,6 @@
     {
       "id": "openrouter:tencent/hy4-flash",
       "name": "Tencent: Hy4 flash",
-      "tariff": "token",
-      "state": "active",
-      "meters": [
-        "input",
-        "output",
-        "cache_read"
-      ]
-    },
-    {
-      "id": "openrouter:tencent/hy4-preview",
-      "name": "Tencent: Hy4 preview",
       "tariff": "token",
       "state": "active",
       "meters": [
@@ -61498,7 +62839,7 @@
       "id": "openrouter:z-ai/glm-5.2:tee",
       "name": "Z.ai: GLM 5.2 (TEE)",
       "tariff": "token",
-      "state": "active",
+      "state": "suspect_missing",
       "meters": [
         "input",
         "output",
@@ -62875,6 +64216,90 @@
         "mode": "rerank"
       },
       {
+        "offer": "litellm:dashscope/qwen-flash",
+        "rule": "tier_entry_skipped",
+        "index": 0,
+        "reason": "unrecognized_tier_field:explicit_cache_read_input_token_cost"
+      },
+      {
+        "offer": "litellm:dashscope/qwen-flash",
+        "rule": "tier_entry_skipped",
+        "index": 1,
+        "reason": "unrecognized_tier_field:explicit_cache_read_input_token_cost"
+      },
+      {
+        "offer": "litellm:dashscope/qwen3.7-flash",
+        "rule": "tier_entry_skipped",
+        "index": 0,
+        "reason": "unrecognized_tier_field:explicit_cache_read_input_token_cost"
+      },
+      {
+        "offer": "litellm:dashscope/qwen3.7-flash",
+        "rule": "tier_entry_skipped",
+        "index": 1,
+        "reason": "unrecognized_tier_field:explicit_cache_read_input_token_cost"
+      },
+      {
+        "offer": "litellm:dashscope/qwen3.7-flash",
+        "rule": "tier_entry_skipped",
+        "index": 2,
+        "reason": "unrecognized_tier_field:explicit_cache_read_input_token_cost"
+      },
+      {
+        "offer": "litellm:dashscope/qwen3.7-flash-2026-07-15",
+        "rule": "tier_entry_skipped",
+        "index": 0,
+        "reason": "unrecognized_tier_field:explicit_cache_read_input_token_cost"
+      },
+      {
+        "offer": "litellm:dashscope/qwen3.7-flash-2026-07-15",
+        "rule": "tier_entry_skipped",
+        "index": 1,
+        "reason": "unrecognized_tier_field:explicit_cache_read_input_token_cost"
+      },
+      {
+        "offer": "litellm:dashscope/qwen3.7-flash-2026-07-15",
+        "rule": "tier_entry_skipped",
+        "index": 2,
+        "reason": "unrecognized_tier_field:explicit_cache_read_input_token_cost"
+      },
+      {
+        "offer": "litellm:dashscope/qwen3.6-flash",
+        "rule": "tier_entry_skipped",
+        "index": 0,
+        "reason": "unrecognized_tier_field:explicit_cache_read_input_token_cost"
+      },
+      {
+        "offer": "litellm:dashscope/qwen3.6-flash",
+        "rule": "tier_entry_skipped",
+        "index": 1,
+        "reason": "unrecognized_tier_field:explicit_cache_read_input_token_cost"
+      },
+      {
+        "offer": "litellm:dashscope/qwen-plus",
+        "rule": "tier_entry_skipped",
+        "index": 0,
+        "reason": "unrecognized_tier_field:explicit_cache_read_input_token_cost"
+      },
+      {
+        "offer": "litellm:dashscope/qwen-plus",
+        "rule": "tier_entry_skipped",
+        "index": 1,
+        "reason": "unrecognized_tier_field:explicit_cache_read_input_token_cost"
+      },
+      {
+        "offer": "litellm:dashscope/qwen-plus-2025-12-01",
+        "rule": "tier_entry_skipped",
+        "index": 0,
+        "reason": "unrecognized_tier_field:output_cost_per_reasoning_token"
+      },
+      {
+        "offer": "litellm:dashscope/qwen-plus-2025-12-01",
+        "rule": "tier_entry_skipped",
+        "index": 1,
+        "reason": "unrecognized_tier_field:output_cost_per_reasoning_token"
+      },
+      {
         "offer": "litellm:dashscope/qwen-plus-2025-07-28",
         "rule": "tier_entry_skipped",
         "index": 0,
@@ -62909,6 +64334,108 @@
         "rule": "tier_entry_skipped",
         "index": 1,
         "reason": "unrecognized_tier_field:output_cost_per_reasoning_token"
+      },
+      {
+        "offer": "litellm:dashscope/qwen3-coder-flash",
+        "rule": "tier_entry_skipped",
+        "index": 0,
+        "reason": "unrecognized_tier_field:explicit_cache_read_input_token_cost"
+      },
+      {
+        "offer": "litellm:dashscope/qwen3-coder-flash",
+        "rule": "tier_entry_skipped",
+        "index": 1,
+        "reason": "unrecognized_tier_field:explicit_cache_read_input_token_cost"
+      },
+      {
+        "offer": "litellm:dashscope/qwen3-coder-flash",
+        "rule": "tier_entry_skipped",
+        "index": 2,
+        "reason": "unrecognized_tier_field:explicit_cache_read_input_token_cost"
+      },
+      {
+        "offer": "litellm:dashscope/qwen3-coder-flash",
+        "rule": "tier_entry_skipped",
+        "index": 3,
+        "reason": "unrecognized_tier_field:explicit_cache_read_input_token_cost"
+      },
+      {
+        "offer": "litellm:dashscope/qwen3-vl-plus",
+        "rule": "tier_entry_skipped",
+        "index": 0,
+        "reason": "unrecognized_tier_field:explicit_cache_read_input_token_cost"
+      },
+      {
+        "offer": "litellm:dashscope/qwen3-vl-plus",
+        "rule": "tier_entry_skipped",
+        "index": 1,
+        "reason": "unrecognized_tier_field:explicit_cache_read_input_token_cost"
+      },
+      {
+        "offer": "litellm:dashscope/qwen3-vl-plus",
+        "rule": "tier_entry_skipped",
+        "index": 2,
+        "reason": "unrecognized_tier_field:explicit_cache_read_input_token_cost"
+      },
+      {
+        "offer": "litellm:dashscope/qwen3.5-plus",
+        "rule": "tier_entry_skipped",
+        "index": 0,
+        "reason": "unrecognized_tier_field:explicit_cache_read_input_token_cost"
+      },
+      {
+        "offer": "litellm:dashscope/qwen3.5-plus",
+        "rule": "tier_entry_skipped",
+        "index": 1,
+        "reason": "unrecognized_tier_field:explicit_cache_read_input_token_cost"
+      },
+      {
+        "offer": "litellm:dashscope/qwen3.5-plus-2026-04-20",
+        "rule": "tier_entry_skipped",
+        "index": 0,
+        "reason": "unrecognized_tier_field:explicit_cache_read_input_token_cost"
+      },
+      {
+        "offer": "litellm:dashscope/qwen3.5-plus-2026-04-20",
+        "rule": "tier_entry_skipped",
+        "index": 1,
+        "reason": "unrecognized_tier_field:explicit_cache_read_input_token_cost"
+      },
+      {
+        "offer": "litellm:dashscope/qwen3.7-plus",
+        "rule": "tier_entry_skipped",
+        "index": 0,
+        "reason": "unrecognized_tier_field:explicit_cache_read_input_token_cost"
+      },
+      {
+        "offer": "litellm:dashscope/qwen3.7-plus",
+        "rule": "tier_entry_skipped",
+        "index": 1,
+        "reason": "unrecognized_tier_field:explicit_cache_read_input_token_cost"
+      },
+      {
+        "offer": "litellm:dashscope/qwen3.7-plus-2026-05-26",
+        "rule": "tier_entry_skipped",
+        "index": 0,
+        "reason": "unrecognized_tier_field:explicit_cache_read_input_token_cost"
+      },
+      {
+        "offer": "litellm:dashscope/qwen3.7-plus-2026-05-26",
+        "rule": "tier_entry_skipped",
+        "index": 1,
+        "reason": "unrecognized_tier_field:explicit_cache_read_input_token_cost"
+      },
+      {
+        "offer": "litellm:dashscope/qwen3.6-plus",
+        "rule": "tier_entry_skipped",
+        "index": 0,
+        "reason": "unrecognized_tier_field:explicit_cache_read_input_token_cost"
+      },
+      {
+        "offer": "litellm:dashscope/qwen3.6-plus",
+        "rule": "tier_entry_skipped",
+        "index": 1,
+        "reason": "unrecognized_tier_field:explicit_cache_read_input_token_cost"
       },
       {
         "offer": "litellm:dashscope/qwen-max-latest",
@@ -63021,6 +64548,90 @@
         "mode": "video_generation"
       },
       {
+        "offer": "litellm:qwencloud/qwen-flash",
+        "rule": "tier_entry_skipped",
+        "index": 0,
+        "reason": "unrecognized_tier_field:explicit_cache_read_input_token_cost"
+      },
+      {
+        "offer": "litellm:qwencloud/qwen-flash",
+        "rule": "tier_entry_skipped",
+        "index": 1,
+        "reason": "unrecognized_tier_field:explicit_cache_read_input_token_cost"
+      },
+      {
+        "offer": "litellm:qwencloud/qwen3.7-flash",
+        "rule": "tier_entry_skipped",
+        "index": 0,
+        "reason": "unrecognized_tier_field:explicit_cache_read_input_token_cost"
+      },
+      {
+        "offer": "litellm:qwencloud/qwen3.7-flash",
+        "rule": "tier_entry_skipped",
+        "index": 1,
+        "reason": "unrecognized_tier_field:explicit_cache_read_input_token_cost"
+      },
+      {
+        "offer": "litellm:qwencloud/qwen3.7-flash",
+        "rule": "tier_entry_skipped",
+        "index": 2,
+        "reason": "unrecognized_tier_field:explicit_cache_read_input_token_cost"
+      },
+      {
+        "offer": "litellm:qwencloud/qwen3.7-flash-2026-07-15",
+        "rule": "tier_entry_skipped",
+        "index": 0,
+        "reason": "unrecognized_tier_field:explicit_cache_read_input_token_cost"
+      },
+      {
+        "offer": "litellm:qwencloud/qwen3.7-flash-2026-07-15",
+        "rule": "tier_entry_skipped",
+        "index": 1,
+        "reason": "unrecognized_tier_field:explicit_cache_read_input_token_cost"
+      },
+      {
+        "offer": "litellm:qwencloud/qwen3.7-flash-2026-07-15",
+        "rule": "tier_entry_skipped",
+        "index": 2,
+        "reason": "unrecognized_tier_field:explicit_cache_read_input_token_cost"
+      },
+      {
+        "offer": "litellm:qwencloud/qwen3.6-flash",
+        "rule": "tier_entry_skipped",
+        "index": 0,
+        "reason": "unrecognized_tier_field:explicit_cache_read_input_token_cost"
+      },
+      {
+        "offer": "litellm:qwencloud/qwen3.6-flash",
+        "rule": "tier_entry_skipped",
+        "index": 1,
+        "reason": "unrecognized_tier_field:explicit_cache_read_input_token_cost"
+      },
+      {
+        "offer": "litellm:qwencloud/qwen-plus",
+        "rule": "tier_entry_skipped",
+        "index": 0,
+        "reason": "unrecognized_tier_field:explicit_cache_read_input_token_cost"
+      },
+      {
+        "offer": "litellm:qwencloud/qwen-plus",
+        "rule": "tier_entry_skipped",
+        "index": 1,
+        "reason": "unrecognized_tier_field:explicit_cache_read_input_token_cost"
+      },
+      {
+        "offer": "litellm:qwencloud/qwen-plus-2025-12-01",
+        "rule": "tier_entry_skipped",
+        "index": 0,
+        "reason": "unrecognized_tier_field:output_cost_per_reasoning_token"
+      },
+      {
+        "offer": "litellm:qwencloud/qwen-plus-2025-12-01",
+        "rule": "tier_entry_skipped",
+        "index": 1,
+        "reason": "unrecognized_tier_field:output_cost_per_reasoning_token"
+      },
+      {
         "offer": "litellm:qwencloud/qwen-plus-2025-07-28",
         "rule": "tier_entry_skipped",
         "index": 0,
@@ -63055,6 +64666,108 @@
         "rule": "tier_entry_skipped",
         "index": 1,
         "reason": "unrecognized_tier_field:output_cost_per_reasoning_token"
+      },
+      {
+        "offer": "litellm:qwencloud/qwen3-coder-flash",
+        "rule": "tier_entry_skipped",
+        "index": 0,
+        "reason": "unrecognized_tier_field:explicit_cache_read_input_token_cost"
+      },
+      {
+        "offer": "litellm:qwencloud/qwen3-coder-flash",
+        "rule": "tier_entry_skipped",
+        "index": 1,
+        "reason": "unrecognized_tier_field:explicit_cache_read_input_token_cost"
+      },
+      {
+        "offer": "litellm:qwencloud/qwen3-coder-flash",
+        "rule": "tier_entry_skipped",
+        "index": 2,
+        "reason": "unrecognized_tier_field:explicit_cache_read_input_token_cost"
+      },
+      {
+        "offer": "litellm:qwencloud/qwen3-coder-flash",
+        "rule": "tier_entry_skipped",
+        "index": 3,
+        "reason": "unrecognized_tier_field:explicit_cache_read_input_token_cost"
+      },
+      {
+        "offer": "litellm:qwencloud/qwen3-vl-plus",
+        "rule": "tier_entry_skipped",
+        "index": 0,
+        "reason": "unrecognized_tier_field:explicit_cache_read_input_token_cost"
+      },
+      {
+        "offer": "litellm:qwencloud/qwen3-vl-plus",
+        "rule": "tier_entry_skipped",
+        "index": 1,
+        "reason": "unrecognized_tier_field:explicit_cache_read_input_token_cost"
+      },
+      {
+        "offer": "litellm:qwencloud/qwen3-vl-plus",
+        "rule": "tier_entry_skipped",
+        "index": 2,
+        "reason": "unrecognized_tier_field:explicit_cache_read_input_token_cost"
+      },
+      {
+        "offer": "litellm:qwencloud/qwen3.5-plus",
+        "rule": "tier_entry_skipped",
+        "index": 0,
+        "reason": "unrecognized_tier_field:explicit_cache_read_input_token_cost"
+      },
+      {
+        "offer": "litellm:qwencloud/qwen3.5-plus",
+        "rule": "tier_entry_skipped",
+        "index": 1,
+        "reason": "unrecognized_tier_field:explicit_cache_read_input_token_cost"
+      },
+      {
+        "offer": "litellm:qwencloud/qwen3.5-plus-2026-04-20",
+        "rule": "tier_entry_skipped",
+        "index": 0,
+        "reason": "unrecognized_tier_field:explicit_cache_read_input_token_cost"
+      },
+      {
+        "offer": "litellm:qwencloud/qwen3.5-plus-2026-04-20",
+        "rule": "tier_entry_skipped",
+        "index": 1,
+        "reason": "unrecognized_tier_field:explicit_cache_read_input_token_cost"
+      },
+      {
+        "offer": "litellm:qwencloud/qwen3.7-plus",
+        "rule": "tier_entry_skipped",
+        "index": 0,
+        "reason": "unrecognized_tier_field:explicit_cache_read_input_token_cost"
+      },
+      {
+        "offer": "litellm:qwencloud/qwen3.7-plus",
+        "rule": "tier_entry_skipped",
+        "index": 1,
+        "reason": "unrecognized_tier_field:explicit_cache_read_input_token_cost"
+      },
+      {
+        "offer": "litellm:qwencloud/qwen3.7-plus-2026-05-26",
+        "rule": "tier_entry_skipped",
+        "index": 0,
+        "reason": "unrecognized_tier_field:explicit_cache_read_input_token_cost"
+      },
+      {
+        "offer": "litellm:qwencloud/qwen3.7-plus-2026-05-26",
+        "rule": "tier_entry_skipped",
+        "index": 1,
+        "reason": "unrecognized_tier_field:explicit_cache_read_input_token_cost"
+      },
+      {
+        "offer": "litellm:qwencloud/qwen3.6-plus",
+        "rule": "tier_entry_skipped",
+        "index": 0,
+        "reason": "unrecognized_tier_field:explicit_cache_read_input_token_cost"
+      },
+      {
+        "offer": "litellm:qwencloud/qwen3.6-plus",
+        "rule": "tier_entry_skipped",
+        "index": 1,
+        "reason": "unrecognized_tier_field:explicit_cache_read_input_token_cost"
       },
       {
         "offer": "litellm:qwencloud/qwen-image-2.0",
@@ -63132,6 +64845,138 @@
         "mode": "video_generation"
       },
       {
+        "offer": "litellm:qwen_ai_platform/glm-5.1",
+        "rule": "tier_entry_skipped",
+        "index": 0,
+        "reason": "unrecognized_tier_field:explicit_cache_read_input_token_cost"
+      },
+      {
+        "offer": "litellm:qwen_ai_platform/glm-5.1",
+        "rule": "tier_entry_skipped",
+        "index": 1,
+        "reason": "unrecognized_tier_field:explicit_cache_read_input_token_cost"
+      },
+      {
+        "offer": "litellm:qwen_ai_platform/qwen-flash",
+        "rule": "tier_entry_skipped",
+        "index": 0,
+        "reason": "unrecognized_tier_field:explicit_cache_read_input_token_cost"
+      },
+      {
+        "offer": "litellm:qwen_ai_platform/qwen-flash",
+        "rule": "tier_entry_skipped",
+        "index": 1,
+        "reason": "unrecognized_tier_field:explicit_cache_read_input_token_cost"
+      },
+      {
+        "offer": "litellm:qwen_ai_platform/qwen-flash",
+        "rule": "tier_entry_skipped",
+        "index": 2,
+        "reason": "unrecognized_tier_field:explicit_cache_read_input_token_cost"
+      },
+      {
+        "offer": "litellm:qwen_ai_platform/qwen3.7-flash",
+        "rule": "tier_entry_skipped",
+        "index": 0,
+        "reason": "unrecognized_tier_field:explicit_cache_read_input_token_cost"
+      },
+      {
+        "offer": "litellm:qwen_ai_platform/qwen3.7-flash",
+        "rule": "tier_entry_skipped",
+        "index": 1,
+        "reason": "unrecognized_tier_field:explicit_cache_read_input_token_cost"
+      },
+      {
+        "offer": "litellm:qwen_ai_platform/qwen3.7-flash",
+        "rule": "tier_entry_skipped",
+        "index": 2,
+        "reason": "unrecognized_tier_field:explicit_cache_read_input_token_cost"
+      },
+      {
+        "offer": "litellm:qwen_ai_platform/qwen3.7-flash-2026-07-15",
+        "rule": "tier_entry_skipped",
+        "index": 0,
+        "reason": "unrecognized_tier_field:explicit_cache_read_input_token_cost"
+      },
+      {
+        "offer": "litellm:qwen_ai_platform/qwen3.7-flash-2026-07-15",
+        "rule": "tier_entry_skipped",
+        "index": 1,
+        "reason": "unrecognized_tier_field:explicit_cache_read_input_token_cost"
+      },
+      {
+        "offer": "litellm:qwen_ai_platform/qwen3.7-flash-2026-07-15",
+        "rule": "tier_entry_skipped",
+        "index": 2,
+        "reason": "unrecognized_tier_field:explicit_cache_read_input_token_cost"
+      },
+      {
+        "offer": "litellm:qwen_ai_platform/qwen3.6-flash",
+        "rule": "tier_entry_skipped",
+        "index": 0,
+        "reason": "unrecognized_tier_field:explicit_cache_read_input_token_cost"
+      },
+      {
+        "offer": "litellm:qwen_ai_platform/qwen3.6-flash",
+        "rule": "tier_entry_skipped",
+        "index": 1,
+        "reason": "unrecognized_tier_field:explicit_cache_read_input_token_cost"
+      },
+      {
+        "offer": "litellm:qwen_ai_platform/qwen3.5-flash",
+        "rule": "tier_entry_skipped",
+        "index": 0,
+        "reason": "unrecognized_tier_field:explicit_cache_read_input_token_cost"
+      },
+      {
+        "offer": "litellm:qwen_ai_platform/qwen3.5-flash",
+        "rule": "tier_entry_skipped",
+        "index": 1,
+        "reason": "unrecognized_tier_field:explicit_cache_read_input_token_cost"
+      },
+      {
+        "offer": "litellm:qwen_ai_platform/qwen3.5-flash",
+        "rule": "tier_entry_skipped",
+        "index": 2,
+        "reason": "unrecognized_tier_field:explicit_cache_read_input_token_cost"
+      },
+      {
+        "offer": "litellm:qwen_ai_platform/qwen-plus",
+        "rule": "tier_entry_skipped",
+        "index": 0,
+        "reason": "unrecognized_tier_field:explicit_cache_read_input_token_cost"
+      },
+      {
+        "offer": "litellm:qwen_ai_platform/qwen-plus",
+        "rule": "tier_entry_skipped",
+        "index": 1,
+        "reason": "unrecognized_tier_field:explicit_cache_read_input_token_cost"
+      },
+      {
+        "offer": "litellm:qwen_ai_platform/qwen-plus",
+        "rule": "tier_entry_skipped",
+        "index": 2,
+        "reason": "unrecognized_tier_field:explicit_cache_read_input_token_cost"
+      },
+      {
+        "offer": "litellm:qwen_ai_platform/qwen-plus-2025-12-01",
+        "rule": "tier_entry_skipped",
+        "index": 0,
+        "reason": "unrecognized_tier_field:output_cost_per_reasoning_token"
+      },
+      {
+        "offer": "litellm:qwen_ai_platform/qwen-plus-2025-12-01",
+        "rule": "tier_entry_skipped",
+        "index": 1,
+        "reason": "unrecognized_tier_field:output_cost_per_reasoning_token"
+      },
+      {
+        "offer": "litellm:qwen_ai_platform/qwen-plus-2025-12-01",
+        "rule": "tier_entry_skipped",
+        "index": 2,
+        "reason": "unrecognized_tier_field:output_cost_per_reasoning_token"
+      },
+      {
         "offer": "litellm:qwen_ai_platform/qwen-plus-2025-07-28",
         "rule": "tier_entry_skipped",
         "index": 0,
@@ -63166,6 +65011,126 @@
         "rule": "tier_entry_skipped",
         "index": 1,
         "reason": "unrecognized_tier_field:output_cost_per_reasoning_token"
+      },
+      {
+        "offer": "litellm:qwen_ai_platform/qwen-plus-latest",
+        "rule": "tier_entry_skipped",
+        "index": 2,
+        "reason": "unrecognized_tier_field:output_cost_per_reasoning_token"
+      },
+      {
+        "offer": "litellm:qwen_ai_platform/qwen3-coder-flash",
+        "rule": "tier_entry_skipped",
+        "index": 0,
+        "reason": "unrecognized_tier_field:explicit_cache_read_input_token_cost"
+      },
+      {
+        "offer": "litellm:qwen_ai_platform/qwen3-coder-flash",
+        "rule": "tier_entry_skipped",
+        "index": 1,
+        "reason": "unrecognized_tier_field:explicit_cache_read_input_token_cost"
+      },
+      {
+        "offer": "litellm:qwen_ai_platform/qwen3-coder-flash",
+        "rule": "tier_entry_skipped",
+        "index": 2,
+        "reason": "unrecognized_tier_field:explicit_cache_read_input_token_cost"
+      },
+      {
+        "offer": "litellm:qwen_ai_platform/qwen3-coder-flash",
+        "rule": "tier_entry_skipped",
+        "index": 3,
+        "reason": "unrecognized_tier_field:explicit_cache_read_input_token_cost"
+      },
+      {
+        "offer": "litellm:qwen_ai_platform/qwen3-vl-plus",
+        "rule": "tier_entry_skipped",
+        "index": 0,
+        "reason": "unrecognized_tier_field:explicit_cache_read_input_token_cost"
+      },
+      {
+        "offer": "litellm:qwen_ai_platform/qwen3-vl-plus",
+        "rule": "tier_entry_skipped",
+        "index": 1,
+        "reason": "unrecognized_tier_field:explicit_cache_read_input_token_cost"
+      },
+      {
+        "offer": "litellm:qwen_ai_platform/qwen3-vl-plus",
+        "rule": "tier_entry_skipped",
+        "index": 2,
+        "reason": "unrecognized_tier_field:explicit_cache_read_input_token_cost"
+      },
+      {
+        "offer": "litellm:qwen_ai_platform/qwen3.5-plus",
+        "rule": "tier_entry_skipped",
+        "index": 0,
+        "reason": "unrecognized_tier_field:explicit_cache_read_input_token_cost"
+      },
+      {
+        "offer": "litellm:qwen_ai_platform/qwen3.5-plus",
+        "rule": "tier_entry_skipped",
+        "index": 1,
+        "reason": "unrecognized_tier_field:explicit_cache_read_input_token_cost"
+      },
+      {
+        "offer": "litellm:qwen_ai_platform/qwen3.5-plus",
+        "rule": "tier_entry_skipped",
+        "index": 2,
+        "reason": "unrecognized_tier_field:explicit_cache_read_input_token_cost"
+      },
+      {
+        "offer": "litellm:qwen_ai_platform/qwen3.5-plus-2026-04-20",
+        "rule": "tier_entry_skipped",
+        "index": 0,
+        "reason": "unrecognized_tier_field:explicit_cache_read_input_token_cost"
+      },
+      {
+        "offer": "litellm:qwen_ai_platform/qwen3.5-plus-2026-04-20",
+        "rule": "tier_entry_skipped",
+        "index": 1,
+        "reason": "unrecognized_tier_field:explicit_cache_read_input_token_cost"
+      },
+      {
+        "offer": "litellm:qwen_ai_platform/qwen3.5-plus-2026-04-20",
+        "rule": "tier_entry_skipped",
+        "index": 2,
+        "reason": "unrecognized_tier_field:explicit_cache_read_input_token_cost"
+      },
+      {
+        "offer": "litellm:qwen_ai_platform/qwen3.7-plus",
+        "rule": "tier_entry_skipped",
+        "index": 0,
+        "reason": "unrecognized_tier_field:explicit_cache_read_input_token_cost"
+      },
+      {
+        "offer": "litellm:qwen_ai_platform/qwen3.7-plus",
+        "rule": "tier_entry_skipped",
+        "index": 1,
+        "reason": "unrecognized_tier_field:explicit_cache_read_input_token_cost"
+      },
+      {
+        "offer": "litellm:qwen_ai_platform/qwen3.7-plus-2026-05-26",
+        "rule": "tier_entry_skipped",
+        "index": 0,
+        "reason": "unrecognized_tier_field:explicit_cache_read_input_token_cost"
+      },
+      {
+        "offer": "litellm:qwen_ai_platform/qwen3.7-plus-2026-05-26",
+        "rule": "tier_entry_skipped",
+        "index": 1,
+        "reason": "unrecognized_tier_field:explicit_cache_read_input_token_cost"
+      },
+      {
+        "offer": "litellm:qwen_ai_platform/qwen3.6-plus",
+        "rule": "tier_entry_skipped",
+        "index": 0,
+        "reason": "unrecognized_tier_field:explicit_cache_read_input_token_cost"
+      },
+      {
+        "offer": "litellm:qwen_ai_platform/qwen3.6-plus",
+        "rule": "tier_entry_skipped",
+        "index": 1,
+        "reason": "unrecognized_tier_field:explicit_cache_read_input_token_cost"
       },
       {
         "offer": "litellm:qwen_ai_platform/qwen-image-2.0",
@@ -75576,6 +77541,36 @@
         "offer": "litellm:fal_ai/alibaba/happy-wan/image-to-video",
         "rule": "skipped_out_of_scope_mode",
         "mode": "video_generation"
+      },
+      {
+        "offer": "litellm:runwayml/happywan",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "video_generation"
+      },
+      {
+        "offer": "litellm:runwayml/happywan_prime",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "video_generation"
+      },
+      {
+        "offer": "litellm:gemini/gemini-nano-banana-3",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:vertex_ai/gemini-robotics-er-2-streaming-preview",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "realtime"
+      },
+      {
+        "offer": "litellm:gemini-nano-banana-3",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:vertex_ai/gemini-nano-banana-3",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
       }
     ],
     "source_errors": {

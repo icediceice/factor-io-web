@@ -1,19 +1,19 @@
 {
   "schema": "factor-io.tco-manifest/1.0.0",
-  "refresh_id": "refresh-1796797706143",
-  "generated_at": "2026-12-09T06:28:26.143Z",
-  "snapshot_digest": "83af87c6622d8c2f",
+  "refresh_id": "refresh-1796883935687",
+  "generated_at": "2026-12-10T06:25:35.687Z",
+  "snapshot_digest": "e836931a3541229b",
   "resources": {
     "catalog": {
       "kind": "external",
-      "path": "catalog-83af87c6622d8c2f.json",
-      "digest": "83af87c6622d8c2f",
-      "bytes": 5224083
+      "path": "catalog-e836931a3541229b.json",
+      "digest": "e836931a3541229b",
+      "bytes": 5242025
     },
     "fx": {
       "kind": "external",
       "path": "fx.json",
-      "digest": "f8b58c163879a27c",
+      "digest": "a51a85664efae01f",
       "bytes": 377
     }
   },
@@ -21,30 +21,30 @@
     "openrouter": {
       "source_id": "openrouter",
       "status": "fresh",
-      "observed_at": "2026-12-09T06:28:26.143Z",
-      "last_success_at": "2026-12-09T06:28:26.143Z",
-      "expires_at": "2026-12-12T06:28:26.143Z",
-      "root_digest": "8f432662d3913823",
-      "record_count": 450,
+      "observed_at": "2026-12-10T06:25:35.687Z",
+      "last_success_at": "2026-12-10T06:25:35.687Z",
+      "expires_at": "2026-12-13T06:25:35.687Z",
+      "root_digest": "76e5648daf58b9dd",
+      "record_count": 448,
       "missing_streak": 0
     },
     "litellm": {
       "source_id": "litellm",
       "status": "fresh",
-      "observed_at": "2026-12-09T06:28:26.143Z",
-      "last_success_at": "2026-12-09T06:28:26.143Z",
-      "expires_at": "2026-12-12T06:28:26.143Z",
-      "root_digest": "72265cf201bd608d",
-      "record_count": 4713,
+      "observed_at": "2026-12-10T06:25:35.687Z",
+      "last_success_at": "2026-12-10T06:25:35.687Z",
+      "expires_at": "2026-12-13T06:25:35.687Z",
+      "root_digest": "94a21f99ff2d4dc0",
+      "record_count": 4733,
       "missing_streak": 0
     },
     "fx": {
       "source_id": "fx",
       "status": "fresh",
-      "observed_at": "2026-12-08T00:00:00.000Z",
-      "last_success_at": "2026-12-09T06:28:59.343Z",
-      "expires_at": "2026-12-15T23:59:59.999Z",
-      "root_digest": "f8b58c163879a27c",
+      "observed_at": "2026-12-09T00:00:00.000Z",
+      "last_success_at": "2026-12-10T06:26:06.810Z",
+      "expires_at": "2026-12-16T23:59:59.999Z",
+      "root_digest": "a51a85664efae01f",
       "record_count": 1,
       "origin": "snapshot",
       "integrity": "digest-pinned"
@@ -24029,6 +24029,24 @@
       ]
     },
     {
+      "id": "litellm:databricks/databricks-glm-5-4",
+      "name": "databricks/databricks-glm-5-4",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "cache_write|tier=priority",
+        "cache_read",
+        "cache_read|tier=priority",
+        "input",
+        "input|tier=priority",
+        "op_dbu_in",
+        "output",
+        "output|tier=priority",
+        "op_dbu_out"
+      ]
+    },
+    {
       "id": "litellm:databricks/databricks-gpt-5",
       "name": "databricks/databricks-gpt-5",
       "tariff": "token",
@@ -30805,6 +30823,17 @@
       ]
     },
     {
+      "id": "litellm:fireworks_ai/accounts/fireworks/routers/deepseek-v4p1-flash-1017-flex-spot",
+      "name": "fireworks_ai/accounts/fireworks/routers/deepseek-v4p1-flash-1017-flex-spot",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
       "id": "litellm:fireworks_ai/accounts/fireworks/routers/deepseek-v4p1-flash-1017-spot",
       "name": "fireworks_ai/accounts/fireworks/routers/deepseek-v4p1-flash-1017-spot",
       "tariff": "token",
@@ -30841,6 +30870,17 @@
       ]
     },
     {
+      "id": "litellm:fireworks_ai/accounts/fireworks/routers/deepseek-v4p1-flash-1017-us-spot",
+      "name": "fireworks_ai/accounts/fireworks/routers/deepseek-v4p1-flash-1017-us-spot",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
       "id": "litellm:fireworks_ai/accounts/fireworks/routers/deepseek-v4p1-flash-spot",
       "name": "fireworks_ai/accounts/fireworks/routers/deepseek-v4p1-flash-spot",
       "tariff": "token",
@@ -30863,6 +30903,28 @@
         "input|tier=priority",
         "output",
         "output|tier=priority"
+      ]
+    },
+    {
+      "id": "litellm:fireworks_ai/accounts/fireworks/routers/deepseek-v4p1-flash-us-spot",
+      "name": "fireworks_ai/accounts/fireworks/routers/deepseek-v4p1-flash-us-spot",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:fireworks_ai/accounts/fireworks/routers/ember-1-spot",
+      "name": "fireworks_ai/accounts/fireworks/routers/ember-1-spot",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
       ]
     },
     {
@@ -30921,6 +30983,28 @@
       ]
     },
     {
+      "id": "litellm:fireworks_ai/accounts/fireworks/routers/glm-5p3-flash-flex-spot",
+      "name": "fireworks_ai/accounts/fireworks/routers/glm-5p3-flash-flex-spot",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:fireworks_ai/accounts/fireworks/routers/glm-5p3-flash-spot",
+      "name": "fireworks_ai/accounts/fireworks/routers/glm-5p3-flash-spot",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
       "id": "litellm:fireworks_ai/accounts/fireworks/routers/glm-5p3-flash-us",
       "name": "fireworks_ai/accounts/fireworks/routers/glm-5p3-flash-us",
       "tariff": "token",
@@ -30935,8 +31019,30 @@
       ]
     },
     {
+      "id": "litellm:fireworks_ai/accounts/fireworks/routers/glm-5p3-flash-us-spot",
+      "name": "fireworks_ai/accounts/fireworks/routers/glm-5p3-flash-us-spot",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
       "id": "litellm:fireworks_ai/accounts/fireworks/routers/glm-5p3-flex",
       "name": "fireworks_ai/accounts/fireworks/routers/glm-5p3-flex",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:fireworks_ai/accounts/fireworks/routers/glm-5p3-flex-spot",
+      "name": "fireworks_ai/accounts/fireworks/routers/glm-5p3-flex-spot",
       "tariff": "token",
       "state": "active",
       "meters": [
@@ -30968,6 +31074,17 @@
         "input|tier=priority",
         "output",
         "output|tier=priority"
+      ]
+    },
+    {
+      "id": "litellm:fireworks_ai/accounts/fireworks/routers/glm-5p3-us-spot",
+      "name": "fireworks_ai/accounts/fireworks/routers/glm-5p3-us-spot",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
       ]
     },
     {
@@ -31007,6 +31124,28 @@
         "input|tier=priority",
         "output",
         "output|tier=priority"
+      ]
+    },
+    {
+      "id": "litellm:fireworks_ai/accounts/fireworks/routers/hy4-flash-spot",
+      "name": "fireworks_ai/accounts/fireworks/routers/hy4-flash-spot",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:fireworks_ai/accounts/fireworks/routers/inkling-2-mini-spot",
+      "name": "fireworks_ai/accounts/fireworks/routers/inkling-2-mini-spot",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
       ]
     },
     {
@@ -31079,6 +31218,28 @@
       ]
     },
     {
+      "id": "litellm:fireworks_ai/accounts/fireworks/routers/kimi-k3-us-spot",
+      "name": "fireworks_ai/accounts/fireworks/routers/kimi-k3-us-spot",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:fireworks_ai/accounts/fireworks/routers/kimi-k3p1-pro-spot",
+      "name": "fireworks_ai/accounts/fireworks/routers/kimi-k3p1-pro-spot",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
       "id": "litellm:fireworks_ai/accounts/fireworks/routers/kimi-k3p1-pro-ultrafast",
       "name": "fireworks_ai/accounts/fireworks/routers/kimi-k3p1-pro-ultrafast",
       "tariff": "token",
@@ -31101,6 +31262,17 @@
         "input|tier=priority",
         "output",
         "output|tier=priority"
+      ]
+    },
+    {
+      "id": "litellm:fireworks_ai/accounts/fireworks/routers/kimi-k3p1-pro-us-spot",
+      "name": "fireworks_ai/accounts/fireworks/routers/kimi-k3p1-pro-us-spot",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
       ]
     },
     {
@@ -31132,6 +31304,39 @@
       ]
     },
     {
+      "id": "litellm:fireworks_ai/accounts/fireworks/routers/muse-spark-open-spot",
+      "name": "fireworks_ai/accounts/fireworks/routers/muse-spark-open-spot",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:fireworks_ai/accounts/fireworks/routers/nemotron-3-ultra-nvfp4-spot",
+      "name": "fireworks_ai/accounts/fireworks/routers/nemotron-3-ultra-nvfp4-spot",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:fireworks_ai/accounts/fireworks/routers/nemotron-lightning-3p5-30b-a3b-spot",
+      "name": "fireworks_ai/accounts/fireworks/routers/nemotron-lightning-3p5-30b-a3b-spot",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
       "id": "litellm:fireworks_ai/accounts/fireworks/routers/qwen-max-latest",
       "name": "fireworks_ai/accounts/fireworks/routers/qwen-max-latest",
       "tariff": "token",
@@ -31143,6 +31348,17 @@
         "input|tier=priority",
         "output",
         "output|tier=priority"
+      ]
+    },
+    {
+      "id": "litellm:fireworks_ai/accounts/fireworks/routers/qwen4-max-spot",
+      "name": "fireworks_ai/accounts/fireworks/routers/qwen4-max-spot",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
       ]
     },
     {
@@ -58037,17 +58253,6 @@
       ]
     },
     {
-      "id": "openrouter:amazon/nova-premier-v1",
-      "name": "Amazon: Nova Premier 1.0",
-      "tariff": "token",
-      "state": "suspect_missing",
-      "meters": [
-        "input",
-        "output",
-        "cache_read"
-      ]
-    },
-    {
       "id": "openrouter:amazon/nova-pro-v1",
       "name": "Amazon: Nova Pro 1.0",
       "tariff": "token",
@@ -61563,7 +61768,7 @@
       "id": "openrouter:particle-ai/particle-1:free",
       "name": "Particle AI: Particle-1 (free)",
       "tariff": "token",
-      "state": "active",
+      "state": "suspect_missing",
       "meters": [
         "input",
         "output"
@@ -63161,11 +63366,6 @@
         "mode": "one of: chat, embedding, completion, image_generation, audio_transcription, audio_speech, image_generation, moderation, rerank, search"
       },
       {
-        "offer": "litellm:1024-x-1024/50-steps/bedrock/amazon.nova-canvas-v1:0",
-        "rule": "skipped_out_of_scope_mode",
-        "mode": "image_generation"
-      },
-      {
         "offer": "litellm:1024-x-1024/50-steps/stability.stable-diffusion-xl-v1",
         "rule": "skipped_out_of_scope_mode",
         "mode": "image_generation"
@@ -63247,16 +63447,6 @@
       },
       {
         "offer": "litellm:aiml/openai/gpt-image-2",
-        "rule": "skipped_out_of_scope_mode",
-        "mode": "image_generation"
-      },
-      {
-        "offer": "litellm:amazon.nova-canvas-v1:0",
-        "rule": "skipped_out_of_scope_mode",
-        "mode": "image_generation"
-      },
-      {
-        "offer": "litellm:us.amazon.nova-canvas-v1:0",
         "rule": "skipped_out_of_scope_mode",
         "mode": "image_generation"
       },
@@ -74938,11 +75128,6 @@
         "mode": "video_generation"
       },
       {
-        "offer": "litellm:fal_ai/minimax/h3-max/recast",
-        "rule": "skipped_out_of_scope_mode",
-        "mode": "video_generation"
-      },
-      {
         "offer": "litellm:fal_ai/minimax/h3-max/reframe-video",
         "rule": "skipped_out_of_scope_mode",
         "mode": "video_generation"
@@ -77569,6 +77754,86 @@
       },
       {
         "offer": "litellm:vertex_ai/gemini-nano-banana-3",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:fal_ai/google/nano-banana-3",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:fal_ai/google/nano-banana-3/edit",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:fal_ai/google/nano-banana-3/dense-perception",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:fal_ai/google/nano-banana-3/layer-decomposition",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:fal_ai/google/nano-banana-3/segment",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:fal_ai/google/nano-banana-3/svg-layering",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:fal_ai/google/nano-banana-3/upsample",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:fal_ai/sand-ai/magi-2/text-to-video",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "video_generation"
+      },
+      {
+        "offer": "litellm:fal_ai/sand-ai/magi-2/image-to-video",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "video_generation"
+      },
+      {
+        "offer": "litellm:fal_ai/sand-ai/magi-2/reference-to-video",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "video_generation"
+      },
+      {
+        "offer": "litellm:fal_ai/blackforestlabs/flux-3.1/text-to-video",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "video_generation"
+      },
+      {
+        "offer": "litellm:fal_ai/blackforestlabs/flux-3.1/image-to-video",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "video_generation"
+      },
+      {
+        "offer": "litellm:fal_ai/blackforestlabs/flux-3.1/reference-to-video",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "video_generation"
+      },
+      {
+        "offer": "litellm:fal_ai/alibaba/happy-wan/us/prime/text-to-video",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "video_generation"
+      },
+      {
+        "offer": "litellm:fal_ai/alibaba/happy-wan/us/prime/image-to-video",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "video_generation"
+      },
+      {
+        "offer": "litellm:fal_ai/recraft/remove-background",
         "rule": "skipped_out_of_scope_mode",
         "mode": "image_generation"
       }

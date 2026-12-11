@@ -1,19 +1,19 @@
 {
   "schema": "factor-io.tco-manifest/1.0.0",
-  "refresh_id": "refresh-1796883935687",
-  "generated_at": "2026-12-10T06:25:35.687Z",
-  "snapshot_digest": "e836931a3541229b",
+  "refresh_id": "refresh-1796969132489",
+  "generated_at": "2026-12-11T06:05:32.489Z",
+  "snapshot_digest": "195b3966dd262969",
   "resources": {
     "catalog": {
       "kind": "external",
-      "path": "catalog-e836931a3541229b.json",
-      "digest": "e836931a3541229b",
-      "bytes": 5242025
+      "path": "catalog-195b3966dd262969.json",
+      "digest": "195b3966dd262969",
+      "bytes": 5242980
     },
     "fx": {
       "kind": "external",
       "path": "fx.json",
-      "digest": "a51a85664efae01f",
+      "digest": "395c312f4c72e192",
       "bytes": 377
     }
   },
@@ -21,9 +21,9 @@
     "openrouter": {
       "source_id": "openrouter",
       "status": "fresh",
-      "observed_at": "2026-12-10T06:25:35.687Z",
-      "last_success_at": "2026-12-10T06:25:35.687Z",
-      "expires_at": "2026-12-13T06:25:35.687Z",
+      "observed_at": "2026-12-11T06:05:32.489Z",
+      "last_success_at": "2026-12-11T06:05:32.489Z",
+      "expires_at": "2026-12-14T06:05:32.489Z",
       "root_digest": "76e5648daf58b9dd",
       "record_count": 448,
       "missing_streak": 0
@@ -31,20 +31,20 @@
     "litellm": {
       "source_id": "litellm",
       "status": "fresh",
-      "observed_at": "2026-12-10T06:25:35.687Z",
-      "last_success_at": "2026-12-10T06:25:35.687Z",
-      "expires_at": "2026-12-13T06:25:35.687Z",
-      "root_digest": "94a21f99ff2d4dc0",
-      "record_count": 4733,
+      "observed_at": "2026-12-11T06:05:32.489Z",
+      "last_success_at": "2026-12-11T06:05:32.489Z",
+      "expires_at": "2026-12-14T06:05:32.489Z",
+      "root_digest": "5a353a66b757a4ad",
+      "record_count": 4734,
       "missing_streak": 0
     },
     "fx": {
       "source_id": "fx",
       "status": "fresh",
-      "observed_at": "2026-12-09T00:00:00.000Z",
-      "last_success_at": "2026-12-10T06:26:06.810Z",
-      "expires_at": "2026-12-16T23:59:59.999Z",
-      "root_digest": "a51a85664efae01f",
+      "observed_at": "2026-12-10T00:00:00.000Z",
+      "last_success_at": "2026-12-11T06:06:06.251Z",
+      "expires_at": "2026-12-17T23:59:59.999Z",
+      "root_digest": "395c312f4c72e192",
       "record_count": 1,
       "origin": "snapshot",
       "integrity": "digest-pinned"
@@ -51347,6 +51347,17 @@
       ]
     },
     {
+      "id": "litellm:together_ai/deepseek-ai/DeepSeek-V4.1-Flash-1017-spot",
+      "name": "together_ai/deepseek-ai/DeepSeek-V4.1-Flash-1017-spot",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
       "id": "litellm:together_ai/elorian-labs/glimpse-1.0",
       "name": "together_ai/elorian-labs/glimpse-1.0",
       "tariff": "token",
@@ -58208,6 +58219,7 @@
       "meters": [
         "input",
         "output",
+        "web_search",
         "cache_read"
       ]
     },
@@ -60557,8 +60569,7 @@
       "meters": [
         "input",
         "output",
-        "web_search",
-        "cache_read"
+        "web_search"
       ]
     },
     {
@@ -60580,8 +60591,7 @@
       "meters": [
         "input",
         "output",
-        "web_search",
-        "cache_read"
+        "web_search"
       ]
     },
     {
@@ -60656,8 +60666,7 @@
       "state": "active",
       "meters": [
         "input",
-        "output",
-        "cache_read"
+        "output"
       ]
     },
     {
@@ -60667,103 +60676,7 @@
       "state": "active",
       "meters": [
         "input",
-        "output",
-        "cache_read"
-      ]
-    },
-    {
-      "id": "openrouter:openai/gpt-5",
-      "name": "OpenAI: GPT-5",
-      "tariff": "token",
-      "state": "active",
-      "meters": [
-        "input",
-        "output",
-        "web_search",
-        "cache_read"
-      ]
-    },
-    {
-      "id": "openrouter:openai/gpt-5-image",
-      "name": "OpenAI: GPT-5 Image",
-      "tariff": "token",
-      "state": "active",
-      "meters": [
-        "input",
-        "output",
-        "image_out",
-        "web_search",
-        "cache_read"
-      ]
-    },
-    {
-      "id": "openrouter:openai/gpt-5-mini",
-      "name": "OpenAI: GPT-5 Mini",
-      "tariff": "token",
-      "state": "active",
-      "meters": [
-        "input",
-        "output",
-        "web_search",
-        "cache_read"
-      ]
-    },
-    {
-      "id": "openrouter:openai/gpt-5-mini:batch",
-      "name": "OpenAI: GPT-5 Mini (batch)",
-      "tariff": "token",
-      "state": "active",
-      "meters": [
-        "input",
-        "output",
-        "web_search",
-        "cache_read"
-      ]
-    },
-    {
-      "id": "openrouter:openai/gpt-5-nano",
-      "name": "OpenAI: GPT-5 Nano",
-      "tariff": "token",
-      "state": "active",
-      "meters": [
-        "input",
-        "output",
-        "web_search",
-        "cache_read"
-      ]
-    },
-    {
-      "id": "openrouter:openai/gpt-5-nano:batch",
-      "name": "OpenAI: GPT-5 Nano (batch)",
-      "tariff": "token",
-      "state": "active",
-      "meters": [
-        "input",
-        "output",
-        "web_search",
-        "cache_read"
-      ]
-    },
-    {
-      "id": "openrouter:openai/gpt-5-pro",
-      "name": "OpenAI: GPT-5 Pro",
-      "tariff": "token",
-      "state": "active",
-      "meters": [
-        "input",
-        "output",
-        "web_search"
-      ]
-    },
-    {
-      "id": "openrouter:openai/gpt-5-pro:batch",
-      "name": "OpenAI: GPT-5 Pro (batch)",
-      "tariff": "token",
-      "state": "active",
-      "meters": [
-        "input",
-        "output",
-        "web_search"
+        "output"
       ]
     },
     {
@@ -61103,7 +61016,8 @@
         "input",
         "output",
         "web_search",
-        "cache_read"
+        "cache_read",
+        "cache_write"
       ]
     },
     {
@@ -61115,7 +61029,8 @@
         "input",
         "output",
         "web_search",
-        "cache_read"
+        "cache_read",
+        "cache_write"
       ]
     },
     {
@@ -61205,7 +61120,8 @@
         "input",
         "output",
         "web_search",
-        "cache_read"
+        "cache_read",
+        "cache_write"
       ]
     },
     {
@@ -61217,19 +61133,8 @@
         "input",
         "output",
         "web_search",
-        "cache_read"
-      ]
-    },
-    {
-      "id": "openrouter:openai/gpt-5:batch",
-      "name": "OpenAI: GPT-5 (batch)",
-      "tariff": "token",
-      "state": "active",
-      "meters": [
-        "input",
-        "output",
-        "web_search",
-        "cache_read"
+        "cache_read",
+        "cache_write"
       ]
     },
     {
@@ -61645,41 +61550,6 @@
       "meters": [
         "input",
         "output",
-        "cache_read"
-      ]
-    },
-    {
-      "id": "openrouter:openai/o3",
-      "name": "OpenAI: o3",
-      "tariff": "token",
-      "state": "active",
-      "meters": [
-        "input",
-        "output",
-        "web_search",
-        "cache_read"
-      ]
-    },
-    {
-      "id": "openrouter:openai/o3-pro",
-      "name": "OpenAI: o3 Pro",
-      "tariff": "token",
-      "state": "active",
-      "meters": [
-        "input",
-        "output",
-        "web_search"
-      ]
-    },
-    {
-      "id": "openrouter:openai/o3:batch",
-      "name": "OpenAI: o3 (batch)",
-      "tariff": "token",
-      "state": "active",
-      "meters": [
-        "input",
-        "output",
-        "web_search",
         "cache_read"
       ]
     },
@@ -63034,17 +62904,6 @@
       "name": "Z.ai: GLM 5.2",
       "tariff": "token",
       "state": "active",
-      "meters": [
-        "input",
-        "output",
-        "cache_read"
-      ]
-    },
-    {
-      "id": "openrouter:z-ai/glm-5.2:tee",
-      "name": "Z.ai: GLM 5.2 (TEE)",
-      "tariff": "token",
-      "state": "suspect_missing",
       "meters": [
         "input",
         "output",
@@ -77728,6 +77587,16 @@
         "mode": "video_generation"
       },
       {
+        "offer": "litellm:fal_ai/alibaba/happy-wan/prime/image-to-video",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "video_generation"
+      },
+      {
+        "offer": "litellm:fal_ai/alibaba/happy-wan/prime/text-to-video",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "video_generation"
+      },
+      {
         "offer": "litellm:runwayml/happywan",
         "rule": "skipped_out_of_scope_mode",
         "mode": "video_generation"
@@ -77836,6 +77705,31 @@
         "offer": "litellm:fal_ai/recraft/remove-background",
         "rule": "skipped_out_of_scope_mode",
         "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:gemini/gemini-transcribe-1",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "audio_transcription"
+      },
+      {
+        "offer": "litellm:gemini/gemini-transcribe-live-1",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "audio_transcription"
+      },
+      {
+        "offer": "litellm:fal_ai/blackforestlabs/flux-3.1/fast/text-to-video",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "video_generation"
+      },
+      {
+        "offer": "litellm:fal_ai/blackforestlabs/flux-3.1/fast/image-to-video",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "video_generation"
+      },
+      {
+        "offer": "litellm:fal_ai/blackforestlabs/flux-3.1/fast/reference-to-video",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "video_generation"
       }
     ],
     "source_errors": {

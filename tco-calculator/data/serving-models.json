@@ -2,7 +2,7 @@
   "schema": "factor-io.tco-serving-models/1.0.0",
   "note": "Inputs for the serving roofline (SPEC v0.3 §6.6). Decode is memory-bandwidth bound, so what a GPU delivers is a FUNCTION of the model being served — size, context, attention architecture and quantization — not a constant per accelerator. This file supplies the three tables that function needs. It ships NO throughput figures: every tok/s the calculator prints is derived from the formula and labelled at the point of use, so there is no unlabelled benchmark hiding in a data file.",
   "provenance": {
-    "observed": "2026-12-11",
+    "observed": "2026-12-12",
     "owner": "site author",
     "re_verify_before": "2026-12-01"
   },
@@ -226,16 +226,16 @@
           "tensors": 2
         }
       ],
-      "note": "Derived from google/gemma-4-E4B-it@4ecc2ba63bca config.json on 2026-12-11: 20 sliding + 4 full layers. Parameter total is the Hub's safetensors index at the same commit; active parameters are equal to total (no routed experts). Nothing here is a benchmark and no per-token KV figure has been independently published for this row.",
+      "note": "Derived from google/gemma-4-E4B-it@4ecc2ba63bca config.json on 2026-12-12: 20 sliding + 4 full layers. Parameter total is the Hub's safetensors index at the same commit; active parameters are equal to total (no routed experts). Nothing here is a benchmark and no per-token KV figure has been independently published for this row.",
       "source_repo": "google/gemma-4-E4B-it",
       "source_revision": "4ecc2ba63bcac23ba4a767fc87025b1450f84c9c",
       "source_url": "https://huggingface.co/google/gemma-4-E4B-it/resolve/4ecc2ba63bcac23ba4a767fc87025b1450f84c9c/config.json",
       "config_url": "https://huggingface.co/google/gemma-4-E4B-it/resolve/4ecc2ba63bcac23ba4a767fc87025b1450f84c9c/config.json",
       "revision": "4ecc2ba63bcac23ba4a767fc87025b1450f84c9c",
       "model_type": "gemma4_text",
-      "hub_downloads": "3734112",
-      "hub_likes": "2067",
-      "observed_at": "2026-12-11",
+      "hub_downloads": "3689876",
+      "hub_likes": "2077",
+      "observed_at": "2026-12-12",
       "pinned": true
     },
     {
@@ -264,16 +264,16 @@
           "tensors": 2
         }
       ],
-      "note": "Derived from Qwen/Qwen3.5-9B@c20223623576 config.json on 2026-12-11: 24 linear + 8 full layers. Parameter total is the Hub's safetensors index at the same commit; active parameters are equal to total (no routed experts). Nothing here is a benchmark and no per-token KV figure has been independently published for this row.",
+      "note": "Derived from Qwen/Qwen3.5-9B@c20223623576 config.json on 2026-12-12: 24 linear + 8 full layers. Parameter total is the Hub's safetensors index at the same commit; active parameters are equal to total (no routed experts). Nothing here is a benchmark and no per-token KV figure has been independently published for this row.",
       "source_repo": "Qwen/Qwen3.5-9B",
       "source_revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
       "source_url": "https://huggingface.co/Qwen/Qwen3.5-9B/resolve/c202236235762e1c871ad0ccb60c8ee5ba337b9a/config.json",
       "config_url": "https://huggingface.co/Qwen/Qwen3.5-9B/resolve/c202236235762e1c871ad0ccb60c8ee5ba337b9a/config.json",
       "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
       "model_type": "qwen3_5_text",
-      "hub_downloads": "4693725",
-      "hub_likes": "2459",
-      "observed_at": "2026-12-11",
+      "hub_downloads": "4567556",
+      "hub_likes": "2471",
+      "observed_at": "2026-12-12",
       "pinned": true
     },
     {
@@ -305,16 +305,16 @@
           "tensors": 1
         }
       ],
-      "note": "Derived from google/gemma-4-12B-it@43c9d014b231 config.json on 2026-12-11: 40 sliding + 8 full layers. Parameter total is the Hub's safetensors index at the same commit; active parameters are equal to total (no routed experts). Nothing here is a benchmark and no per-token KV figure has been independently published for this row.",
+      "note": "Derived from google/gemma-4-12B-it@43c9d014b231 config.json on 2026-12-12: 40 sliding + 8 full layers. Parameter total is the Hub's safetensors index at the same commit; active parameters are equal to total (no routed experts). Nothing here is a benchmark and no per-token KV figure has been independently published for this row.",
       "source_repo": "google/gemma-4-12B-it",
       "source_revision": "43c9d014b231474fa7212dbb48a762566c2b255d",
       "source_url": "https://huggingface.co/google/gemma-4-12B-it/resolve/43c9d014b231474fa7212dbb48a762566c2b255d/config.json",
       "config_url": "https://huggingface.co/google/gemma-4-12B-it/resolve/43c9d014b231474fa7212dbb48a762566c2b255d/config.json",
       "revision": "43c9d014b231474fa7212dbb48a762566c2b255d",
       "model_type": "gemma4_unified_text",
-      "hub_downloads": "1350865",
-      "hub_likes": "1780",
-      "observed_at": "2026-12-11",
+      "hub_downloads": "1349199",
+      "hub_likes": "1788",
+      "observed_at": "2026-12-12",
       "pinned": true
     },
     {
@@ -346,16 +346,16 @@
           "tensors": 2
         }
       ],
-      "note": "Derived from openai/gpt-oss-20b@6cee5e81ee83 config.json on 2026-12-11: 12 sliding + 12 full layers. Parameter total is the Hub's safetensors index at the same commit; active parameters are computed from the MoE geometry, which reproduced the published total to within 2% (20.908B vs 20.915B). Nothing here is a benchmark and no per-token KV figure has been independently published for this row.",
+      "note": "Derived from openai/gpt-oss-20b@6cee5e81ee83 config.json on 2026-12-12: 12 sliding + 12 full layers. Parameter total is the Hub's safetensors index at the same commit; active parameters are computed from the MoE geometry, which reproduced the published total to within 2% (20.908B vs 20.915B). Nothing here is a benchmark and no per-token KV figure has been independently published for this row.",
       "source_repo": "openai/gpt-oss-20b",
       "source_revision": "6cee5e81ee83917806bbde320786a8fb61efebee",
       "source_url": "https://huggingface.co/openai/gpt-oss-20b/resolve/6cee5e81ee83917806bbde320786a8fb61efebee/config.json",
       "config_url": "https://huggingface.co/openai/gpt-oss-20b/resolve/6cee5e81ee83917806bbde320786a8fb61efebee/config.json",
       "revision": "6cee5e81ee83917806bbde320786a8fb61efebee",
       "model_type": "gpt_oss",
-      "hub_downloads": "5595953",
-      "hub_likes": "5307",
-      "observed_at": "2026-12-11",
+      "hub_downloads": "5537311",
+      "hub_likes": "5311",
+      "observed_at": "2026-12-12",
       "pinned": true
     },
     {
@@ -387,16 +387,16 @@
           "tensors": 1
         }
       ],
-      "note": "Derived from google/gemma-4-26B-A4B-it@4d7ae4984b7d config.json on 2026-12-11: 25 sliding + 5 full layers. Parameter total is the Hub's safetensors index at the same commit; active parameters are the vendor's own -A<n>B declaration. Nothing here is a benchmark and no per-token KV figure has been independently published for this row.",
+      "note": "Derived from google/gemma-4-26B-A4B-it@4d7ae4984b7d config.json on 2026-12-12: 25 sliding + 5 full layers. Parameter total is the Hub's safetensors index at the same commit; active parameters are the vendor's own -A<n>B declaration. Nothing here is a benchmark and no per-token KV figure has been independently published for this row.",
       "source_repo": "google/gemma-4-26B-A4B-it",
       "source_revision": "4d7ae4984b7db7de8f8457170b3f1a419ee76d52",
       "source_url": "https://huggingface.co/google/gemma-4-26B-A4B-it/resolve/4d7ae4984b7db7de8f8457170b3f1a419ee76d52/config.json",
       "config_url": "https://huggingface.co/google/gemma-4-26B-A4B-it/resolve/4d7ae4984b7db7de8f8457170b3f1a419ee76d52/config.json",
       "revision": "4d7ae4984b7db7de8f8457170b3f1a419ee76d52",
       "model_type": "gemma4_text",
-      "hub_downloads": "3533914",
-      "hub_likes": "1890",
-      "observed_at": "2026-12-11",
+      "hub_downloads": "3452253",
+      "hub_likes": "1898",
+      "observed_at": "2026-12-12",
       "pinned": true
     },
     {
@@ -425,16 +425,16 @@
           "tensors": 2
         }
       ],
-      "note": "Derived from Qwen/Qwen3.8-27B@37561816e66b config.json on 2026-12-11: 48 linear + 16 full layers. Parameter total is the Hub's safetensors index at the same commit; active parameters are equal to total (no routed experts). Nothing here is a benchmark and no per-token KV figure has been independently published for this row.",
+      "note": "Derived from Qwen/Qwen3.8-27B@37561816e66b config.json on 2026-12-12: 48 linear + 16 full layers. Parameter total is the Hub's safetensors index at the same commit; active parameters are equal to total (no routed experts). Nothing here is a benchmark and no per-token KV figure has been independently published for this row.",
       "source_repo": "Qwen/Qwen3.8-27B",
       "source_revision": "37561816e66b5b9153b1b64c10968c18c1e6f4a0",
       "source_url": "https://huggingface.co/Qwen/Qwen3.8-27B/resolve/37561816e66b5b9153b1b64c10968c18c1e6f4a0/config.json",
       "config_url": "https://huggingface.co/Qwen/Qwen3.8-27B/resolve/37561816e66b5b9153b1b64c10968c18c1e6f4a0/config.json",
       "revision": "37561816e66b5b9153b1b64c10968c18c1e6f4a0",
       "model_type": "qwen3_5_text",
-      "hub_downloads": "4217370",
-      "hub_likes": "21365",
-      "observed_at": "2026-12-11",
+      "hub_downloads": "4163194",
+      "hub_likes": "21405",
+      "observed_at": "2026-12-12",
       "pinned": true
     },
     {
@@ -458,16 +458,16 @@
           "tensors": 2
         }
       ],
-      "note": "Derived from Qwen/Qwen3-Coder-30B-A3B-Instruct@b2cff646eb4b config.json on 2026-12-11: 48 full layers. Parameter total is the Hub's safetensors index at the same commit; active parameters are the vendor's own -A<n>B declaration. Nothing here is a benchmark and no per-token KV figure has been independently published for this row.",
+      "note": "Derived from Qwen/Qwen3-Coder-30B-A3B-Instruct@b2cff646eb4b config.json on 2026-12-12: 48 full layers. Parameter total is the Hub's safetensors index at the same commit; active parameters are the vendor's own -A<n>B declaration. Nothing here is a benchmark and no per-token KV figure has been independently published for this row.",
       "source_repo": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
       "source_revision": "b2cff646eb4bb1d68355c01b18ae02e7cf42d120",
       "source_url": "https://huggingface.co/Qwen/Qwen3-Coder-30B-A3B-Instruct/resolve/b2cff646eb4bb1d68355c01b18ae02e7cf42d120/config.json",
       "config_url": "https://huggingface.co/Qwen/Qwen3-Coder-30B-A3B-Instruct/resolve/b2cff646eb4bb1d68355c01b18ae02e7cf42d120/config.json",
       "revision": "b2cff646eb4bb1d68355c01b18ae02e7cf42d120",
       "model_type": "qwen3_moe",
-      "hub_downloads": "1788880",
-      "hub_likes": "1364",
-      "observed_at": "2026-12-11",
+      "hub_downloads": "1778585",
+      "hub_likes": "1365",
+      "observed_at": "2026-12-12",
       "pinned": true
     },
     {
@@ -499,16 +499,16 @@
           "tensors": 1
         }
       ],
-      "note": "Derived from google/gemma-4-31B-it@842da3794eaa config.json on 2026-12-11: 50 sliding + 10 full layers. Parameter total is the Hub's safetensors index at the same commit; active parameters are equal to total (no routed experts). Nothing here is a benchmark and no per-token KV figure has been independently published for this row.",
+      "note": "Derived from google/gemma-4-31B-it@842da3794eaa config.json on 2026-12-12: 50 sliding + 10 full layers. Parameter total is the Hub's safetensors index at the same commit; active parameters are equal to total (no routed experts). Nothing here is a benchmark and no per-token KV figure has been independently published for this row.",
       "source_repo": "google/gemma-4-31B-it",
       "source_revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
       "source_url": "https://huggingface.co/google/gemma-4-31B-it/resolve/842da3794eaa0b77d5f08bae87a17459d91ff475/config.json",
       "config_url": "https://huggingface.co/google/gemma-4-31B-it/resolve/842da3794eaa0b77d5f08bae87a17459d91ff475/config.json",
       "revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
       "model_type": "gemma4_text",
-      "hub_downloads": "5201125",
-      "hub_likes": "4459",
-      "observed_at": "2026-12-11",
+      "hub_downloads": "5199607",
+      "hub_likes": "4467",
+      "observed_at": "2026-12-12",
       "pinned": true
     },
     {
@@ -532,16 +532,16 @@
           "tensors": 2
         }
       ],
-      "note": "Derived from Qwen/Qwen3-32B@9216db5781bf config.json on 2026-12-11: 64 full layers. Parameter total is the Hub's safetensors index at the same commit; active parameters are equal to total (no routed experts). Nothing here is a benchmark and no per-token KV figure has been independently published for this row.",
+      "note": "Derived from Qwen/Qwen3-32B@9216db5781bf config.json on 2026-12-12: 64 full layers. Parameter total is the Hub's safetensors index at the same commit; active parameters are equal to total (no routed experts). Nothing here is a benchmark and no per-token KV figure has been independently published for this row.",
       "source_repo": "Qwen/Qwen3-32B",
       "source_revision": "9216db5781bf21249d130ec9da846c4624c16137",
       "source_url": "https://huggingface.co/Qwen/Qwen3-32B/resolve/9216db5781bf21249d130ec9da846c4624c16137/config.json",
       "config_url": "https://huggingface.co/Qwen/Qwen3-32B/resolve/9216db5781bf21249d130ec9da846c4624c16137/config.json",
       "revision": "9216db5781bf21249d130ec9da846c4624c16137",
       "model_type": "qwen3",
-      "hub_downloads": "4394246",
+      "hub_downloads": "4430758",
       "hub_likes": "764",
-      "observed_at": "2026-12-11",
+      "observed_at": "2026-12-12",
       "pinned": true
     },
     {
@@ -570,16 +570,16 @@
           "tensors": 2
         }
       ],
-      "note": "Derived from Qwen/Qwen3.6-35B-A3B@345d467b117d config.json on 2026-12-11: 30 linear + 10 full layers. Parameter total is the Hub's safetensors index at the same commit; active parameters are the vendor's own -A<n>B declaration. Nothing here is a benchmark and no per-token KV figure has been independently published for this row.",
+      "note": "Derived from Qwen/Qwen3.6-35B-A3B@345d467b117d config.json on 2026-12-12: 30 linear + 10 full layers. Parameter total is the Hub's safetensors index at the same commit; active parameters are the vendor's own -A<n>B declaration. Nothing here is a benchmark and no per-token KV figure has been independently published for this row.",
       "source_repo": "Qwen/Qwen3.6-35B-A3B",
       "source_revision": "345d467b117d1fd5eda9b879a5988de9ae5f47a7",
       "source_url": "https://huggingface.co/Qwen/Qwen3.6-35B-A3B/resolve/345d467b117d1fd5eda9b879a5988de9ae5f47a7/config.json",
       "config_url": "https://huggingface.co/Qwen/Qwen3.6-35B-A3B/resolve/345d467b117d1fd5eda9b879a5988de9ae5f47a7/config.json",
       "revision": "345d467b117d1fd5eda9b879a5988de9ae5f47a7",
       "model_type": "qwen3_5_moe_text",
-      "hub_downloads": "3139562",
-      "hub_likes": "3233",
-      "observed_at": "2026-12-11",
+      "hub_downloads": "3152135",
+      "hub_likes": "3239",
+      "observed_at": "2026-12-12",
       "pinned": true
     },
     {
@@ -611,16 +611,16 @@
           "window_tokens": 513
         }
       ],
-      "note": "Derived from RecursiveSI/flint@2a247be0c0ae config.json on 2026-12-11: 14 full + 35 sliding layers. Parameter total is the Hub's safetensors index at the same commit; active parameters are computed from the MoE geometry, which reproduced the published total to within 2% (39.785B vs 39.785B). Nothing here is a benchmark and no per-token KV figure has been independently published for this row.",
+      "note": "Derived from RecursiveSI/flint@2a247be0c0ae config.json on 2026-12-12: 14 full + 35 sliding layers. Parameter total is the Hub's safetensors index at the same commit; active parameters are computed from the MoE geometry, which reproduced the published total to within 2% (39.785B vs 39.785B). Nothing here is a benchmark and no per-token KV figure has been independently published for this row.",
       "source_repo": "RecursiveSI/flint",
       "source_revision": "2a247be0c0aec895ccb0ac7ca92229ec6df37288",
       "source_url": "https://huggingface.co/RecursiveSI/flint/resolve/2a247be0c0aec895ccb0ac7ca92229ec6df37288/config.json",
       "config_url": "https://huggingface.co/RecursiveSI/flint/resolve/2a247be0c0aec895ccb0ac7ca92229ec6df37288/config.json",
       "revision": "2a247be0c0aec895ccb0ac7ca92229ec6df37288",
       "model_type": "flint",
-      "hub_downloads": "32929",
-      "hub_likes": "1261",
-      "observed_at": "2026-12-11",
+      "hub_downloads": "31770",
+      "hub_likes": "1260",
+      "observed_at": "2026-12-12",
       "pinned": true
     },
     {
@@ -648,16 +648,16 @@
           "qk_rope_head_dim": 64
         }
       ],
-      "note": "Derived from moonshotai/Kimi-Linear-48B-A3B-Instruct@e1df551a4471 config.json on 2026-12-11: 20 linear + 7 mla layers. Parameter total is the Hub's safetensors index at the same commit; active parameters are the vendor's own -A<n>B declaration. Nothing here is a benchmark and no per-token KV figure has been independently published for this row.",
+      "note": "Derived from moonshotai/Kimi-Linear-48B-A3B-Instruct@e1df551a4471 config.json on 2026-12-12: 20 linear + 7 mla layers. Parameter total is the Hub's safetensors index at the same commit; active parameters are the vendor's own -A<n>B declaration. Nothing here is a benchmark and no per-token KV figure has been independently published for this row.",
       "source_repo": "moonshotai/Kimi-Linear-48B-A3B-Instruct",
       "source_revision": "e1df551a447157d4658b573f9a695d57658590e9",
       "source_url": "https://huggingface.co/moonshotai/Kimi-Linear-48B-A3B-Instruct/resolve/e1df551a447157d4658b573f9a695d57658590e9/config.json",
       "config_url": "https://huggingface.co/moonshotai/Kimi-Linear-48B-A3B-Instruct/resolve/e1df551a447157d4658b573f9a695d57658590e9/config.json",
       "revision": "e1df551a447157d4658b573f9a695d57658590e9",
       "model_type": "kimi_linear",
-      "hub_downloads": "32230",
+      "hub_downloads": "31877",
       "hub_likes": "619",
-      "observed_at": "2026-12-11",
+      "observed_at": "2026-12-12",
       "pinned": true
     },
     {
@@ -681,16 +681,16 @@
           "tensors": 2
         }
       ],
-      "note": "Derived from nvidia/Llama-3_3-Nemotron-Super-49B-v1_5@420ba7d28211 config.json on 2026-12-11: 49 full layers. Parameter total is the Hub's safetensors index at the same commit; active parameters are equal to total (no routed experts). Nothing here is a benchmark and no per-token KV figure has been independently published for this row.",
+      "note": "Derived from nvidia/Llama-3_3-Nemotron-Super-49B-v1_5@420ba7d28211 config.json on 2026-12-12: 49 full layers. Parameter total is the Hub's safetensors index at the same commit; active parameters are equal to total (no routed experts). Nothing here is a benchmark and no per-token KV figure has been independently published for this row.",
       "source_repo": "nvidia/Llama-3_3-Nemotron-Super-49B-v1_5",
       "source_revision": "420ba7d28211abf116b8b103ab700d92619daf98",
       "source_url": "https://huggingface.co/nvidia/Llama-3_3-Nemotron-Super-49B-v1_5/resolve/420ba7d28211abf116b8b103ab700d92619daf98/config.json",
       "config_url": "https://huggingface.co/nvidia/Llama-3_3-Nemotron-Super-49B-v1_5/resolve/420ba7d28211abf116b8b103ab700d92619daf98/config.json",
       "revision": "420ba7d28211abf116b8b103ab700d92619daf98",
       "model_type": "nemotron-nas",
-      "hub_downloads": "5985",
+      "hub_downloads": "5894",
       "hub_likes": "238",
-      "observed_at": "2026-12-11",
+      "observed_at": "2026-12-12",
       "pinned": true
     },
     {
@@ -722,16 +722,16 @@
           "tensors": 2
         }
       ],
-      "note": "Derived from openai/gpt-oss-120b@b5c939de8f75 config.json on 2026-12-11: 18 sliding + 18 full layers. Parameter total is the Hub's safetensors index at the same commit; active parameters are computed from the MoE geometry, which reproduced the published total to within 2% (116.789B vs 116.829B). Nothing here is a benchmark and no per-token KV figure has been independently published for this row.",
+      "note": "Derived from openai/gpt-oss-120b@b5c939de8f75 config.json on 2026-12-12: 18 sliding + 18 full layers. Parameter total is the Hub's safetensors index at the same commit; active parameters are computed from the MoE geometry, which reproduced the published total to within 2% (116.789B vs 116.829B). Nothing here is a benchmark and no per-token KV figure has been independently published for this row.",
       "source_repo": "openai/gpt-oss-120b",
       "source_revision": "b5c939de8f754692c1647ca79fbf85e8c1e70f8a",
       "source_url": "https://huggingface.co/openai/gpt-oss-120b/resolve/b5c939de8f754692c1647ca79fbf85e8c1e70f8a/config.json",
       "config_url": "https://huggingface.co/openai/gpt-oss-120b/resolve/b5c939de8f754692c1647ca79fbf85e8c1e70f8a/config.json",
       "revision": "b5c939de8f754692c1647ca79fbf85e8c1e70f8a",
       "model_type": "gpt_oss",
-      "hub_downloads": "1868832",
-      "hub_likes": "5484",
-      "observed_at": "2026-12-11",
+      "hub_downloads": "1867901",
+      "hub_likes": "5488",
+      "observed_at": "2026-12-12",
       "pinned": true
     },
     {
@@ -763,16 +763,16 @@
           "tensors": 2
         }
       ],
-      "note": "Derived from Qwen/Qwen3.8-Flash-Next@812d96e10a0d config.json on 2026-12-11: 36 linear + 12 full layers. Parameter total is the Hub's safetensors index at the same commit; active parameters are computed from the MoE geometry, which reproduced the published total to within 2% (178.17B vs 180B). Full checkpoint is 180B (128.8B GPU transformer backbone + 51.2B ple_ngram lookup table; sized fail-closed on GPU VRAM unless an evidenced host-DRAM tier profile is supplied). Nothing here is a benchmark and no per-token KV figure has been independently published for this row.",
+      "note": "Derived from Qwen/Qwen3.8-Flash-Next@812d96e10a0d config.json on 2026-12-12: 36 linear + 12 full layers. Parameter total is the Hub's safetensors index at the same commit; active parameters are computed from the MoE geometry, which reproduced the published total to within 2% (178.17B vs 180B). Full checkpoint is 180B (128.8B GPU transformer backbone + 51.2B ple_ngram lookup table; sized fail-closed on GPU VRAM unless an evidenced host-DRAM tier profile is supplied). Nothing here is a benchmark and no per-token KV figure has been independently published for this row.",
       "source_repo": "Qwen/Qwen3.8-Flash-Next",
       "source_revision": "812d96e10a0dd82b69d749e68693698cf6c36daa",
       "source_url": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next/resolve/812d96e10a0dd82b69d749e68693698cf6c36daa/config.json",
       "config_url": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next/resolve/812d96e10a0dd82b69d749e68693698cf6c36daa/config.json",
       "revision": "812d96e10a0dd82b69d749e68693698cf6c36daa",
       "model_type": "qwen4_exp_text",
-      "hub_downloads": "578180",
-      "hub_likes": "7303",
-      "observed_at": "2026-12-11",
+      "hub_downloads": "543515",
+      "hub_likes": "7362",
+      "observed_at": "2026-12-12",
       "pinned": true
     },
     {
@@ -800,16 +800,16 @@
           "qk_rope_head_dim": 0
         }
       ],
-      "note": "Derived from zai-org/GLM-5.3-Flash@46a050bec130 config.json on 2026-12-11: 34 linear + 11 mla layers. Parameter total is the Hub's safetensors index at the same commit; active parameters are computed from the MoE geometry, which reproduced the published total to within 2% (319.738B vs 321.323B). Nothing here is a benchmark and no per-token KV figure has been independently published for this row.",
+      "note": "Derived from zai-org/GLM-5.3-Flash@46a050bec130 config.json on 2026-12-12: 34 linear + 11 mla layers. Parameter total is the Hub's safetensors index at the same commit; active parameters are computed from the MoE geometry, which reproduced the published total to within 2% (319.738B vs 321.323B). Nothing here is a benchmark and no per-token KV figure has been independently published for this row.",
       "source_repo": "zai-org/GLM-5.3-Flash",
       "source_revision": "46a050bec13002ad29ee795c16e61cf4fa3c4a9c",
       "source_url": "https://huggingface.co/zai-org/GLM-5.3-Flash/resolve/46a050bec13002ad29ee795c16e61cf4fa3c4a9c/config.json",
       "config_url": "https://huggingface.co/zai-org/GLM-5.3-Flash/resolve/46a050bec13002ad29ee795c16e61cf4fa3c4a9c/config.json",
       "revision": "46a050bec13002ad29ee795c16e61cf4fa3c4a9c",
       "model_type": "glm5_next_text",
-      "hub_downloads": "5248443",
-      "hub_likes": "3276",
-      "observed_at": "2026-12-11",
+      "hub_downloads": "5061232",
+      "hub_likes": "3297",
+      "observed_at": "2026-12-12",
       "pinned": true
     },
     {
@@ -853,16 +853,16 @@
           "index_bytes_per_entry": 68
         }
       ],
-      "note": "Derived from deepseek-ai/DeepSeek-V4.1-Flash-1017@08c8657f0229 config.json on 2026-12-11: 40 sliding + 3 mla(2:1) + 1 mla layers. Parameter total is the Hub's safetensors index at the same commit; active parameters are computed from the MoE geometry, which reproduced the published total to within 2% (761.136B vs 763.205B). Full checkpoint is 763.21B (566.59B GPU transformer backbone + 196.61B engram lookup table; sized fail-closed on GPU VRAM unless an evidenced host-DRAM tier profile is supplied). Nothing here is a benchmark and no per-token KV figure has been independently published for this row.",
+      "note": "Derived from deepseek-ai/DeepSeek-V4.1-Flash-1017@08c8657f0229 config.json on 2026-12-12: 40 sliding + 3 mla(2:1) + 1 mla layers. Parameter total is the Hub's safetensors index at the same commit; active parameters are computed from the MoE geometry, which reproduced the published total to within 2% (761.136B vs 763.205B). Full checkpoint is 763.21B (566.59B GPU transformer backbone + 196.61B engram lookup table; sized fail-closed on GPU VRAM unless an evidenced host-DRAM tier profile is supplied). Nothing here is a benchmark and no per-token KV figure has been independently published for this row.",
       "source_repo": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
       "source_revision": "08c8657f02291e11b6f6b63e0e16014f8e748518",
       "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017/resolve/08c8657f02291e11b6f6b63e0e16014f8e748518/config.json",
       "config_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017/resolve/08c8657f02291e11b6f6b63e0e16014f8e748518/config.json",
       "revision": "08c8657f02291e11b6f6b63e0e16014f8e748518",
       "model_type": "deepseek_v41_text",
-      "hub_downloads": "527811",
-      "hub_likes": "5728",
-      "observed_at": "2026-12-11",
+      "hub_downloads": "519541",
+      "hub_likes": "5814",
+      "observed_at": "2026-12-12",
       "pinned": true
     },
     {
@@ -886,16 +886,16 @@
           "tensors": 2
         }
       ],
-      "note": "Derived from Nanbeige/Nanbeige4.3-3B@2840e39d4ab7 config.json on 2026-12-11: 22 full layers. Parameter total is the Hub's safetensors index at the same commit; active parameters are equal to total (no routed experts). Nothing here is a benchmark and no per-token KV figure has been independently published for this row.",
+      "note": "Derived from Nanbeige/Nanbeige4.3-3B@2840e39d4ab7 config.json on 2026-12-12: 22 full layers. Parameter total is the Hub's safetensors index at the same commit; active parameters are equal to total (no routed experts). Nothing here is a benchmark and no per-token KV figure has been independently published for this row.",
       "source_repo": "Nanbeige/Nanbeige4.3-3B",
       "source_revision": "2840e39d4ab71e0b7fc34c9ee2b3acfcae134a12",
       "source_url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B/resolve/2840e39d4ab71e0b7fc34c9ee2b3acfcae134a12/config.json",
       "config_url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B/resolve/2840e39d4ab71e0b7fc34c9ee2b3acfcae134a12/config.json",
       "revision": "2840e39d4ab71e0b7fc34c9ee2b3acfcae134a12",
       "model_type": "nanbeige",
-      "hub_downloads": "2847",
-      "hub_likes": "654",
-      "observed_at": "2026-12-11",
+      "hub_downloads": "5992",
+      "hub_likes": "1165",
+      "observed_at": "2026-12-12",
       "resolved_from": [
         "Nanbeige/Nanbeige4.3-3B-GGUF"
       ],
@@ -940,32 +940,32 @@
           "tensors": 2
         }
       ],
-      "note": "Derived from Qwen/Qwen4-35B-A3B@c93e56b88723 config.json on 2026-12-11: 30 linear + 10 full layers. Parameter total is the Hub's safetensors index at the same commit; active parameters are the vendor's own -A<n>B declaration. Full checkpoint is 56.82B (36.34B GPU transformer backbone + 20.48B ple_ngram lookup table; sized fail-closed on GPU VRAM unless an evidenced host-DRAM tier profile is supplied). Nothing here is a benchmark and no per-token KV figure has been independently published for this row.",
+      "note": "Derived from Qwen/Qwen4-35B-A3B@c93e56b88723 config.json on 2026-12-12: 30 linear + 10 full layers. Parameter total is the Hub's safetensors index at the same commit; active parameters are the vendor's own -A<n>B declaration. Full checkpoint is 56.82B (36.34B GPU transformer backbone + 20.48B ple_ngram lookup table; sized fail-closed on GPU VRAM unless an evidenced host-DRAM tier profile is supplied). Nothing here is a benchmark and no per-token KV figure has been independently published for this row.",
       "source_repo": "Qwen/Qwen4-35B-A3B",
       "source_revision": "c93e56b88723044caa5fb44d752795e41f7a0cc8",
       "source_url": "https://huggingface.co/Qwen/Qwen4-35B-A3B/resolve/c93e56b88723044caa5fb44d752795e41f7a0cc8/config.json",
       "config_url": "https://huggingface.co/Qwen/Qwen4-35B-A3B/resolve/c93e56b88723044caa5fb44d752795e41f7a0cc8/config.json",
       "revision": "c93e56b88723044caa5fb44d752795e41f7a0cc8",
       "model_type": "qwen4_moe_text",
-      "hub_downloads": "214555",
-      "hub_likes": "8115",
-      "observed_at": "2026-12-11",
+      "hub_downloads": "244580",
+      "hub_likes": "8649",
+      "observed_at": "2026-12-12",
       "resolved_from": [
         "strata-engine/Qwen4-35B-A3B-Strata",
         "orcarouter/Qwen4-35B-A3B-abliterated-GGUF",
         "shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-3.5-10.6GB",
-        "RadixArk/Qwen4-35B-A3B-Dflash2",
-        "alesha-pro/Qwen4-35B-A3B-GSQ-RCO-Uncensored-GGUF",
         "shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-14.7GB",
-        "orcarouter/Qwen4-35B-A3B-abliterated-MLX",
+        "alesha-pro/Qwen4-35B-A3B-GSQ-RCO-Uncensored-GGUF",
+        "RadixArk/Qwen4-35B-A3B-Dflash2",
         "nokeepai/Qwen4-35B-A3B-Unbound",
-        "bartowski/Qwen4-35B-A3B-GGUF",
+        "OS-Software/Qwen4-35B-A3B-Uncensored-Heretic-v3-GGUF",
         "Gryphe/Qwen4-35B-A3B-StyleTune",
         "SC117/Qwen4-35B-A3B-abliterated-GSQ-RCO-GGUF",
-        "OS-Software/Qwen4-35B-A3B-Uncensored-Heretic-v2-GGUF",
-        "MubitLabs/Mubit-Qwen4-35B-A3B-NGram-Memory-512",
+        "orcarouter/Qwen4-35B-A3B-abliterated-MLX",
+        "Kujirachan/Qwen4-35B-A3B-CHiPS-Abliterated-GGUF",
         "aimlapi/Qwen4-35B-A3B-Uncensored-Abliterated-GSQ-RCO-GGUF",
-        "AGofficial/Qwen4-9b-Preview"
+        "MubitLabs/Mubit-Qwen4-35B-A3B-NGram-Memory-512",
+        "shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-3.5-17.1GB"
       ],
       "base_resolution": [
         {
@@ -996,10 +996,10 @@
           "truncated": false
         },
         {
-          "derivative_id": "RadixArk/Qwen4-35B-A3B-Dflash2",
+          "derivative_id": "shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-14.7GB",
           "hops": 1,
           "path": [
-            "RadixArk/Qwen4-35B-A3B-Dflash2",
+            "shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-14.7GB",
             "Qwen/Qwen4-35B-A3B"
           ],
           "truncated": false
@@ -1015,19 +1015,10 @@
           "truncated": false
         },
         {
-          "derivative_id": "shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-14.7GB",
+          "derivative_id": "RadixArk/Qwen4-35B-A3B-Dflash2",
           "hops": 1,
           "path": [
-            "shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-14.7GB",
-            "Qwen/Qwen4-35B-A3B"
-          ],
-          "truncated": false
-        },
-        {
-          "derivative_id": "orcarouter/Qwen4-35B-A3B-abliterated-MLX",
-          "hops": 1,
-          "path": [
-            "orcarouter/Qwen4-35B-A3B-abliterated-MLX",
+            "RadixArk/Qwen4-35B-A3B-Dflash2",
             "Qwen/Qwen4-35B-A3B"
           ],
           "truncated": false
@@ -1042,10 +1033,10 @@
           "truncated": false
         },
         {
-          "derivative_id": "bartowski/Qwen4-35B-A3B-GGUF",
+          "derivative_id": "OS-Software/Qwen4-35B-A3B-Uncensored-Heretic-v3-GGUF",
           "hops": 1,
           "path": [
-            "bartowski/Qwen4-35B-A3B-GGUF",
+            "OS-Software/Qwen4-35B-A3B-Uncensored-Heretic-v3-GGUF",
             "Qwen/Qwen4-35B-A3B"
           ],
           "truncated": false
@@ -1071,19 +1062,20 @@
           "truncated": false
         },
         {
-          "derivative_id": "OS-Software/Qwen4-35B-A3B-Uncensored-Heretic-v2-GGUF",
+          "derivative_id": "orcarouter/Qwen4-35B-A3B-abliterated-MLX",
           "hops": 1,
           "path": [
-            "OS-Software/Qwen4-35B-A3B-Uncensored-Heretic-v2-GGUF",
+            "orcarouter/Qwen4-35B-A3B-abliterated-MLX",
             "Qwen/Qwen4-35B-A3B"
           ],
           "truncated": false
         },
         {
-          "derivative_id": "MubitLabs/Mubit-Qwen4-35B-A3B-NGram-Memory-512",
-          "hops": 1,
+          "derivative_id": "Kujirachan/Qwen4-35B-A3B-CHiPS-Abliterated-GGUF",
+          "hops": 2,
           "path": [
-            "MubitLabs/Mubit-Qwen4-35B-A3B-NGram-Memory-512",
+            "Kujirachan/Qwen4-35B-A3B-CHiPS-Abliterated-GGUF",
+            "unsloth/Qwen4-35B-A3B-GGUF",
             "Qwen/Qwen4-35B-A3B"
           ],
           "truncated": false
@@ -1098,10 +1090,19 @@
           "truncated": false
         },
         {
-          "derivative_id": "AGofficial/Qwen4-9b-Preview",
+          "derivative_id": "MubitLabs/Mubit-Qwen4-35B-A3B-NGram-Memory-512",
           "hops": 1,
           "path": [
-            "AGofficial/Qwen4-9b-Preview",
+            "MubitLabs/Mubit-Qwen4-35B-A3B-NGram-Memory-512",
+            "Qwen/Qwen4-35B-A3B"
+          ],
+          "truncated": false
+        },
+        {
+          "derivative_id": "shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-3.5-17.1GB",
+          "hops": 1,
+          "path": [
+            "shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-3.5-17.1GB",
             "Qwen/Qwen4-35B-A3B"
           ],
           "truncated": false
@@ -1129,16 +1130,16 @@
           "tensors": 2
         }
       ],
-      "note": "Derived from openbmb/MiniCPM5-15B-A2.5B@7fb38b9e63b5 config.json on 2026-12-11: 28 full layers. Parameter total is the Hub's safetensors index at the same commit; active parameters are the vendor's own -A<n>B declaration. Nothing here is a benchmark and no per-token KV figure has been independently published for this row.",
+      "note": "Derived from openbmb/MiniCPM5-15B-A2.5B@7fb38b9e63b5 config.json on 2026-12-12: 28 full layers. Parameter total is the Hub's safetensors index at the same commit; active parameters are the vendor's own -A<n>B declaration. Nothing here is a benchmark and no per-token KV figure has been independently published for this row.",
       "source_repo": "openbmb/MiniCPM5-15B-A2.5B",
       "source_revision": "7fb38b9e63b56bf2bf9558a961bccca65fc2d2b6",
       "source_url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B/resolve/7fb38b9e63b56bf2bf9558a961bccca65fc2d2b6/config.json",
       "config_url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B/resolve/7fb38b9e63b56bf2bf9558a961bccca65fc2d2b6/config.json",
       "revision": "7fb38b9e63b56bf2bf9558a961bccca65fc2d2b6",
       "model_type": "minicpm5_moe",
-      "hub_downloads": "33718",
-      "hub_likes": "1234",
-      "observed_at": "2026-12-11"
+      "hub_downloads": "35308",
+      "hub_likes": "1278",
+      "observed_at": "2026-12-12"
     },
     {
       "id": "cellgemma-e4b",
@@ -1169,16 +1170,16 @@
           "tensors": 2
         }
       ],
-      "note": "Derived from google/cellgemma-e4b@6212145e0131 config.json on 2026-12-11: 20 sliding + 4 full layers. Parameter total is the Hub's safetensors index at the same commit; active parameters are equal to total (no routed experts). Nothing here is a benchmark and no per-token KV figure has been independently published for this row.",
+      "note": "Derived from google/cellgemma-e4b@6212145e0131 config.json on 2026-12-12: 20 sliding + 4 full layers. Parameter total is the Hub's safetensors index at the same commit; active parameters are equal to total (no routed experts). Nothing here is a benchmark and no per-token KV figure has been independently published for this row.",
       "source_repo": "google/cellgemma-e4b",
       "source_revision": "6212145e0131d3744171739ea5232afc6aaa7c76",
       "source_url": "https://huggingface.co/google/cellgemma-e4b/resolve/6212145e0131d3744171739ea5232afc6aaa7c76/config.json",
       "config_url": "https://huggingface.co/google/cellgemma-e4b/resolve/6212145e0131d3744171739ea5232afc6aaa7c76/config.json",
       "revision": "6212145e0131d3744171739ea5232afc6aaa7c76",
       "model_type": "gemma4_text",
-      "hub_downloads": "21443",
-      "hub_likes": "895",
-      "observed_at": "2026-12-11"
+      "hub_downloads": "22750",
+      "hub_likes": "937",
+      "observed_at": "2026-12-12"
     },
     {
       "id": "inkling-2-mini",
@@ -1201,16 +1202,16 @@
           "tensors": 2
         }
       ],
-      "note": "Derived from thinkingmachines/Inkling-2-Mini@fcd43a4241eb config.json on 2026-12-11: 24 full layers. Parameter total is the Hub's safetensors index at the same commit; active parameters are computed from the MoE geometry, which reproduced the published total to within 2% (26.137B vs 26.389B). Nothing here is a benchmark and no per-token KV figure has been independently published for this row.",
+      "note": "Derived from thinkingmachines/Inkling-2-Mini@5703cc202c34 config.json on 2026-12-12: 24 full layers. Parameter total is the Hub's safetensors index at the same commit; active parameters are computed from the MoE geometry, which reproduced the published total to within 2% (26.137B vs 26.389B). Nothing here is a benchmark and no per-token KV figure has been independently published for this row.",
       "source_repo": "thinkingmachines/Inkling-2-Mini",
-      "source_revision": "fcd43a4241eb71e9f56f5f4d4bb125438cc613d9",
-      "source_url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini/resolve/fcd43a4241eb71e9f56f5f4d4bb125438cc613d9/config.json",
-      "config_url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini/resolve/fcd43a4241eb71e9f56f5f4d4bb125438cc613d9/config.json",
-      "revision": "fcd43a4241eb71e9f56f5f4d4bb125438cc613d9",
+      "source_revision": "5703cc202c340ac1bfcaa761345d5fd4cfc1d21c",
+      "source_url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini/resolve/5703cc202c340ac1bfcaa761345d5fd4cfc1d21c/config.json",
+      "config_url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini/resolve/5703cc202c340ac1bfcaa761345d5fd4cfc1d21c/config.json",
+      "revision": "5703cc202c340ac1bfcaa761345d5fd4cfc1d21c",
       "model_type": "inkling2_loop_text",
-      "hub_downloads": "416616",
-      "hub_likes": "4202",
-      "observed_at": "2026-12-11",
+      "hub_downloads": "432732",
+      "hub_likes": "4278",
+      "observed_at": "2026-12-12",
       "resolved_from": [
         "ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF"
       ],
@@ -1255,16 +1256,16 @@
           "tensors": 2
         }
       ],
-      "note": "Derived from google/gemma-4-E2B-it@4adf15748de9 config.json on 2026-12-11: 12 sliding + 3 full layers. Parameter total is the Hub's safetensors index at the same commit; active parameters are equal to total (no routed experts). Nothing here is a benchmark and no per-token KV figure has been independently published for this row.",
+      "note": "Derived from google/gemma-4-E2B-it@4adf15748de9 config.json on 2026-12-12: 12 sliding + 3 full layers. Parameter total is the Hub's safetensors index at the same commit; active parameters are equal to total (no routed experts). Nothing here is a benchmark and no per-token KV figure has been independently published for this row.",
       "source_repo": "google/gemma-4-E2B-it",
       "source_revision": "4adf15748de9e1a0097b6274cee9c15836c41c37",
       "source_url": "https://huggingface.co/google/gemma-4-E2B-it/resolve/4adf15748de9e1a0097b6274cee9c15836c41c37/config.json",
       "config_url": "https://huggingface.co/google/gemma-4-E2B-it/resolve/4adf15748de9e1a0097b6274cee9c15836c41c37/config.json",
       "revision": "4adf15748de9e1a0097b6274cee9c15836c41c37",
       "model_type": "gemma4_text",
-      "hub_downloads": "2597774",
-      "hub_likes": "1191",
-      "observed_at": "2026-12-11",
+      "hub_downloads": "2601403",
+      "hub_likes": "1194",
+      "observed_at": "2026-12-12",
       "resolved_from": [
         "nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-2GB"
       ],
@@ -1307,16 +1308,16 @@
           "tensors": 2
         }
       ],
-      "note": "Derived from internlm/Sage-Evolve-35B@c411848dbe0b config.json on 2026-12-11: 30 linear + 10 full layers. Parameter total is the Hub's safetensors index at the same commit; active parameters are computed from the MoE geometry, which reproduced the published total to within 2% (35.37B vs 35.952B). Nothing here is a benchmark and no per-token KV figure has been independently published for this row.",
+      "note": "Derived from internlm/Sage-Evolve-35B@c411848dbe0b config.json on 2026-12-12: 30 linear + 10 full layers. Parameter total is the Hub's safetensors index at the same commit; active parameters are computed from the MoE geometry, which reproduced the published total to within 2% (35.37B vs 35.952B). Nothing here is a benchmark and no per-token KV figure has been independently published for this row.",
       "source_repo": "internlm/Sage-Evolve-35B",
       "source_revision": "c411848dbe0badadb89ba2107dbf560996252d28",
       "source_url": "https://huggingface.co/internlm/Sage-Evolve-35B/resolve/c411848dbe0badadb89ba2107dbf560996252d28/config.json",
       "config_url": "https://huggingface.co/internlm/Sage-Evolve-35B/resolve/c411848dbe0badadb89ba2107dbf560996252d28/config.json",
       "revision": "c411848dbe0badadb89ba2107dbf560996252d28",
       "model_type": "qwen3_5_moe_text",
-      "hub_downloads": "3179",
-      "hub_likes": "40",
-      "observed_at": "2026-12-11"
+      "hub_downloads": "4922",
+      "hub_likes": "46",
+      "observed_at": "2026-12-12"
     },
     {
       "id": "qwen3-8b",
@@ -1448,7 +1449,7 @@
       "observed_at": "2026-08-29"
     }
   ],
-  "derived_note": "The rows tagged basis:\"derived\" above were generated by scripts/build-serving-models.mjs from the Hugging Face Hub on 2026-12-11 (mandatory pinned seeds across <=14B, 20B-40B sovereign/finetune, 45B-120B 50B-class, and 150B+ Flash MoE bands, plus top-trendingScore discovery). Every derived row binds Hub safetensors metadata and config.json to the same commit sha. Third-party derivatives resolve to their named main-lab base for up to three hops. Checkpoints with declared host-lookup tables (engram / ple_ngram) carry gpu_backbone_params_b and host_offload_params_b while sizing fail-closed on full params_b unless an evidenced host-tier runtime profile is active.",
+  "derived_note": "The rows tagged basis:\"derived\" above were generated by scripts/build-serving-models.mjs from the Hugging Face Hub on 2026-12-12 (mandatory pinned seeds across <=14B, 20B-40B sovereign/finetune, 45B-120B 50B-class, and 150B+ Flash MoE bands, plus top-trendingScore discovery). Every derived row binds Hub safetensors metadata and config.json to the same commit sha. Third-party derivatives resolve to their named main-lab base for up to three hops. Checkpoints with declared host-lookup tables (engram / ple_ngram) carry gpu_backbone_params_b and host_offload_params_b while sizing fail-closed on full params_b unless an evidenced host-tier runtime profile is active.",
   "skipped": [
     {
       "id": "Amazon-FMR/Ergo",
@@ -1466,23 +1467,23 @@
       "detail": null
     },
     {
-      "id": "Nanbeige/Nanbeige4.3-3B-GGUF",
-      "reason": "GGUF container — a re-upload of another repo's weights",
-      "detail": null
-    },
-    {
-      "id": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
-      "reason": "GGUF container — a re-upload of another repo's weights",
-      "detail": null
-    },
-    {
       "id": "shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-3.5-10.6GB",
       "reason": "derivative repo (base_model:quantized:Qwen/Qwen4-35B-A3B)",
       "detail": null
     },
     {
-      "id": "RadixArk/Qwen4-35B-A3B-Dflash2",
-      "reason": "derivative repo (base_model:adapter:Qwen/Qwen4-35B-A3B)",
+      "id": "Nanbeige/Nanbeige4.3-3B-GGUF",
+      "reason": "GGUF container — a re-upload of another repo's weights",
+      "detail": null
+    },
+    {
+      "id": "shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-14.7GB",
+      "reason": "derivative repo (base_model:quantized:Qwen/Qwen4-35B-A3B)",
+      "detail": null
+    },
+    {
+      "id": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
+      "reason": "GGUF container — a re-upload of another repo's weights",
       "detail": null
     },
     {
@@ -1496,13 +1497,18 @@
       "detail": null
     },
     {
-      "id": "shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-14.7GB",
-      "reason": "derivative repo (base_model:quantized:Qwen/Qwen4-35B-A3B)",
+      "id": "RadixArk/Qwen4-35B-A3B-Dflash2",
+      "reason": "derivative repo (base_model:adapter:Qwen/Qwen4-35B-A3B)",
       "detail": null
     },
     {
-      "id": "orcarouter/Qwen4-35B-A3B-abliterated-MLX",
-      "reason": "derivative repo (base_model:quantized:Qwen/Qwen4-35B-A3B)",
+      "id": "nokeepai/Qwen4-35B-A3B-Unbound",
+      "reason": "derivative repo (base_model:finetune:Qwen/Qwen4-35B-A3B)",
+      "detail": null
+    },
+    {
+      "id": "OS-Software/Qwen4-35B-A3B-Uncensored-Heretic-v3-GGUF",
+      "reason": "GGUF container — a re-upload of another repo's weights",
       "detail": null
     },
     {
@@ -1512,21 +1518,6 @@
     },
     {
       "id": "ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF",
-      "reason": "GGUF container — a re-upload of another repo's weights",
-      "detail": null
-    },
-    {
-      "id": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-2GB",
-      "reason": "GGUF container — a re-upload of another repo's weights",
-      "detail": null
-    },
-    {
-      "id": "nokeepai/Qwen4-35B-A3B-Unbound",
-      "reason": "derivative repo (base_model:finetune:Qwen/Qwen4-35B-A3B)",
-      "detail": null
-    },
-    {
-      "id": "bartowski/Qwen4-35B-A3B-GGUF",
       "reason": "GGUF container — a re-upload of another repo's weights",
       "detail": null
     },
@@ -1541,18 +1532,33 @@
       "detail": null
     },
     {
+      "id": "orcarouter/Qwen4-35B-A3B-abliterated-MLX",
+      "reason": "derivative repo (base_model:quantized:Qwen/Qwen4-35B-A3B)",
+      "detail": null
+    },
+    {
+      "id": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-2GB",
+      "reason": "GGUF container — a re-upload of another repo's weights",
+      "detail": null
+    },
+    {
+      "id": "ego-ai/Gemma-4-31B-Persona-Voice-GGUF",
+      "reason": "GGUF container — a re-upload of another repo's weights",
+      "detail": null
+    },
+    {
+      "id": "Kujirachan/Qwen4-35B-A3B-CHiPS-Abliterated-GGUF",
+      "reason": "GGUF container — a re-upload of another repo's weights",
+      "detail": null
+    },
+    {
+      "id": "aimlapi/Qwen4-35B-A3B-Uncensored-Abliterated-GSQ-RCO-GGUF",
+      "reason": "GGUF container — a re-upload of another repo's weights",
+      "detail": null
+    },
+    {
       "id": "OpenUncensored/Ergo-Uncensored",
       "reason": "derivative repo (base_model:finetune:Amazon-FMR/Ergo)",
-      "detail": null
-    },
-    {
-      "id": "OS-Software/Qwen4-35B-A3B-Uncensored-Heretic-v2-GGUF",
-      "reason": "GGUF container — a re-upload of another repo's weights",
-      "detail": null
-    },
-    {
-      "id": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB",
-      "reason": "GGUF container — a re-upload of another repo's weights",
       "detail": null
     },
     {
@@ -1561,7 +1567,7 @@
       "detail": null
     },
     {
-      "id": "aimlapi/Qwen4-35B-A3B-Uncensored-Abliterated-GSQ-RCO-GGUF",
+      "id": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB",
       "reason": "GGUF container — a re-upload of another repo's weights",
       "detail": null
     },
@@ -1571,13 +1577,8 @@
       "detail": null
     },
     {
-      "id": "AGofficial/Qwen4-9b-Preview",
-      "reason": "GGUF container — a re-upload of another repo's weights",
-      "detail": null
-    },
-    {
-      "id": "webAI-Official/TwIL-8B",
-      "reason": "GGUF container — a re-upload of another repo's weights",
+      "id": "shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-3.5-17.1GB",
+      "reason": "derivative repo (base_model:quantized:Qwen/Qwen4-35B-A3B)",
       "detail": null
     },
     {
@@ -1591,9 +1592,9 @@
       "detail": null
     },
     {
-      "id": "moonshotai/Kimi-K3.1-Pro",
-      "reason": "mixture of experts whose active parameter count is not derivable — the geometry model does not reproduce the published total",
-      "detail": "geometry 5474.706B vs published 2780.11B"
+      "id": "BILGEM-AI/Bilge-9B-base",
+      "reason": "gated repo — config.json returned HTTP 401",
+      "detail": "https://huggingface.co/BILGEM-AI/Bilge-9B-base/resolve/80a1afcddd45b33cebad7924d3233316d33dde88/config.json"
     },
     {
       "id": "meta-llama/Meta-Llama-3-8B-Instruct",
@@ -1601,19 +1602,9 @@
       "detail": "https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct/resolve/8afb486c1db24fe5011ec46dfbe5b5dccdb575c2/config.json"
     },
     {
-      "id": "meta-llama/Llama-3.1-8B-Instruct",
-      "reason": "gated repo — config.json returned HTTP 401",
-      "detail": "https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct/resolve/0e9e39f249a16976918f6564b8830bc894c89659/config.json"
-    },
-    {
-      "id": "RecursiveSI/flint-v1.1",
-      "reason": "prices identically to RecursiveSI/flint/resolve/2a247be0c0aec895ccb0ac7ca92229ec6df37288/config.json — same parameter counts and same layer groups",
-      "detail": "duplicate serving shape"
-    },
-    {
-      "id": "soketlabs/EKA-1",
+      "id": "moonshotai/Kimi-K3.1-Pro",
       "reason": "mixture of experts whose active parameter count is not derivable — the geometry model does not reproduce the published total",
-      "detail": "geometry 105.496B vs published 26.3B"
+      "detail": "geometry 5474.706B vs published 2780.11B"
     },
     {
       "id": "Zyphra/ZAYA1.5-8B-Diffusion",
@@ -1624,12 +1615,22 @@
       "id": "rwb-ai/BerryLM-OS",
       "reason": "mixture of experts whose active parameter count is not derivable — the geometry model does not reproduce the published total",
       "detail": "geometry 17.736B vs published 18.287B"
+    },
+    {
+      "id": "meta-llama/Llama-3.1-8B-Instruct",
+      "reason": "gated repo — config.json returned HTTP 401",
+      "detail": "https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct/resolve/0e9e39f249a16976918f6564b8830bc894c89659/config.json"
+    },
+    {
+      "id": "soketlabs/EKA-1",
+      "reason": "mixture of experts whose active parameter count is not derivable — the geometry model does not reproduce the published total",
+      "detail": "geometry 105.496B vs published 26.3B"
     }
   ],
   "skipped_note": "Candidates the mapper could not express, listed rather than dropped silently. A skip is a REFUSAL, not an absence: serving.js throws on an attention kind outside {full, sliding, linear, mla}, and it silently prices an MoE as dense when active parameters are unknown, so a row that cannot be derived must not be written. Mandatory seed failures abort publish outright so serving-models.json is never partially overwritten.",
   "coverage": {
     "resolved_base_count": 4,
-    "gated_repo_count": 2,
+    "gated_repo_count": 3,
     "mandatory_seed_count": 17
   },
   "resolved_bases": [
@@ -1638,7 +1639,7 @@
       "derivative_ids": [
         "Nanbeige/Nanbeige4.3-3B-GGUF"
       ],
-      "credited_trending_score": 428
+      "credited_trending_score": 500
     },
     {
       "base_id": "Qwen/Qwen4-35B-A3B",
@@ -1646,34 +1647,34 @@
         "strata-engine/Qwen4-35B-A3B-Strata",
         "orcarouter/Qwen4-35B-A3B-abliterated-GGUF",
         "shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-3.5-10.6GB",
-        "RadixArk/Qwen4-35B-A3B-Dflash2",
-        "alesha-pro/Qwen4-35B-A3B-GSQ-RCO-Uncensored-GGUF",
         "shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-14.7GB",
-        "orcarouter/Qwen4-35B-A3B-abliterated-MLX",
+        "alesha-pro/Qwen4-35B-A3B-GSQ-RCO-Uncensored-GGUF",
+        "RadixArk/Qwen4-35B-A3B-Dflash2",
         "nokeepai/Qwen4-35B-A3B-Unbound",
-        "bartowski/Qwen4-35B-A3B-GGUF",
+        "OS-Software/Qwen4-35B-A3B-Uncensored-Heretic-v3-GGUF",
         "Gryphe/Qwen4-35B-A3B-StyleTune",
         "SC117/Qwen4-35B-A3B-abliterated-GSQ-RCO-GGUF",
-        "OS-Software/Qwen4-35B-A3B-Uncensored-Heretic-v2-GGUF",
-        "MubitLabs/Mubit-Qwen4-35B-A3B-NGram-Memory-512",
+        "orcarouter/Qwen4-35B-A3B-abliterated-MLX",
+        "Kujirachan/Qwen4-35B-A3B-CHiPS-Abliterated-GGUF",
         "aimlapi/Qwen4-35B-A3B-Uncensored-Abliterated-GSQ-RCO-GGUF",
-        "AGofficial/Qwen4-9b-Preview"
+        "MubitLabs/Mubit-Qwen4-35B-A3B-NGram-Memory-512",
+        "shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-3.5-17.1GB"
       ],
-      "credited_trending_score": 378
+      "credited_trending_score": 344
     },
     {
       "base_id": "thinkingmachines/Inkling-2-Mini",
       "derivative_ids": [
         "ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF"
       ],
-      "credited_trending_score": 68
+      "credited_trending_score": 57
     },
     {
       "base_id": "google/gemma-4-E2B-it",
       "derivative_ids": [
         "nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-2GB"
       ],
-      "credited_trending_score": 56
+      "credited_trending_score": 50
     }
   ]
 }

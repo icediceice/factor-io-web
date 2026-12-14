@@ -1,14 +1,14 @@
 {
   "schema": "factor-io.tco-manifest/1.0.0",
-  "refresh_id": "refresh-1797056444036",
-  "generated_at": "2026-12-12T06:20:44.036Z",
-  "snapshot_digest": "931f41a385cd05d6",
+  "refresh_id": "refresh-1797228543197",
+  "generated_at": "2026-12-14T06:09:03.197Z",
+  "snapshot_digest": "23e70ff9c30a3fc0",
   "resources": {
     "catalog": {
       "kind": "external",
-      "path": "catalog-931f41a385cd05d6.json",
-      "digest": "931f41a385cd05d6",
-      "bytes": 5257033
+      "path": "catalog-23e70ff9c30a3fc0.json",
+      "digest": "23e70ff9c30a3fc0",
+      "bytes": 5257796
     },
     "fx": {
       "kind": "external",
@@ -21,9 +21,9 @@
     "openrouter": {
       "source_id": "openrouter",
       "status": "fresh",
-      "observed_at": "2026-12-12T06:20:44.036Z",
-      "last_success_at": "2026-12-12T06:20:44.036Z",
-      "expires_at": "2026-12-15T06:20:44.036Z",
+      "observed_at": "2026-12-14T06:09:03.197Z",
+      "last_success_at": "2026-12-14T06:09:03.197Z",
+      "expires_at": "2026-12-17T06:09:03.197Z",
       "root_digest": "b921e4014a6a051a",
       "record_count": 440,
       "missing_streak": 0
@@ -31,18 +31,18 @@
     "litellm": {
       "source_id": "litellm",
       "status": "fresh",
-      "observed_at": "2026-12-12T06:20:44.036Z",
-      "last_success_at": "2026-12-12T06:20:44.036Z",
-      "expires_at": "2026-12-15T06:20:44.036Z",
-      "root_digest": "f229ff7b20668b89",
-      "record_count": 4736,
+      "observed_at": "2026-12-14T06:09:03.197Z",
+      "last_success_at": "2026-12-14T06:09:03.197Z",
+      "expires_at": "2026-12-17T06:09:03.197Z",
+      "root_digest": "f26a78d813f21c08",
+      "record_count": 4737,
       "missing_streak": 0
     },
     "fx": {
       "source_id": "fx",
       "status": "fresh",
       "observed_at": "2026-12-11T00:00:00.000Z",
-      "last_success_at": "2026-12-12T06:21:20.974Z",
+      "last_success_at": "2026-12-14T06:09:35.756Z",
       "expires_at": "2026-12-18T23:59:59.999Z",
       "root_digest": "a39d6b3703413864",
       "record_count": 1,
@@ -49121,6 +49121,17 @@
       ]
     },
     {
+      "id": "litellm:resetdata/deepseek/deepseek-v4.1-flash",
+      "name": "resetdata/deepseek/deepseek-v4.1-flash",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
       "id": "litellm:resetdata/google/gemma-4-26b-a4b-it",
       "name": "resetdata/google/gemma-4-26b-a4b-it",
       "tariff": "token",
@@ -61075,7 +61086,8 @@
       "state": "active",
       "meters": [
         "input",
-        "output"
+        "output",
+        "web_search"
       ]
     },
     {
@@ -62198,8 +62210,7 @@
       "state": "active",
       "meters": [
         "input",
-        "output",
-        "cache_read"
+        "output"
       ]
     },
     {

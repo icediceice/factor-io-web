@@ -1,19 +1,19 @@
 {
   "schema": "factor-io.tco-manifest/1.0.0",
-  "refresh_id": "refresh-1797228543197",
-  "generated_at": "2026-12-14T06:09:03.197Z",
-  "snapshot_digest": "23e70ff9c30a3fc0",
+  "refresh_id": "refresh-1797315281317",
+  "generated_at": "2026-12-15T06:14:41.317Z",
+  "snapshot_digest": "c1df6e5b8b60c9f4",
   "resources": {
     "catalog": {
       "kind": "external",
-      "path": "catalog-23e70ff9c30a3fc0.json",
-      "digest": "23e70ff9c30a3fc0",
-      "bytes": 5257796
+      "path": "catalog-c1df6e5b8b60c9f4.json",
+      "digest": "c1df6e5b8b60c9f4",
+      "bytes": 5259300
     },
     "fx": {
       "kind": "external",
       "path": "fx.json",
-      "digest": "a39d6b3703413864",
+      "digest": "09583c021055b6ea",
       "bytes": 377
     }
   },
@@ -21,19 +21,19 @@
     "openrouter": {
       "source_id": "openrouter",
       "status": "fresh",
-      "observed_at": "2026-12-14T06:09:03.197Z",
-      "last_success_at": "2026-12-14T06:09:03.197Z",
-      "expires_at": "2026-12-17T06:09:03.197Z",
-      "root_digest": "b921e4014a6a051a",
-      "record_count": 440,
+      "observed_at": "2026-12-15T06:14:41.317Z",
+      "last_success_at": "2026-12-15T06:14:41.317Z",
+      "expires_at": "2026-12-18T06:14:41.317Z",
+      "root_digest": "ab4897160f50faee",
+      "record_count": 443,
       "missing_streak": 0
     },
     "litellm": {
       "source_id": "litellm",
       "status": "fresh",
-      "observed_at": "2026-12-14T06:09:03.197Z",
-      "last_success_at": "2026-12-14T06:09:03.197Z",
-      "expires_at": "2026-12-17T06:09:03.197Z",
+      "observed_at": "2026-12-15T06:14:41.317Z",
+      "last_success_at": "2026-12-15T06:14:41.317Z",
+      "expires_at": "2026-12-18T06:14:41.317Z",
       "root_digest": "f26a78d813f21c08",
       "record_count": 4737,
       "missing_streak": 0
@@ -41,10 +41,10 @@
     "fx": {
       "source_id": "fx",
       "status": "fresh",
-      "observed_at": "2026-12-11T00:00:00.000Z",
-      "last_success_at": "2026-12-14T06:09:35.756Z",
-      "expires_at": "2026-12-18T23:59:59.999Z",
-      "root_digest": "a39d6b3703413864",
+      "observed_at": "2026-12-14T00:00:00.000Z",
+      "last_success_at": "2026-12-15T06:15:15.266Z",
+      "expires_at": "2026-12-21T23:59:59.999Z",
+      "root_digest": "09583c021055b6ea",
       "record_count": 1,
       "origin": "snapshot",
       "integrity": "digest-pinned"
@@ -44766,17 +44766,6 @@
       ]
     },
     {
-      "id": "litellm:opencode_go/beam-free",
-      "name": "opencode_go/beam-free",
-      "tariff": "token",
-      "state": "suspect_missing",
-      "meters": [
-        "input",
-        "output",
-        "cache_read"
-      ]
-    },
-    {
       "id": "litellm:opencode_go/claude-haiku-5-5",
       "name": "opencode_go/claude-haiku-5-5",
       "tariff": "token",
@@ -44830,17 +44819,6 @@
       ]
     },
     {
-      "id": "litellm:opencode_go/glm-5.2",
-      "name": "opencode_go/glm-5.2",
-      "tariff": "token",
-      "state": "suspect_missing",
-      "meters": [
-        "input",
-        "output",
-        "cache_read"
-      ]
-    },
-    {
       "id": "litellm:opencode_go/glm-5.3",
       "name": "opencode_go/glm-5.3",
       "tariff": "token",
@@ -44874,17 +44852,6 @@
       ]
     },
     {
-      "id": "litellm:opencode_go/hy3",
-      "name": "opencode_go/hy3",
-      "tariff": "token",
-      "state": "suspect_missing",
-      "meters": [
-        "input",
-        "output",
-        "cache_read"
-      ]
-    },
-    {
       "id": "litellm:opencode_go/hy4",
       "name": "opencode_go/hy4",
       "tariff": "token",
@@ -44900,28 +44867,6 @@
       "name": "opencode_go/hy4-flash",
       "tariff": "token",
       "state": "active",
-      "meters": [
-        "input",
-        "output",
-        "cache_read"
-      ]
-    },
-    {
-      "id": "litellm:opencode_go/hy4-preview",
-      "name": "opencode_go/hy4-preview",
-      "tariff": "token",
-      "state": "suspect_missing",
-      "meters": [
-        "input",
-        "output",
-        "cache_read"
-      ]
-    },
-    {
-      "id": "litellm:opencode_go/kimi-k2.7-code",
-      "name": "opencode_go/kimi-k2.7-code",
-      "tariff": "token",
-      "state": "suspect_missing",
       "meters": [
         "input",
         "output",
@@ -44953,17 +44898,6 @@
       ]
     },
     {
-      "id": "litellm:opencode_go/longcat-2.0",
-      "name": "opencode_go/longcat-2.0",
-      "tariff": "token",
-      "state": "suspect_missing",
-      "meters": [
-        "input",
-        "output",
-        "cache_read"
-      ]
-    },
-    {
       "id": "litellm:opencode_go/longcat-2.5",
       "name": "opencode_go/longcat-2.5",
       "tariff": "token",
@@ -44973,39 +44907,6 @@
         "output",
         "cache_read",
         "cache_write"
-      ]
-    },
-    {
-      "id": "litellm:opencode_go/longcat-2.5-preview-free",
-      "name": "opencode_go/longcat-2.5-preview-free",
-      "tariff": "token",
-      "state": "suspect_missing",
-      "meters": [
-        "input",
-        "output",
-        "cache_read"
-      ]
-    },
-    {
-      "id": "litellm:opencode_go/mimo-v2.5",
-      "name": "opencode_go/mimo-v2.5",
-      "tariff": "token",
-      "state": "suspect_missing",
-      "meters": [
-        "input",
-        "output",
-        "cache_read"
-      ]
-    },
-    {
-      "id": "litellm:opencode_go/mimo-v2.5-pro",
-      "name": "opencode_go/mimo-v2.5-pro",
-      "tariff": "token",
-      "state": "suspect_missing",
-      "meters": [
-        "input",
-        "output",
-        "cache_read"
       ]
     },
     {
@@ -45131,17 +45032,6 @@
       "name": "opencode_go/step-5",
       "tariff": "token",
       "state": "active",
-      "meters": [
-        "input",
-        "output",
-        "cache_read"
-      ]
-    },
-    {
-      "id": "litellm:opencode_go/step-5-preview",
-      "name": "opencode_go/step-5-preview",
-      "tariff": "token",
-      "state": "suspect_missing",
       "meters": [
         "input",
         "output",
@@ -59206,6 +59096,28 @@
       ]
     },
     {
+      "id": "openrouter:deepseek/deepseek-v4.1-flash-1214",
+      "name": "DeepSeek: DeepSeek V4.1 Flash 1214",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "input",
+        "output",
+        "cache_read"
+      ]
+    },
+    {
+      "id": "openrouter:deepseek/deepseek-v4.1-flash-1214:batch",
+      "name": "DeepSeek: DeepSeek V4.1 Flash 1214 (batch)",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "input",
+        "output",
+        "cache_read"
+      ]
+    },
+    {
       "id": "openrouter:deepseek/deepseek-v4.1-flash:batch",
       "name": "DeepSeek: DeepSeek V4.1 Flash (batch)",
       "tariff": "token",
@@ -59950,7 +59862,8 @@
       "state": "active",
       "meters": [
         "input",
-        "output"
+        "output",
+        "request"
       ]
     },
     {
@@ -59960,7 +59873,8 @@
       "state": "active",
       "meters": [
         "input",
-        "output"
+        "output",
+        "request"
       ]
     },
     {
@@ -59987,17 +59901,6 @@
     {
       "id": "openrouter:inclusionai/ling-3.0-flash",
       "name": "inclusionAI: Ling 3.0 Flash",
-      "tariff": "token",
-      "state": "active",
-      "meters": [
-        "input",
-        "output",
-        "cache_read"
-      ]
-    },
-    {
-      "id": "openrouter:inclusionai/ling-3.0-flash-vl",
-      "name": "inclusionAI: Ling 3.0 Flash VL",
       "tariff": "token",
       "state": "active",
       "meters": [
@@ -62651,17 +62554,6 @@
       ]
     },
     {
-      "id": "openrouter:tencent/hy3",
-      "name": "Tencent: Hy3",
-      "tariff": "token",
-      "state": "suspect_missing",
-      "meters": [
-        "input",
-        "output",
-        "cache_read"
-      ]
-    },
-    {
       "id": "openrouter:tencent/hy4",
       "name": "Tencent: Hy4",
       "tariff": "token",
@@ -63206,6 +63098,16 @@
       ]
     },
     {
+      "id": "openrouter:z-ai/glm-5.3:free",
+      "name": "Z.ai: GLM 5.3 (free)",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "input",
+        "output"
+      ]
+    },
+    {
       "id": "openrouter:z-ai/glm-5.4",
       "name": "Z.ai: GLM 5.4",
       "tariff": "token",
@@ -63268,7 +63170,7 @@
       {
         "offer": "openrouter:~deepseek/deepseek-flash-latest",
         "rule": "alias_skipped",
-        "target": "deepseek/deepseek-v4.1-flash-1017"
+        "target": "deepseek/deepseek-v4.1-flash-1214"
       },
       {
         "offer": "openrouter:~deepseek/deepseek-flash-latest:tee",
@@ -63309,6 +63211,11 @@
         "offer": "openrouter:~z-ai/glm-latest",
         "rule": "alias_skipped",
         "target": "z-ai/glm-5.4"
+      },
+      {
+        "offer": "openrouter:~z-ai/glm-latest:free",
+        "rule": "alias_skipped",
+        "target": "z-ai/glm-5.3"
       },
       {
         "offer": "openrouter:~deepseek/deepseek-v4-flash-latest",
@@ -77837,6 +77744,16 @@
         "offer": "litellm:vertex_ai/gemini-nano-banana-3",
         "rule": "skipped_out_of_scope_mode",
         "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:vertex_ai/gemini-transcribe-1",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "audio_transcription"
+      },
+      {
+        "offer": "litellm:vertex_ai/gemini-transcribe-live-1",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "audio_transcription"
       },
       {
         "offer": "litellm:fal_ai/google/nano-banana-3",

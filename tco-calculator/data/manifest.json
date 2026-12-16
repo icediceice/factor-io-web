@@ -1,19 +1,19 @@
 {
   "schema": "factor-io.tco-manifest/1.0.0",
-  "refresh_id": "refresh-1797315281317",
-  "generated_at": "2026-12-15T06:14:41.317Z",
-  "snapshot_digest": "c1df6e5b8b60c9f4",
+  "refresh_id": "refresh-1797401864816",
+  "generated_at": "2026-12-16T06:17:44.816Z",
+  "snapshot_digest": "b79edaae702faf6d",
   "resources": {
     "catalog": {
       "kind": "external",
-      "path": "catalog-c1df6e5b8b60c9f4.json",
-      "digest": "c1df6e5b8b60c9f4",
-      "bytes": 5259300
+      "path": "catalog-b79edaae702faf6d.json",
+      "digest": "b79edaae702faf6d",
+      "bytes": 5290506
     },
     "fx": {
       "kind": "external",
       "path": "fx.json",
-      "digest": "09583c021055b6ea",
+      "digest": "1773a4ba0f1aa7a6",
       "bytes": 377
     }
   },
@@ -21,30 +21,30 @@
     "openrouter": {
       "source_id": "openrouter",
       "status": "fresh",
-      "observed_at": "2026-12-15T06:14:41.317Z",
-      "last_success_at": "2026-12-15T06:14:41.317Z",
-      "expires_at": "2026-12-18T06:14:41.317Z",
-      "root_digest": "ab4897160f50faee",
-      "record_count": 443,
+      "observed_at": "2026-12-16T06:17:44.816Z",
+      "last_success_at": "2026-12-16T06:17:44.816Z",
+      "expires_at": "2026-12-19T06:17:44.816Z",
+      "root_digest": "f978c3aaa0cec136",
+      "record_count": 446,
       "missing_streak": 0
     },
     "litellm": {
       "source_id": "litellm",
       "status": "fresh",
-      "observed_at": "2026-12-15T06:14:41.317Z",
-      "last_success_at": "2026-12-15T06:14:41.317Z",
-      "expires_at": "2026-12-18T06:14:41.317Z",
-      "root_digest": "f26a78d813f21c08",
-      "record_count": 4737,
+      "observed_at": "2026-12-16T06:17:44.816Z",
+      "last_success_at": "2026-12-16T06:17:44.816Z",
+      "expires_at": "2026-12-19T06:17:44.816Z",
+      "root_digest": "b81eb964bb0a70fe",
+      "record_count": 4763,
       "missing_streak": 0
     },
     "fx": {
       "source_id": "fx",
       "status": "fresh",
-      "observed_at": "2026-12-14T00:00:00.000Z",
-      "last_success_at": "2026-12-15T06:15:15.266Z",
-      "expires_at": "2026-12-21T23:59:59.999Z",
-      "root_digest": "09583c021055b6ea",
+      "observed_at": "2026-12-15T00:00:00.000Z",
+      "last_success_at": "2026-12-16T06:18:18.199Z",
+      "expires_at": "2026-12-22T23:59:59.999Z",
+      "root_digest": "1773a4ba0f1aa7a6",
       "record_count": 1,
       "origin": "snapshot",
       "integrity": "digest-pinned"
@@ -2316,6 +2316,22 @@
       ]
     },
     {
+      "id": "litellm:azure/apac/gpt-6.3-astra",
+      "name": "azure/apac/gpt-6.3-astra",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "cache_write|>272000",
+        "cache_read",
+        "cache_read|>272000",
+        "input",
+        "input|>272000",
+        "output",
+        "output|>272000"
+      ]
+    },
+    {
       "id": "litellm:azure/chat-latest",
       "name": "azure/chat-latest",
       "tariff": "token",
@@ -2972,6 +2988,22 @@
     {
       "id": "litellm:azure/eu/gpt-6.2-sol",
       "name": "azure/eu/gpt-6.2-sol",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "cache_write|>272000",
+        "cache_read",
+        "cache_read|>272000",
+        "input",
+        "input|>272000",
+        "output",
+        "output|>272000"
+      ]
+    },
+    {
+      "id": "litellm:azure/eu/gpt-6.3-astra",
+      "name": "azure/eu/gpt-6.3-astra",
       "tariff": "token",
       "state": "active",
       "meters": [
@@ -4396,6 +4428,22 @@
       ]
     },
     {
+      "id": "litellm:azure/gpt-6.3-astra",
+      "name": "azure/gpt-6.3-astra",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "cache_write|>272000",
+        "cache_read",
+        "cache_read|>272000",
+        "input",
+        "input|>272000",
+        "output",
+        "output|>272000"
+      ]
+    },
+    {
       "id": "litellm:azure/gpt-audio",
       "name": "azure/gpt-audio",
       "tariff": "token",
@@ -5495,6 +5543,22 @@
       ]
     },
     {
+      "id": "litellm:azure/us/gpt-6.3-astra",
+      "name": "azure/us/gpt-6.3-astra",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "cache_write|>272000",
+        "cache_read",
+        "cache_read|>272000",
+        "input",
+        "input|>272000",
+        "output",
+        "output|>272000"
+      ]
+    },
+    {
       "id": "litellm:azure/us/gpt-chat-latest",
       "name": "azure/us/gpt-chat-latest",
       "tariff": "token",
@@ -5845,6 +5909,17 @@
     {
       "id": "litellm:azure_ai/FW-Kimi-K3",
       "name": "azure_ai/FW-Kimi-K3",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:azure_ai/FW-Kimi-K3.1-Pro",
+      "name": "azure_ai/FW-Kimi-K3.1-Pro",
       "tariff": "token",
       "state": "active",
       "meters": [
@@ -7229,6 +7304,17 @@
     {
       "id": "litellm:baseten/deepseek-ai/DeepSeek-V4.1-Flash-1017-Fast",
       "name": "baseten/deepseek-ai/DeepSeek-V4.1-Flash-1017-Fast",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:baseten/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "name": "baseten/deepseek-ai/DeepSeek-V4.1-Flash-1214",
       "tariff": "token",
       "state": "active",
       "meters": [
@@ -23638,6 +23724,32 @@
       ]
     },
     {
+      "id": "litellm:databricks/databricks-deepseek-v4-1-flash-1017-fast",
+      "name": "databricks/databricks-deepseek-v4-1-flash-1017-fast",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "cache_read",
+        "input",
+        "op_dbu_in",
+        "output",
+        "op_dbu_out"
+      ]
+    },
+    {
+      "id": "litellm:databricks/databricks-deepseek-v4-1-flash-1214",
+      "name": "databricks/databricks-deepseek-v4-1-flash-1214",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
       "id": "litellm:databricks/databricks-deepseek-v4-flash-0731",
       "name": "databricks/databricks-deepseek-v4-flash-0731",
       "tariff": "token",
@@ -24663,6 +24775,30 @@
         "output|>272000|tier=priority",
         "output|tier=priority",
         "op_dbu_out"
+      ]
+    },
+    {
+      "id": "litellm:databricks/system.ai.gpt-6-3-astra",
+      "name": "databricks/system.ai.gpt-6-3-astra",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "cache_write|>272000",
+        "cache_write|>272000|tier=priority",
+        "cache_write|tier=priority",
+        "cache_read",
+        "cache_read|>272000",
+        "cache_read|>272000|tier=priority",
+        "cache_read|tier=priority",
+        "input",
+        "input|>272000",
+        "input|>272000|tier=priority",
+        "input|tier=priority",
+        "output",
+        "output|>272000",
+        "output|>272000|tier=priority",
+        "output|tier=priority"
       ]
     },
     {
@@ -26468,13 +26604,25 @@
       ]
     },
     {
+      "id": "litellm:empiriolabs/deepseek-v4-1-flash-1214",
+      "name": "empiriolabs/deepseek-v4-1-flash-1214",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "input",
+        "output",
+        "cache_read"
+      ]
+    },
+    {
       "id": "litellm:empiriolabs/deepseek-v4-flash-0731",
       "name": "empiriolabs/deepseek-v4-flash-0731",
       "tariff": "token",
       "state": "active",
       "meters": [
         "input",
-        "output"
+        "output",
+        "cache_read"
       ]
     },
     {
@@ -26484,7 +26632,8 @@
       "state": "active",
       "meters": [
         "input",
-        "output"
+        "output",
+        "cache_read"
       ]
     },
     {
@@ -26494,7 +26643,8 @@
       "state": "active",
       "meters": [
         "input",
-        "output"
+        "output",
+        "cache_read"
       ]
     },
     {
@@ -26504,7 +26654,8 @@
       "state": "active",
       "meters": [
         "input",
-        "output"
+        "output",
+        "cache_read"
       ]
     },
     {
@@ -26514,7 +26665,8 @@
       "state": "active",
       "meters": [
         "input",
-        "output"
+        "output",
+        "cache_read"
       ]
     },
     {
@@ -26535,7 +26687,8 @@
       "state": "active",
       "meters": [
         "input",
-        "output"
+        "output",
+        "cache_read"
       ]
     },
     {
@@ -26666,7 +26819,8 @@
       "state": "active",
       "meters": [
         "input",
-        "output"
+        "output",
+        "cache_read"
       ]
     },
     {
@@ -26676,7 +26830,8 @@
       "state": "active",
       "meters": [
         "input",
-        "output"
+        "output",
+        "cache_read"
       ]
     },
     {
@@ -26687,6 +26842,17 @@
       "meters": [
         "input",
         "output"
+      ]
+    },
+    {
+      "id": "litellm:empiriolabs/glm-5-4",
+      "name": "empiriolabs/glm-5-4",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "input",
+        "output",
+        "cache_read"
       ]
     },
     {
@@ -26707,7 +26873,8 @@
       "state": "active",
       "meters": [
         "input",
-        "output"
+        "output",
+        "cache_read"
       ]
     },
     {
@@ -26717,7 +26884,8 @@
       "state": "active",
       "meters": [
         "input",
-        "output"
+        "output",
+        "cache_read"
       ]
     },
     {
@@ -26738,7 +26906,8 @@
       "state": "active",
       "meters": [
         "input",
-        "output"
+        "output",
+        "cache_read"
       ]
     },
     {
@@ -26759,7 +26928,8 @@
       "state": "active",
       "meters": [
         "input",
-        "output"
+        "output",
+        "cache_read"
       ]
     },
     {
@@ -26769,7 +26939,8 @@
       "state": "active",
       "meters": [
         "input",
-        "output"
+        "output",
+        "cache_read"
       ]
     },
     {
@@ -26779,14 +26950,15 @@
       "state": "active",
       "meters": [
         "input",
-        "output"
+        "output",
+        "cache_read"
       ]
     },
     {
       "id": "litellm:empiriolabs/minimax-m2-7",
       "name": "empiriolabs/minimax-m2-7",
       "tariff": "token",
-      "state": "active",
+      "state": "suspect_missing",
       "meters": [
         "input",
         "output",
@@ -26797,7 +26969,7 @@
       "id": "litellm:empiriolabs/minimax-m2-7-highspeed",
       "name": "empiriolabs/minimax-m2-7-highspeed",
       "tariff": "token",
-      "state": "active",
+      "state": "suspect_missing",
       "meters": [
         "input",
         "output",
@@ -26844,6 +27016,28 @@
       ]
     },
     {
+      "id": "litellm:empiriolabs/minimax-m4",
+      "name": "empiriolabs/minimax-m4",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "input",
+        "output",
+        "cache_read"
+      ]
+    },
+    {
+      "id": "litellm:empiriolabs/minimax-m4-highspeed",
+      "name": "empiriolabs/minimax-m4-highspeed",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "input",
+        "output",
+        "cache_read"
+      ]
+    },
+    {
       "id": "litellm:empiriolabs/mistral-small-4",
       "name": "empiriolabs/mistral-small-4",
       "tariff": "token",
@@ -26851,6 +27045,17 @@
       "meters": [
         "input",
         "output"
+      ]
+    },
+    {
+      "id": "litellm:empiriolabs/muse-ember-1-1",
+      "name": "empiriolabs/muse-ember-1-1",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "input",
+        "output",
+        "cache_read"
       ]
     },
     {
@@ -26937,7 +27142,8 @@
       "state": "active",
       "meters": [
         "input",
-        "output"
+        "output",
+        "cache_read"
       ]
     },
     {
@@ -26993,6 +27199,16 @@
     {
       "id": "litellm:empiriolabs/perplexity-sonar-reasoning-pro",
       "name": "empiriolabs/perplexity-sonar-reasoning-pro",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:empiriolabs/qwen-audio-3-1-understanding",
+      "name": "empiriolabs/qwen-audio-3-1-understanding",
       "tariff": "token",
       "state": "active",
       "meters": [
@@ -27250,7 +27466,8 @@
       "state": "active",
       "meters": [
         "input",
-        "output"
+        "output",
+        "cache_read"
       ]
     },
     {
@@ -27260,7 +27477,8 @@
       "state": "active",
       "meters": [
         "input",
-        "output"
+        "output",
+        "cache_read"
       ]
     },
     {
@@ -27272,7 +27490,9 @@
         "input",
         "output",
         "input|>256000",
-        "output|>256000"
+        "output|>256000",
+        "cache_read|>256000",
+        "cache_read"
       ]
     },
     {
@@ -27307,7 +27527,8 @@
       "state": "active",
       "meters": [
         "input",
-        "output"
+        "output",
+        "cache_read"
       ]
     },
     {
@@ -27317,7 +27538,8 @@
       "state": "active",
       "meters": [
         "input",
-        "output"
+        "output",
+        "cache_read"
       ]
     },
     {
@@ -27327,7 +27549,8 @@
       "state": "active",
       "meters": [
         "input",
-        "output"
+        "output",
+        "cache_read"
       ]
     },
     {
@@ -27337,7 +27560,8 @@
       "state": "active",
       "meters": [
         "input",
-        "output"
+        "output",
+        "cache_read"
       ]
     },
     {
@@ -27347,7 +27571,30 @@
       "state": "active",
       "meters": [
         "input",
-        "output"
+        "output",
+        "cache_read"
+      ]
+    },
+    {
+      "id": "litellm:empiriolabs/qwen4-35b-a3b",
+      "name": "empiriolabs/qwen4-35b-a3b",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "input",
+        "output",
+        "cache_read"
+      ]
+    },
+    {
+      "id": "litellm:empiriolabs/qwen4-max",
+      "name": "empiriolabs/qwen4-max",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "input",
+        "output",
+        "cache_read"
       ]
     },
     {
@@ -27359,7 +27606,9 @@
         "input",
         "output",
         "input|>128000",
-        "output|>128000"
+        "output|>128000",
+        "cache_read|>128000",
+        "cache_read"
       ]
     },
     {
@@ -27371,7 +27620,9 @@
         "input",
         "output",
         "input|>128000",
-        "output|>128000"
+        "output|>128000",
+        "cache_read|>128000",
+        "cache_read"
       ]
     },
     {
@@ -27383,7 +27634,9 @@
         "input",
         "output",
         "input|>128000",
-        "output|>128000"
+        "output|>128000",
+        "cache_read|>128000",
+        "cache_read"
       ]
     },
     {
@@ -27395,7 +27648,9 @@
         "input",
         "output",
         "input|>128000",
-        "output|>128000"
+        "output|>128000",
+        "cache_read|>128000",
+        "cache_read"
       ]
     },
     {
@@ -27405,7 +27660,8 @@
       "state": "active",
       "meters": [
         "input",
-        "output"
+        "output",
+        "cache_read"
       ]
     },
     {
@@ -27433,6 +27689,17 @@
     {
       "id": "litellm:empiriolabs/step-3-7-flash",
       "name": "empiriolabs/step-3-7-flash",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "input",
+        "output",
+        "cache_read"
+      ]
+    },
+    {
+      "id": "litellm:empiriolabs/step-5",
+      "name": "empiriolabs/step-5",
       "tariff": "token",
       "state": "active",
       "meters": [
@@ -28524,6 +28791,20 @@
     {
       "id": "litellm:fireworks_ai/accounts/fireworks/models/deepseek-v4p1-flash-1017-us",
       "name": "fireworks_ai/accounts/fireworks/models/deepseek-v4p1-flash-1017-us",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "cache_read|tier=priority",
+        "input",
+        "input|tier=priority",
+        "output",
+        "output|tier=priority"
+      ]
+    },
+    {
+      "id": "litellm:fireworks_ai/accounts/fireworks/models/deepseek-v4p1-flash-1214",
+      "name": "fireworks_ai/accounts/fireworks/models/deepseek-v4p1-flash-1214",
       "tariff": "token",
       "state": "active",
       "meters": [
@@ -30876,6 +31157,53 @@
     {
       "id": "litellm:fireworks_ai/accounts/fireworks/routers/deepseek-v4p1-flash-1017-us-spot",
       "name": "fireworks_ai/accounts/fireworks/routers/deepseek-v4p1-flash-1017-us-spot",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:fireworks_ai/accounts/fireworks/routers/deepseek-v4p1-flash-1214-spot",
+      "name": "fireworks_ai/accounts/fireworks/routers/deepseek-v4p1-flash-1214-spot",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:fireworks_ai/accounts/fireworks/routers/deepseek-v4p1-flash-1214-ultrafast",
+      "name": "fireworks_ai/accounts/fireworks/routers/deepseek-v4p1-flash-1214-ultrafast",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:fireworks_ai/accounts/fireworks/routers/deepseek-v4p1-flash-1214-us",
+      "name": "fireworks_ai/accounts/fireworks/routers/deepseek-v4p1-flash-1214-us",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "cache_read|tier=priority",
+        "input",
+        "input|tier=priority",
+        "output",
+        "output|tier=priority"
+      ]
+    },
+    {
+      "id": "litellm:fireworks_ai/accounts/fireworks/routers/deepseek-v4p1-flash-1214-us-spot",
+      "name": "fireworks_ai/accounts/fireworks/routers/deepseek-v4p1-flash-1214-us-spot",
       "tariff": "token",
       "state": "active",
       "meters": [
@@ -33314,6 +33642,17 @@
       ]
     },
     {
+      "id": "litellm:gemini/lyria-4",
+      "name": "gemini/lyria-4",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "input",
+        "image_out",
+        "output"
+      ]
+    },
+    {
       "id": "litellm:gemini/lyria-realtime-exp",
       "name": "gemini/lyria-realtime-exp",
       "tariff": "token",
@@ -33641,6 +33980,19 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:github_copilot/kimi-k3.1-pro",
+      "name": "github_copilot/kimi-k3.1-pro",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "cache_write|age=1hr",
         "cache_read",
         "input",
         "output"
@@ -37684,6 +38036,24 @@
       ]
     },
     {
+      "id": "litellm:in.anthropic.claude-haiku-5-5",
+      "name": "in.anthropic.claude-haiku-5-5",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "cache_write|>100000",
+        "cache_write|age=1hr",
+        "cache_write|>100000|age=1hr",
+        "cache_read",
+        "cache_read|>100000",
+        "input",
+        "input|>100000",
+        "output",
+        "output|>100000"
+      ]
+    },
+    {
       "id": "litellm:in.anthropic.claude-opus-5",
       "name": "in.anthropic.claude-opus-5",
       "tariff": "token",
@@ -39912,6 +40282,17 @@
     {
       "id": "litellm:lyceum/deepseek/deepseek-v4.1-flash-1017",
       "name": "lyceum/deepseek/deepseek-v4.1-flash-1017",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:lyceum/deepseek/deepseek-v4.1-flash-1214",
+      "name": "lyceum/deepseek/deepseek-v4.1-flash-1214",
       "tariff": "token",
       "state": "active",
       "meters": [
@@ -59878,6 +60259,17 @@
       ]
     },
     {
+      "id": "openrouter:google/lyria-4",
+      "name": "Google: Lyria 4",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "input",
+        "output",
+        "request"
+      ]
+    },
+    {
       "id": "openrouter:gryphe/mythomax-l2-13b",
       "name": "MythoMax 13B",
       "tariff": "token",
@@ -59962,6 +60354,16 @@
         "input",
         "output",
         "cache_read"
+      ]
+    },
+    {
+      "id": "openrouter:juice/juice-1",
+      "name": "MagicPath: Juice 1",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "input",
+        "output"
       ]
     },
     {
@@ -60078,19 +60480,7 @@
       "meters": [
         "input",
         "output",
-        "web_search",
-        "cache_read",
-        "cache_write"
-      ]
-    },
-    {
-      "id": "openrouter:meta/muse-ember-1.1:free",
-      "name": "Meta: Muse Ember 1.1 (free)",
-      "tariff": "token",
-      "state": "active",
-      "meters": [
-        "input",
-        "output"
+        "cache_read"
       ]
     },
     {
@@ -62263,6 +62653,17 @@
       ]
     },
     {
+      "id": "openrouter:qwen/qwen3.8-flash-next",
+      "name": "Qwen: Qwen3.8 Flash Next",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "input",
+        "output",
+        "cache_read"
+      ]
+    },
+    {
       "id": "openrouter:qwen/qwen3.8-max-0902",
       "name": "Qwen: Qwen3.8 Max (0902)",
       "tariff": "token",
@@ -62484,6 +62885,16 @@
     {
       "id": "openrouter:scaledown/summarize",
       "name": "ScaleDown: Summarize",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "openrouter:scaledown/toolcall-fast:free",
+      "name": "ScaleDown: Toolcall Fast (free)",
       "tariff": "token",
       "state": "active",
       "meters": [
@@ -70516,6 +70927,16 @@
         "mode": "audio_transcription"
       },
       {
+        "offer": "litellm:zoom_ai/voice-agent",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "realtime"
+      },
+      {
+        "offer": "litellm:zoom_ai/voice-agent-byol",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "realtime"
+      },
+      {
         "offer": "litellm:zoom_ai/whisper",
         "rule": "skipped_out_of_scope_mode",
         "mode": "audio_transcription"
@@ -76621,6 +77042,26 @@
         "mode": "video_generation"
       },
       {
+        "offer": "litellm:fal_ai/kling/v4.5-preview/text-to-video",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "video_generation"
+      },
+      {
+        "offer": "litellm:fal_ai/kling/v4.5-preview/image-to-video",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "video_generation"
+      },
+      {
+        "offer": "litellm:fal_ai/pixverse/v7/text-to-video",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "video_generation"
+      },
+      {
+        "offer": "litellm:fal_ai/pixverse/v7/image-to-video",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "video_generation"
+      },
+      {
         "offer": "litellm:fal_ai/nvidia/cosmos-3-super/text-to-image",
         "rule": "skipped_out_of_scope_mode",
         "mode": "image_generation"
@@ -77869,6 +78310,66 @@
         "offer": "litellm:chatgpt/gpt-6.3-astra",
         "rule": "skipped_out_of_scope_mode",
         "mode": "responses"
+      },
+      {
+        "offer": "litellm:gpt-6-luna-healthcare",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "responses"
+      },
+      {
+        "offer": "litellm:gpt-6.1-terra-healthcare",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "responses"
+      },
+      {
+        "offer": "litellm:gpt-6.3-astra-healthcare",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "responses"
+      },
+      {
+        "offer": "litellm:github_copilot/gpt-6.3-astra",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "responses"
+      },
+      {
+        "offer": "litellm:replicate/google/gemini-transcribe-1",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "audio_transcription"
+      },
+      {
+        "offer": "litellm:replicate/pixverse/pixverse-v7",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "video_generation"
+      },
+      {
+        "offer": "litellm:bedrock_mantle/openai.gpt-6.3-astra",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "responses"
+      },
+      {
+        "offer": "litellm:runwayml/kling_4_5",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "video_generation"
+      },
+      {
+        "offer": "litellm:runwayml/pixverse_v7",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "video_generation"
+      },
+      {
+        "offer": "litellm:vertex_ai/gemini-decision-2",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "decisions"
+      },
+      {
+        "offer": "litellm:gemini/gemini-decision-2",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "decisions"
+      },
+      {
+        "offer": "litellm:replicate/kwaivgi/kling-v4.5-preview",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "video_generation"
       }
     ],
     "source_errors": {

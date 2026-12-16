@@ -3,9 +3,9 @@
   "source_id": "ecb",
   "source_url": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml",
   "retrieved_via": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml",
-  "observed_at": "2026-12-14",
-  "expires_at": "2026-12-21T23:59:59.999Z",
-  "eur_usd": "1.0754",
-  "eur_thb": "36.628",
+  "observed_at": "2026-12-15",
+  "expires_at": "2026-12-22T23:59:59.999Z",
+  "eur_usd": "1.0733",
+  "eur_thb": "36.460",
   "integrity": "digest-pinned"
 }

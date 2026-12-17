@@ -1,19 +1,19 @@
 {
   "schema": "factor-io.tco-manifest/1.0.0",
-  "refresh_id": "refresh-1797401864816",
-  "generated_at": "2026-12-16T06:17:44.816Z",
-  "snapshot_digest": "b79edaae702faf6d",
+  "refresh_id": "refresh-1797507134483",
+  "generated_at": "2026-12-17T11:32:14.483Z",
+  "snapshot_digest": "b34d09667facea6a",
   "resources": {
     "catalog": {
       "kind": "external",
-      "path": "catalog-b79edaae702faf6d.json",
-      "digest": "b79edaae702faf6d",
-      "bytes": 5290506
+      "path": "catalog-b34d09667facea6a.json",
+      "digest": "b34d09667facea6a",
+      "bytes": 5314515
     },
     "fx": {
       "kind": "external",
       "path": "fx.json",
-      "digest": "1773a4ba0f1aa7a6",
+      "digest": "133e4a42a4d29c41",
       "bytes": 377
     }
   },
@@ -21,30 +21,30 @@
     "openrouter": {
       "source_id": "openrouter",
       "status": "fresh",
-      "observed_at": "2026-12-16T06:17:44.816Z",
-      "last_success_at": "2026-12-16T06:17:44.816Z",
-      "expires_at": "2026-12-19T06:17:44.816Z",
-      "root_digest": "f978c3aaa0cec136",
-      "record_count": 446,
+      "observed_at": "2026-12-17T11:32:14.483Z",
+      "last_success_at": "2026-12-17T11:32:14.483Z",
+      "expires_at": "2026-12-20T11:32:14.483Z",
+      "root_digest": "0f4de8ce9612206f",
+      "record_count": 445,
       "missing_streak": 0
     },
     "litellm": {
       "source_id": "litellm",
       "status": "fresh",
-      "observed_at": "2026-12-16T06:17:44.816Z",
-      "last_success_at": "2026-12-16T06:17:44.816Z",
-      "expires_at": "2026-12-19T06:17:44.816Z",
-      "root_digest": "b81eb964bb0a70fe",
-      "record_count": 4763,
+      "observed_at": "2026-12-17T11:32:14.483Z",
+      "last_success_at": "2026-12-17T11:32:14.483Z",
+      "expires_at": "2026-12-20T11:32:14.483Z",
+      "root_digest": "99e98d96f5e8c821",
+      "record_count": 4786,
       "missing_streak": 0
     },
     "fx": {
       "source_id": "fx",
       "status": "fresh",
-      "observed_at": "2026-12-15T00:00:00.000Z",
-      "last_success_at": "2026-12-16T06:18:18.199Z",
-      "expires_at": "2026-12-22T23:59:59.999Z",
-      "root_digest": "1773a4ba0f1aa7a6",
+      "observed_at": "2026-12-16T00:00:00.000Z",
+      "last_success_at": "2026-12-17T11:32:47.234Z",
+      "expires_at": "2026-12-23T23:59:59.999Z",
+      "root_digest": "133e4a42a4d29c41",
       "record_count": 1,
       "origin": "snapshot",
       "integrity": "digest-pinned"
@@ -1703,6 +1703,304 @@
       "meters": [
         "input",
         "output"
+      ]
+    },
+    {
+      "id": "litellm:anthropic_google_cloud/claude-fable-5",
+      "name": "anthropic_google_cloud/claude-fable-5",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "cache_write|age=1hr",
+        "cache_write|tier=batches",
+        "cache_read",
+        "cache_read|tier=batches",
+        "input",
+        "input|tier=batches",
+        "output",
+        "output|tier=batches"
+      ]
+    },
+    {
+      "id": "litellm:anthropic_google_cloud/claude-fable-5-1",
+      "name": "anthropic_google_cloud/claude-fable-5-1",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "cache_write|age=1hr",
+        "cache_write|tier=batches",
+        "cache_read",
+        "cache_read|tier=batches",
+        "input",
+        "input|tier=batches",
+        "output",
+        "output|tier=batches"
+      ]
+    },
+    {
+      "id": "litellm:anthropic_google_cloud/claude-fable-5-2",
+      "name": "anthropic_google_cloud/claude-fable-5-2",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "cache_write|age=1hr",
+        "cache_write|tier=batches",
+        "cache_read",
+        "cache_read|tier=batches",
+        "input",
+        "input|tier=batches",
+        "output",
+        "output|tier=batches"
+      ]
+    },
+    {
+      "id": "litellm:anthropic_google_cloud/claude-haiku-4-5-20251001",
+      "name": "anthropic_google_cloud/claude-haiku-4-5-20251001",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "cache_write|age=1hr",
+        "cache_write|tier=batches",
+        "cache_read",
+        "cache_read|tier=batches",
+        "input",
+        "input|tier=batches",
+        "output",
+        "output|tier=batches"
+      ]
+    },
+    {
+      "id": "litellm:anthropic_google_cloud/claude-haiku-5-5",
+      "name": "anthropic_google_cloud/claude-haiku-5-5",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "input|>100000|tier=batches",
+        "output|>100000|tier=batches",
+        "cache_write|>100000|tier=batches",
+        "cache_read|>100000|tier=batches",
+        "cache_write",
+        "cache_write|age=1hr",
+        "cache_write|tier=batches",
+        "cache_read",
+        "cache_read|tier=batches",
+        "input",
+        "input|tier=batches",
+        "output",
+        "output|tier=batches",
+        "input|>100000",
+        "output|>100000",
+        "cache_write|>100000",
+        "cache_write|>100000|age=1hr",
+        "cache_read|>100000"
+      ]
+    },
+    {
+      "id": "litellm:anthropic_google_cloud/claude-mythos-5",
+      "name": "anthropic_google_cloud/claude-mythos-5",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "cache_write|age=1hr",
+        "cache_write|tier=batches",
+        "cache_read",
+        "cache_read|tier=batches",
+        "input",
+        "input|tier=batches",
+        "output",
+        "output|tier=batches"
+      ]
+    },
+    {
+      "id": "litellm:anthropic_google_cloud/claude-mythos-5-1",
+      "name": "anthropic_google_cloud/claude-mythos-5-1",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "cache_write|age=1hr",
+        "cache_write|tier=batches",
+        "cache_read",
+        "cache_read|tier=batches",
+        "input",
+        "input|tier=batches",
+        "output",
+        "output|tier=batches"
+      ]
+    },
+    {
+      "id": "litellm:anthropic_google_cloud/claude-mythos-5-2",
+      "name": "anthropic_google_cloud/claude-mythos-5-2",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "cache_write|age=1hr",
+        "cache_write|tier=batches",
+        "cache_read",
+        "cache_read|tier=batches",
+        "input",
+        "input|tier=batches",
+        "output",
+        "output|tier=batches"
+      ]
+    },
+    {
+      "id": "litellm:anthropic_google_cloud/claude-opus-4-5-20251101",
+      "name": "anthropic_google_cloud/claude-opus-4-5-20251101",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "cache_write|age=1hr",
+        "cache_write|tier=batches",
+        "cache_read",
+        "cache_read|tier=batches",
+        "input",
+        "input|tier=batches",
+        "output",
+        "output|tier=batches"
+      ]
+    },
+    {
+      "id": "litellm:anthropic_google_cloud/claude-opus-4-6",
+      "name": "anthropic_google_cloud/claude-opus-4-6",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "cache_write|age=1hr",
+        "cache_write|tier=batches",
+        "cache_read",
+        "cache_read|tier=batches",
+        "input",
+        "input|tier=batches",
+        "output",
+        "output|tier=batches"
+      ]
+    },
+    {
+      "id": "litellm:anthropic_google_cloud/claude-opus-4-7",
+      "name": "anthropic_google_cloud/claude-opus-4-7",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "cache_write|age=1hr",
+        "cache_write|tier=batches",
+        "cache_read",
+        "cache_read|tier=batches",
+        "input",
+        "input|tier=batches",
+        "output",
+        "output|tier=batches"
+      ]
+    },
+    {
+      "id": "litellm:anthropic_google_cloud/claude-opus-4-8",
+      "name": "anthropic_google_cloud/claude-opus-4-8",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "cache_write|age=1hr",
+        "cache_write|tier=batches",
+        "cache_read",
+        "cache_read|tier=batches",
+        "input",
+        "input|tier=batches",
+        "output",
+        "output|tier=batches"
+      ]
+    },
+    {
+      "id": "litellm:anthropic_google_cloud/claude-opus-5",
+      "name": "anthropic_google_cloud/claude-opus-5",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "cache_write|age=1hr",
+        "cache_write|tier=batches",
+        "cache_read",
+        "cache_read|tier=batches",
+        "input",
+        "input|tier=batches",
+        "output",
+        "output|tier=batches"
+      ]
+    },
+    {
+      "id": "litellm:anthropic_google_cloud/claude-opus-5-5",
+      "name": "anthropic_google_cloud/claude-opus-5-5",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "cache_write|age=1hr",
+        "cache_write|tier=batches",
+        "cache_read",
+        "cache_read|tier=batches",
+        "input",
+        "input|tier=batches",
+        "output",
+        "output|tier=batches"
+      ]
+    },
+    {
+      "id": "litellm:anthropic_google_cloud/claude-sonnet-4-6",
+      "name": "anthropic_google_cloud/claude-sonnet-4-6",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "cache_write|age=1hr",
+        "cache_write|tier=batches",
+        "cache_read",
+        "cache_read|tier=batches",
+        "input",
+        "input|tier=batches",
+        "output",
+        "output|tier=batches"
+      ]
+    },
+    {
+      "id": "litellm:anthropic_google_cloud/claude-sonnet-5",
+      "name": "anthropic_google_cloud/claude-sonnet-5",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "cache_write|age=1hr",
+        "cache_write|tier=batches",
+        "cache_read",
+        "cache_read|tier=batches",
+        "input",
+        "input|tier=batches",
+        "output",
+        "output|tier=batches"
+      ]
+    },
+    {
+      "id": "litellm:anthropic_google_cloud/claude-sonnet-5-5",
+      "name": "anthropic_google_cloud/claude-sonnet-5-5",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "cache_write|age=1hr",
+        "cache_write|tier=batches",
+        "cache_read",
+        "cache_read|tier=batches",
+        "input",
+        "input|tier=batches",
+        "output",
+        "output|tier=batches"
       ]
     },
     {
@@ -7315,6 +7613,17 @@
     {
       "id": "litellm:baseten/deepseek-ai/DeepSeek-V4.1-Flash-1214",
       "name": "baseten/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:baseten/deepseek-ai/DeepSeek-V4.1-Flash-1214-Fast",
+      "name": "baseten/deepseek-ai/DeepSeek-V4.1-Flash-1214-Fast",
       "tariff": "token",
       "state": "active",
       "meters": [
@@ -29784,6 +30093,20 @@
       ]
     },
     {
+      "id": "litellm:fireworks_ai/accounts/fireworks/models/minimax-m4",
+      "name": "fireworks_ai/accounts/fireworks/models/minimax-m4",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "cache_read|tier=priority",
+        "input",
+        "input|tier=priority",
+        "output",
+        "output|tier=priority"
+      ]
+    },
+    {
       "id": "litellm:fireworks_ai/accounts/fireworks/models/ministral-3-14b-instruct-2512",
       "name": "fireworks_ai/accounts/fireworks/models/ministral-3-14b-instruct-2512",
       "tariff": "token",
@@ -49560,6 +49883,34 @@
       ]
     },
     {
+      "id": "litellm:sail/deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "name": "sail/deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "input",
+        "output",
+        "cache_read",
+        "input|tier=flex",
+        "output|tier=flex",
+        "cache_read|tier=flex"
+      ]
+    },
+    {
+      "id": "litellm:sail/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "name": "sail/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "input",
+        "output",
+        "cache_read",
+        "input|tier=flex",
+        "output|tier=flex",
+        "cache_read|tier=flex"
+      ]
+    },
+    {
       "id": "litellm:sail/google/gemma-4-12B-it",
       "name": "sail/google/gemma-4-12B-it",
       "tariff": "token",
@@ -51780,6 +52131,28 @@
     {
       "id": "litellm:together_ai/deepseek-ai/DeepSeek-V4.1-Flash-1017-spot",
       "name": "together_ai/deepseek-ai/DeepSeek-V4.1-Flash-1017-spot",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:together_ai/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "name": "together_ai/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:together_ai/deepseek-ai/DeepSeek-V4.1-Flash-1214-spot",
+      "name": "together_ai/deepseek-ai/DeepSeek-V4.1-Flash-1214-spot",
       "tariff": "token",
       "state": "active",
       "meters": [
@@ -60484,6 +60857,17 @@
       ]
     },
     {
+      "id": "openrouter:meta/muse-ember-1.1",
+      "name": "Meta: Muse Ember 1.1",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "input",
+        "output",
+        "cache_read"
+      ]
+    },
+    {
       "id": "openrouter:meta/muse-glimmer-30b",
       "name": "Meta: Muse Glimmer 30B",
       "tariff": "token",
@@ -60538,6 +60922,7 @@
       "meters": [
         "input",
         "output",
+        "web_search",
         "cache_read"
       ]
     },
@@ -62656,7 +63041,7 @@
       "id": "openrouter:qwen/qwen3.8-flash-next",
       "name": "Qwen: Qwen3.8 Flash Next",
       "tariff": "token",
-      "state": "active",
+      "state": "suspect_missing",
       "meters": [
         "input",
         "output",
@@ -62714,8 +63099,7 @@
       "state": "active",
       "meters": [
         "input",
-        "output",
-        "cache_read"
+        "output"
       ]
     },
     {
@@ -64697,32 +65081,32 @@
       {
         "offer": "litellm:cloudflare/clef-omni",
         "rule": "skipped_out_of_scope_mode",
-        "mode": "evaluation"
+        "mode": "decisions"
       },
       {
         "offer": "litellm:cloudflare/@cf/cloudflare/clef-omni",
         "rule": "skipped_out_of_scope_mode",
-        "mode": "evaluation"
+        "mode": "decisions"
       },
       {
         "offer": "litellm:cloudflare/clef",
         "rule": "skipped_out_of_scope_mode",
-        "mode": "evaluation"
+        "mode": "decisions"
       },
       {
         "offer": "litellm:cloudflare/clef-flash",
         "rule": "skipped_out_of_scope_mode",
-        "mode": "evaluation"
+        "mode": "decisions"
       },
       {
         "offer": "litellm:cloudflare/@cf/cloudflare/clef",
         "rule": "skipped_out_of_scope_mode",
-        "mode": "evaluation"
+        "mode": "decisions"
       },
       {
         "offer": "litellm:cloudflare/@cf/cloudflare/clef-flash",
         "rule": "skipped_out_of_scope_mode",
-        "mode": "evaluation"
+        "mode": "decisions"
       },
       {
         "offer": "litellm:cloudflare/clairic",
@@ -65844,17 +66228,17 @@
       {
         "offer": "litellm:databricks/databricks-openjev-qwen35-4b",
         "rule": "skipped_out_of_scope_mode",
-        "mode": "evaluation"
+        "mode": "decisions"
       },
       {
         "offer": "litellm:databricks/databricks-typesafeai-jev-1-14-0",
         "rule": "skipped_out_of_scope_mode",
-        "mode": "evaluation"
+        "mode": "decisions"
       },
       {
         "offer": "litellm:databricks/ai_decide",
         "rule": "skipped_out_of_scope_mode",
-        "mode": "evaluation"
+        "mode": "decisions"
       },
       {
         "offer": "litellm:dataforseo/search",
@@ -67407,6 +67791,21 @@
         "mode": "image_generation"
       },
       {
+        "offer": "litellm:fal_ai/tripo3d/h3.5/text-to-3d",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:fal_ai/tripo3d/h3.5/image-to-3d",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:fal_ai/tripo3d/h3.5/multiview-to-3d",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
         "offer": "litellm:fal_ai/fal-ai/hunyuan-3d/v3.1/pro/image-to-3d",
         "rule": "skipped_out_of_scope_mode",
         "mode": "image_generation"
@@ -68889,7 +69288,7 @@
       {
         "offer": "litellm:parallel_ai/decision",
         "rule": "skipped_out_of_scope_mode",
-        "mode": "evaluation"
+        "mode": "decisions"
       },
       {
         "offer": "litellm:parallel_ai/search",
@@ -68914,17 +69313,17 @@
       {
         "offer": "litellm:perplexity/pplx-decider-v1-27b",
         "rule": "skipped_out_of_scope_mode",
-        "mode": "evaluation"
+        "mode": "decisions"
       },
       {
         "offer": "litellm:perplexity/pplx-decider-v1.1-27b",
         "rule": "skipped_out_of_scope_mode",
-        "mode": "evaluation"
+        "mode": "decisions"
       },
       {
         "offer": "litellm:perplexity/pplx-decider-v1.2",
         "rule": "skipped_out_of_scope_mode",
-        "mode": "evaluation"
+        "mode": "decisions"
       },
       {
         "offer": "litellm:perplexity/pplx-decider-latest",
@@ -68934,7 +69333,7 @@
       {
         "offer": "litellm:perplexity/pplx-decider-flash-v1.2",
         "rule": "skipped_out_of_scope_mode",
-        "mode": "evaluation"
+        "mode": "decisions"
       },
       {
         "offer": "litellm:perplexity/pplx-decider-flash-latest",
@@ -69959,7 +70358,7 @@
       {
         "offer": "litellm:vercel_ai_gateway/openai/gpt-6-luna-decisions",
         "rule": "skipped_out_of_scope_mode",
-        "mode": "evaluation"
+        "mode": "decisions"
       },
       {
         "offer": "litellm:vercel_ai_gateway/openai/text-embedding-3-large",
@@ -69979,17 +70378,22 @@
       {
         "offer": "litellm:vercel_ai_gateway/typesafe-ai/jev",
         "rule": "skipped_out_of_scope_mode",
-        "mode": "evaluation"
+        "mode": "decisions"
       },
       {
         "offer": "litellm:vercel_ai_gateway/typesafe-ai/jev-1.13.0",
         "rule": "skipped_out_of_scope_mode",
-        "mode": "evaluation"
+        "mode": "decisions"
       },
       {
         "offer": "litellm:vercel_ai_gateway/typesafe-ai/jev-1.14.0",
         "rule": "skipped_out_of_scope_mode",
-        "mode": "evaluation"
+        "mode": "decisions"
+      },
+      {
+        "offer": "litellm:vercel_ai_gateway/typesafe-ai/jev-1.16.0",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "decisions"
       },
       {
         "offer": "litellm:vertex_ai/chirp",
@@ -70068,6 +70472,11 @@
       },
       {
         "offer": "litellm:vertex_ai/meta/muse-ember-1.0",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "responses"
+      },
+      {
+        "offer": "litellm:vertex_ai/meta/muse-ember-1.1",
         "rule": "skipped_out_of_scope_mode",
         "mode": "responses"
       },
@@ -71734,67 +72143,67 @@
       {
         "offer": "litellm:bespoke/nimble-latest",
         "rule": "skipped_out_of_scope_mode",
-        "mode": "evaluation"
+        "mode": "decisions"
       },
       {
         "offer": "litellm:bespoke/nimble",
         "rule": "skipped_out_of_scope_mode",
-        "mode": "evaluation"
+        "mode": "decisions"
       },
       {
         "offer": "litellm:bespoke/bespokelabs/Bespoke-Nimble-9B",
         "rule": "skipped_out_of_scope_mode",
-        "mode": "evaluation"
+        "mode": "decisions"
       },
       {
         "offer": "litellm:laya/english",
         "rule": "skipped_out_of_scope_mode",
-        "mode": "evaluation"
+        "mode": "decisions"
       },
       {
         "offer": "litellm:laya/multilingual",
         "rule": "skipped_out_of_scope_mode",
-        "mode": "evaluation"
+        "mode": "decisions"
       },
       {
         "offer": "litellm:laya/typed-decisions",
         "rule": "skipped_out_of_scope_mode",
-        "mode": "evaluation"
+        "mode": "decisions"
       },
       {
         "offer": "litellm:strands_decider/strands-decider-2B-hobson-v19",
         "rule": "skipped_out_of_scope_mode",
-        "mode": "evaluation"
+        "mode": "decisions"
       },
       {
         "offer": "litellm:nace/drex-v1.0",
         "rule": "skipped_out_of_scope_mode",
-        "mode": "evaluation"
+        "mode": "decisions"
       },
       {
         "offer": "litellm:nace/drex-v1.5",
         "rule": "skipped_out_of_scope_mode",
-        "mode": "evaluation"
+        "mode": "decisions"
       },
       {
         "offer": "litellm:nace/drex-v2.0",
         "rule": "skipped_out_of_scope_mode",
-        "mode": "evaluation"
+        "mode": "decisions"
       },
       {
         "offer": "litellm:nace/drex-latest",
         "rule": "skipped_out_of_scope_mode",
-        "mode": "evaluation"
+        "mode": "decisions"
       },
       {
         "offer": "litellm:nace/drex-max",
         "rule": "skipped_out_of_scope_mode",
-        "mode": "evaluation"
+        "mode": "decisions"
       },
       {
         "offer": "litellm:nace/drex-max-v1.1",
         "rule": "skipped_out_of_scope_mode",
-        "mode": "evaluation"
+        "mode": "decisions"
       },
       {
         "offer": "litellm:nace/parse-high",
@@ -71814,32 +72223,37 @@
       {
         "offer": "litellm:typesafe/jev-1.13.0",
         "rule": "skipped_out_of_scope_mode",
-        "mode": "evaluation"
+        "mode": "decisions"
       },
       {
         "offer": "litellm:typesafe/jev-1.14.0",
         "rule": "skipped_out_of_scope_mode",
-        "mode": "evaluation"
+        "mode": "decisions"
+      },
+      {
+        "offer": "litellm:typesafe/jev-1.16.0",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "decisions"
       },
       {
         "offer": "litellm:typesafe/jev-latest",
         "rule": "skipped_out_of_scope_mode",
-        "mode": "evaluation"
+        "mode": "decisions"
       },
       {
         "offer": "litellm:typesafe/jev-preview",
         "rule": "skipped_out_of_scope_mode",
-        "mode": "evaluation"
+        "mode": "decisions"
       },
       {
         "offer": "litellm:eu_jev/eu-jeff-1.0.0",
         "rule": "skipped_out_of_scope_mode",
-        "mode": "evaluation"
+        "mode": "decisions"
       },
       {
         "offer": "litellm:eu_jev/eu-jeff-latest",
         "rule": "skipped_out_of_scope_mode",
-        "mode": "evaluation"
+        "mode": "decisions"
       },
       {
         "offer": "litellm:bedrock/kimi-latest",
@@ -71884,7 +72298,7 @@
       {
         "offer": "litellm:fireworks_ai/accounts/fireworks/routers/rune",
         "rule": "skipped_out_of_scope_mode",
-        "mode": "evaluation"
+        "mode": "decisions"
       },
       {
         "offer": "litellm:vertex_ai/veo-3.0-generate-001",
@@ -72129,7 +72543,7 @@
       {
         "offer": "litellm:azure_ai/Microsoft-Decision-1",
         "rule": "skipped_out_of_scope_mode",
-        "mode": "evaluation"
+        "mode": "decisions"
       },
       {
         "offer": "litellm:chatgpt/gpt-rosalind-discovery",
@@ -72173,6 +72587,11 @@
       },
       {
         "offer": "litellm:meta/muse-image-1.0",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:meta/muse-image-2.0",
         "rule": "skipped_out_of_scope_mode",
         "mode": "image_generation"
       },
@@ -75287,6 +75706,16 @@
         "mode": "image_generation"
       },
       {
+        "offer": "litellm:fal_ai/meta/muse-image-2",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
+        "offer": "litellm:fal_ai/meta/muse-image-2/edit",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "image_generation"
+      },
+      {
         "offer": "litellm:fal_ai/minimax/h3-max-turbo/extend-video",
         "rule": "skipped_out_of_scope_mode",
         "mode": "video_generation"
@@ -77744,77 +78173,77 @@
       {
         "offer": "litellm:openrouter/cloudflare/clef",
         "rule": "skipped_out_of_scope_mode",
-        "mode": "evaluation"
+        "mode": "decisions"
       },
       {
         "offer": "litellm:openrouter/cloudflare/clef-flash",
         "rule": "skipped_out_of_scope_mode",
-        "mode": "evaluation"
+        "mode": "decisions"
       },
       {
         "offer": "litellm:openrouter/inception/mercury-decide",
         "rule": "skipped_out_of_scope_mode",
-        "mode": "evaluation"
+        "mode": "decisions"
       },
       {
         "offer": "litellm:openrouter/inception/mercury-decide:free",
         "rule": "skipped_out_of_scope_mode",
-        "mode": "evaluation"
+        "mode": "decisions"
       },
       {
         "offer": "litellm:openrouter/jaredpalmer/kev-4b",
         "rule": "skipped_out_of_scope_mode",
-        "mode": "evaluation"
+        "mode": "decisions"
       },
       {
         "offer": "litellm:openrouter/liquid/d1",
         "rule": "skipped_out_of_scope_mode",
-        "mode": "evaluation"
+        "mode": "decisions"
       },
       {
         "offer": "litellm:openrouter/openai/gpt-6-luna-decisions",
         "rule": "skipped_out_of_scope_mode",
-        "mode": "evaluation"
+        "mode": "decisions"
       },
       {
         "offer": "litellm:openrouter/perplexity/pplx-decider-v1.1-27b",
         "rule": "skipped_out_of_scope_mode",
-        "mode": "evaluation"
+        "mode": "decisions"
       },
       {
         "offer": "litellm:openrouter/respan/span-01",
         "rule": "skipped_out_of_scope_mode",
-        "mode": "evaluation"
+        "mode": "decisions"
       },
       {
         "offer": "litellm:openrouter/respan/span-01-lite",
         "rule": "skipped_out_of_scope_mode",
-        "mode": "evaluation"
+        "mode": "decisions"
       },
       {
         "offer": "litellm:openrouter/respan/span-01-lite:free",
         "rule": "skipped_out_of_scope_mode",
-        "mode": "evaluation"
+        "mode": "decisions"
       },
       {
         "offer": "litellm:openrouter/togethercomputer/tev1-4b-experimental",
         "rule": "skipped_out_of_scope_mode",
-        "mode": "evaluation"
+        "mode": "decisions"
       },
       {
         "offer": "litellm:openrouter/upstage/solar-decide",
         "rule": "skipped_out_of_scope_mode",
-        "mode": "evaluation"
+        "mode": "decisions"
       },
       {
         "offer": "litellm:openrouter/upstage/solar-decide-flash",
         "rule": "skipped_out_of_scope_mode",
-        "mode": "evaluation"
+        "mode": "decisions"
       },
       {
         "offer": "litellm:openrouter/~typesafe/jev-latest",
         "rule": "skipped_out_of_scope_mode",
-        "mode": "evaluation"
+        "mode": "decisions"
       },
       {
         "offer": "litellm:github_copilot/gpt-6.2-astra",
@@ -77989,12 +78418,12 @@
       {
         "offer": "litellm:perplexity/pplx-decider-v1.3",
         "rule": "skipped_out_of_scope_mode",
-        "mode": "evaluation"
+        "mode": "decisions"
       },
       {
         "offer": "litellm:perplexity/pplx-decider-flash-v1.3",
         "rule": "skipped_out_of_scope_mode",
-        "mode": "evaluation"
+        "mode": "decisions"
       },
       {
         "offer": "litellm:gpt-live-1.1",
@@ -78097,9 +78526,39 @@
         "mode": "realtime"
       },
       {
+        "offer": "litellm:gemini/gemini-live-1",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "realtime"
+      },
+      {
+        "offer": "litellm:gemini/gemini-live-duplex-1",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "realtime"
+      },
+      {
         "offer": "litellm:runwayml/eleven_v4_turbo",
         "rule": "skipped_out_of_scope_mode",
         "mode": "audio_speech"
+      },
+      {
+        "offer": "litellm:anthropic_google_cloud/claude-fable-latest",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": null
+      },
+      {
+        "offer": "litellm:anthropic_google_cloud/claude-opus-latest",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": null
+      },
+      {
+        "offer": "litellm:anthropic_google_cloud/claude-sonnet-latest",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": null
+      },
+      {
+        "offer": "litellm:anthropic_google_cloud/claude-haiku-latest",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": null
       },
       {
         "offer": "litellm:fal_ai/blackforestlabs/flux-3.1/text-to-image",
@@ -78370,6 +78829,11 @@
         "offer": "litellm:replicate/kwaivgi/kling-v4.5-preview",
         "rule": "skipped_out_of_scope_mode",
         "mode": "video_generation"
+      },
+      {
+        "offer": "litellm:databricks/system.ai.typesafeai-jev-1-16-0",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "decisions"
       }
     ],
     "source_errors": {

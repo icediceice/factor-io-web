@@ -1,19 +1,19 @@
 {
   "schema": "factor-io.tco-manifest/1.0.0",
-  "refresh_id": "refresh-1797507134483",
-  "generated_at": "2026-12-17T11:32:14.483Z",
-  "snapshot_digest": "b34d09667facea6a",
+  "refresh_id": "refresh-1797573868918",
+  "generated_at": "2026-12-18T06:04:28.918Z",
+  "snapshot_digest": "d1e770cc92e6e809",
   "resources": {
     "catalog": {
       "kind": "external",
-      "path": "catalog-b34d09667facea6a.json",
-      "digest": "b34d09667facea6a",
-      "bytes": 5314515
+      "path": "catalog-d1e770cc92e6e809.json",
+      "digest": "d1e770cc92e6e809",
+      "bytes": 5332400
     },
     "fx": {
       "kind": "external",
       "path": "fx.json",
-      "digest": "133e4a42a4d29c41",
+      "digest": "a0f0ce1e21777857",
       "bytes": 377
     }
   },
@@ -21,30 +21,30 @@
     "openrouter": {
       "source_id": "openrouter",
       "status": "fresh",
-      "observed_at": "2026-12-17T11:32:14.483Z",
-      "last_success_at": "2026-12-17T11:32:14.483Z",
-      "expires_at": "2026-12-20T11:32:14.483Z",
-      "root_digest": "0f4de8ce9612206f",
+      "observed_at": "2026-12-18T06:04:28.918Z",
+      "last_success_at": "2026-12-18T06:04:28.918Z",
+      "expires_at": "2026-12-21T06:04:28.918Z",
+      "root_digest": "1a466686e2f36733",
       "record_count": 445,
       "missing_streak": 0
     },
     "litellm": {
       "source_id": "litellm",
       "status": "fresh",
-      "observed_at": "2026-12-17T11:32:14.483Z",
-      "last_success_at": "2026-12-17T11:32:14.483Z",
-      "expires_at": "2026-12-20T11:32:14.483Z",
-      "root_digest": "99e98d96f5e8c821",
-      "record_count": 4786,
+      "observed_at": "2026-12-18T06:04:28.918Z",
+      "last_success_at": "2026-12-18T06:04:28.918Z",
+      "expires_at": "2026-12-21T06:04:28.918Z",
+      "root_digest": "d2e1f5e8e5d0aaf4",
+      "record_count": 4806,
       "missing_streak": 0
     },
     "fx": {
       "source_id": "fx",
       "status": "fresh",
-      "observed_at": "2026-12-16T00:00:00.000Z",
-      "last_success_at": "2026-12-17T11:32:47.234Z",
-      "expires_at": "2026-12-23T23:59:59.999Z",
-      "root_digest": "133e4a42a4d29c41",
+      "observed_at": "2026-12-17T00:00:00.000Z",
+      "last_success_at": "2026-12-18T06:05:01.537Z",
+      "expires_at": "2026-12-24T23:59:59.999Z",
+      "root_digest": "a0f0ce1e21777857",
       "record_count": 1,
       "origin": "snapshot",
       "integrity": "digest-pinned"
@@ -22889,6 +22889,17 @@
       ]
     },
     {
+      "id": "litellm:crusoe/Qwen/Qwen3.8-27B",
+      "name": "crusoe/Qwen/Qwen3.8-27B",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
       "id": "litellm:crusoe/deepseek-ai/DeepSeek-R1-0528",
       "name": "crusoe/deepseek-ai/DeepSeek-R1-0528",
       "tariff": "token",
@@ -22909,11 +22920,44 @@
       ]
     },
     {
+      "id": "litellm:crusoe/deepseek-ai/DeepSeek-V4.1-Flash",
+      "name": "crusoe/deepseek-ai/DeepSeek-V4.1-Flash",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:crusoe/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "name": "crusoe/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
       "id": "litellm:crusoe/google/gemma-3-12b-it",
       "name": "crusoe/google/gemma-3-12b-it",
       "tariff": "token",
       "state": "active",
       "meters": [
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:crusoe/google/gemma-4-31b-it",
+      "name": "crusoe/google/gemma-4-31b-it",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
         "input",
         "output"
       ]
@@ -22939,11 +22983,78 @@
       ]
     },
     {
+      "id": "litellm:crusoe/nvidia/NVIDIA-Nemotron-3.5-Super-VL",
+      "name": "crusoe/nvidia/NVIDIA-Nemotron-3.5-Super-VL",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:crusoe/nvidia/Nemotron-3-Nano-Omni-Reasoning-30B-A3B",
+      "name": "crusoe/nvidia/Nemotron-3-Nano-Omni-Reasoning-30B-A3B",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:crusoe/nvidia/Nemotron-3.5-Lightning-30B-A3B",
+      "name": "crusoe/nvidia/Nemotron-3.5-Lightning-30B-A3B",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
       "id": "litellm:crusoe/openai/gpt-oss-120b",
       "name": "crusoe/openai/gpt-oss-120b",
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:crusoe/zai-org/GLM-5.3",
+      "name": "crusoe/zai-org/GLM-5.3",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:crusoe/zai-org/GLM-5.3-Flash",
+      "name": "crusoe/zai-org/GLM-5.3-Flash",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:crusoe/zai-org/GLM-5.4",
+      "name": "crusoe/zai-org/GLM-5.4",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
         "input",
         "output"
       ]
@@ -27264,28 +27375,6 @@
       ]
     },
     {
-      "id": "litellm:empiriolabs/minimax-m2-7",
-      "name": "empiriolabs/minimax-m2-7",
-      "tariff": "token",
-      "state": "suspect_missing",
-      "meters": [
-        "input",
-        "output",
-        "cache_read"
-      ]
-    },
-    {
-      "id": "litellm:empiriolabs/minimax-m2-7-highspeed",
-      "name": "empiriolabs/minimax-m2-7-highspeed",
-      "tariff": "token",
-      "state": "suspect_missing",
-      "meters": [
-        "input",
-        "output",
-        "cache_read"
-      ]
-    },
-    {
       "id": "litellm:empiriolabs/minimax-m3",
       "name": "empiriolabs/minimax-m3",
       "tariff": "token",
@@ -31480,6 +31569,17 @@
     {
       "id": "litellm:fireworks_ai/accounts/fireworks/routers/deepseek-v4p1-flash-1017-us-spot",
       "name": "fireworks_ai/accounts/fireworks/routers/deepseek-v4p1-flash-1017-us-spot",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:fireworks_ai/accounts/fireworks/routers/deepseek-v4p1-flash-1214-flex",
+      "name": "fireworks_ai/accounts/fireworks/routers/deepseek-v4p1-flash-1214-flex",
       "tariff": "token",
       "state": "active",
       "meters": [
@@ -41569,6 +41669,50 @@
       ]
     },
     {
+      "id": "litellm:mistral/mistral-5-0-flash",
+      "name": "mistral/mistral-5-0-flash",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:mistral/mistral-5-0-nano",
+      "name": "mistral/mistral-5-0-nano",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:mistral/mistral-5-flash",
+      "name": "mistral/mistral-5-flash",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:mistral/mistral-5-nano",
+      "name": "mistral/mistral-5-nano",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
       "id": "litellm:mistral/mistral-code-agent-latest",
       "name": "mistral/mistral-code-agent-latest",
       "tariff": "token",
@@ -43276,6 +43420,28 @@
       ]
     },
     {
+      "id": "litellm:novita/deepseek/deepseek-v4.1-flash",
+      "name": "novita/deepseek/deepseek-v4.1-flash",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:novita/deepseek/deepseek-v4.1-flash-1214",
+      "name": "novita/deepseek/deepseek-v4.1-flash-1214",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
       "id": "litellm:novita/deepseek/deepseek_v3",
       "name": "novita/deepseek/deepseek_v3",
       "tariff": "token",
@@ -43647,6 +43813,19 @@
       "tariff": "token",
       "state": "active",
       "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:novita/moonshotai/kimi-k3.1-pro",
+      "name": "novita/moonshotai/kimi-k3.1-pro",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "cache_write|age=1hr",
         "cache_read",
         "input",
         "output"
@@ -44025,6 +44204,19 @@
       ]
     },
     {
+      "id": "litellm:novita/qwen/qwen4-max",
+      "name": "novita/qwen/qwen4-max",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_write",
+        "cache_write|age=1hr",
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
       "id": "litellm:novita/sao10k/l3-70b-euryale-v2.1",
       "name": "novita/sao10k/l3-70b-euryale-v2.1",
       "tariff": "token",
@@ -44274,6 +44466,17 @@
     {
       "id": "litellm:novita/zai-org/glm-5.3",
       "name": "novita/zai-org/glm-5.3",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "cache_read",
+        "input",
+        "output"
+      ]
+    },
+    {
+      "id": "litellm:novita/zai-org/glm-5.4",
+      "name": "novita/zai-org/glm-5.4",
       "tariff": "token",
       "state": "active",
       "meters": [
@@ -59053,7 +59256,6 @@
       "meters": [
         "input",
         "output",
-        "web_search",
         "cache_read"
       ]
     },
@@ -59863,6 +60065,17 @@
     {
       "id": "openrouter:deepseek/deepseek-v4.1-flash-1214:batch",
       "name": "DeepSeek: DeepSeek V4.1 Flash 1214 (batch)",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "input",
+        "output",
+        "cache_read"
+      ]
+    },
+    {
+      "id": "openrouter:deepseek/deepseek-v4.1-flash-1214:tee",
+      "name": "DeepSeek: DeepSeek V4.1 Flash 1214 (TEE)",
       "tariff": "token",
       "state": "active",
       "meters": [
@@ -60906,7 +61119,7 @@
       "id": "openrouter:meta/muse-spark-1.2-contributor",
       "name": "Meta: Muse Spark 1.2 Contributor",
       "tariff": "token",
-      "state": "active",
+      "state": "suspect_missing",
       "meters": [
         "input",
         "output",
@@ -60930,7 +61143,7 @@
       "id": "openrouter:meta/muse-spark-1.3-contributor",
       "name": "Meta: Muse Spark 1.3 Contributor",
       "tariff": "token",
-      "state": "active",
+      "state": "suspect_missing",
       "meters": [
         "input",
         "output",
@@ -61050,6 +61263,28 @@
     {
       "id": "openrouter:mistralai/ministral-8b-2512",
       "name": "Mistral: Ministral 3 8B 2512",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "input",
+        "output",
+        "cache_read"
+      ]
+    },
+    {
+      "id": "openrouter:mistralai/mistral-5-flash",
+      "name": "Mistral: Mistral 5 Flash",
+      "tariff": "token",
+      "state": "active",
+      "meters": [
+        "input",
+        "output",
+        "cache_read"
+      ]
+    },
+    {
+      "id": "openrouter:mistralai/mistral-5-nano",
+      "name": "Mistral: Mistral 5 Nano",
       "tariff": "token",
       "state": "active",
       "meters": [
@@ -61253,7 +61488,7 @@
       "id": "openrouter:morph/morph-v3-fast:batch",
       "name": "Morph: Morph V3 Fast (batch)",
       "tariff": "token",
-      "state": "active",
+      "state": "suspect_missing",
       "meters": [
         "input",
         "output"
@@ -63099,7 +63334,8 @@
       "state": "active",
       "meters": [
         "input",
-        "output"
+        "output",
+        "cache_read"
       ]
     },
     {
@@ -63970,7 +64206,7 @@
       {
         "offer": "openrouter:~deepseek/deepseek-flash-latest:tee",
         "rule": "alias_skipped",
-        "target": "deepseek/deepseek-v4.1-flash-1017"
+        "target": "deepseek/deepseek-v4.1-flash-1214"
       },
       {
         "offer": "openrouter:~openai/gpt-astra-latest",
@@ -65165,6 +65401,11 @@
       },
       {
         "offer": "litellm:cohere/parse-v5.0",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "ocr"
+      },
+      {
+        "offer": "litellm:cohere/parse-v5.1",
         "rule": "skipped_out_of_scope_mode",
         "mode": "ocr"
       },
@@ -75716,6 +75957,21 @@
         "mode": "image_generation"
       },
       {
+        "offer": "litellm:fal_ai/meta/muse-video-2/image-to-video",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "video_generation"
+      },
+      {
+        "offer": "litellm:fal_ai/meta/muse-video-2/reference-to-video",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "video_generation"
+      },
+      {
+        "offer": "litellm:fal_ai/meta/muse-video-2/text-to-video",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "video_generation"
+      },
+      {
         "offer": "litellm:fal_ai/minimax/h3-max-turbo/extend-video",
         "rule": "skipped_out_of_scope_mode",
         "mode": "video_generation"
@@ -78834,6 +79090,11 @@
         "offer": "litellm:databricks/system.ai.typesafeai-jev-1-16-0",
         "rule": "skipped_out_of_scope_mode",
         "mode": "decisions"
+      },
+      {
+        "offer": "litellm:meta/muse-realtime-voice-1.0",
+        "rule": "skipped_out_of_scope_mode",
+        "mode": "realtime"
       }
     ],
     "source_errors": {
